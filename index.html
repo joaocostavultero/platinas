@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia de platinas</title>
+<meta name="description" content="Guia pessoal de platinas, com roteiro e checklist.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#16140f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Platinas">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#16140f;--bg2:#211d16;--bg3:#2c261c;--ink:#efe7d6;--dim:#b3a78f;--gold:#dcb865;--gold2:#8a6d2f;--ember:#ef6a43;--line:#3a3224}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.1;margin:0}
+a{color:var(--gold)}
+.band{padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+.wrap{max-width:1000px;margin:0 auto}
+header{background:radial-gradient(120% 90% at 78% 30%,#5a4418 0%,#2a2113 45%,var(--bg) 80%);padding-top:22px;padding-bottom:26px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-family:Cinzel,serif;color:var(--gold);font-size:15px;font-weight:700}
+.games{display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding-bottom:2px}
+.games button{flex:none;font:inherit;font-size:15px;font-weight:700;background:rgba(22,20,15,.6);color:var(--dim);border:1px solid var(--gold2);border-radius:22px;padding:8px 16px;min-height:44px;cursor:pointer}
+.games button[aria-pressed=true]{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+body[data-g="dark-souls-r"] header{background:radial-gradient(120% 90% at 78% 30%,#5e2a12 0%,#2a1710 45%,var(--bg) 80%)}
+.art{display:none}body[data-g="elden-ring"] .art-tree,body[data-g="dark-souls-r"] .art-fire{display:block}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:center;margin-top:18px}
+.hero h1{font-size:clamp(28px,7vw,52px)}
+.hero p{color:var(--dim);margin:10px 0 0;max-width:46ch}
+.tree{width:100%;max-height:250px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+.stat{background:rgba(22,20,15,.65);border:1px solid var(--line);border-radius:14px;padding:12px}
+.stat b{display:block;font-family:Cinzel,serif;font-size:clamp(22px,5vw,30px);color:var(--gold)}
+.stat span{font-size:14px;color:var(--dim)}
+.bar{height:6px;background:var(--bg3);border-radius:4px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:4px}
+.sync{font-size:13px;color:var(--dim);text-align:right;margin-top:6px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg2);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px}
+nav a{flex:1;text-align:center;padding:13px 6px;color:var(--dim);text-decoration:none;font-weight:700;border-bottom:3px solid transparent;min-height:48px}
+nav a[aria-current=page]{color:var(--gold);border-color:var(--gold)}
+main{padding-top:20px;padding-bottom:60px}
+.view{display:none}.view.on{display:block}
+.note{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:16px;color:var(--dim)}
+.note strong{color:var(--ink)}
+.warn{border-color:#6b3423;background:#2a1913}.warn strong{color:var(--ember)}
+details.step{background:var(--bg2);border:1px solid var(--line);border-radius:16px;margin-bottom:12px}
+details.step[data-done="1"]{opacity:.7}
+summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;min-height:56px}
+summary::-webkit-details-marker{display:none}
+.num{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--gold2);font-family:Cinzel,serif;font-weight:700;color:var(--gold)}
+details[data-done="1"] .num{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+summary h3{font-size:18px}
+summary small{display:block;color:var(--dim);font-size:14px;margin-top:2px}
+.cnt{font-weight:700;color:var(--dim);font-size:14px}
+.body{padding:0 16px 14px}
+.body p{margin:0 0 10px;color:var(--dim)}
+.tips{margin:0 0 12px;padding-left:20px;color:var(--dim)}
+.tips li{margin-bottom:4px}
+.body h4{font:700 15px/1.3 "Source Sans 3",sans-serif;color:var(--gold);margin:14px 0 8px}
+.lv{background:var(--bg3);border-radius:10px;padding:8px 12px;display:inline-block}
+.lv b{color:var(--gold)}
+.path{margin:0 0 12px;padding:0;list-style:none;counter-reset:p}
+.path li{counter-increment:p;position:relative;padding:0 0 12px 40px;color:var(--ink)}
+.path li::before{content:counter(p);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--bg3);border:1px solid var(--gold2);color:var(--gold);font:700 14px/26px "Source Sans 3",sans-serif;text-align:center}
+.path li:not(:last-child)::after{content:"";position:absolute;left:13px;top:30px;bottom:2px;width:2px;background:var(--line)}
+.maplink{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;text-decoration:none;margin-bottom:6px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:10px 4px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;cursor:pointer}
+.row input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--gold);cursor:pointer}
+.row input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.n{font-weight:600}
+.en{display:block;color:var(--gold2);font-size:13px;font-style:italic}
+.w{display:block;color:var(--dim);font-size:14px;margin-top:2px}
+.row.done .n{text-decoration:line-through;text-decoration-color:var(--gold2);color:var(--dim)}
+.tags{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.tag{font-size:13px;padding:1px 8px;border-radius:20px;white-space:nowrap;border:1px solid var(--line);color:var(--dim)}
+.tag.P{color:#cfe3ff;border-color:#5a7aa8}.tag.G{color:var(--gold);border-color:var(--gold2)}.tag.S{color:#d6d6d6;border-color:#777}.tag.B{color:#d99a6c;border-color:#7a4f30}
+.tag.miss{color:var(--ember);border-color:#7a3522}
+.acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;padding-left:38px}
+.acts a,.acts button{font:inherit;font-size:14px;font-weight:600;color:var(--gold);background:var(--bg3);border:1px solid var(--line);border-radius:20px;padding:6px 12px;min-height:36px;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center}
+.acts button{color:var(--dim)}
+.list{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:4px 14px;margin-bottom:18px}
+h2{font-size:22px;color:var(--gold);margin:22px 0 10px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+h2 span{font-family:"Source Sans 3",sans-serif;font-size:15px;color:var(--dim);font-weight:600}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:6px}
+.tools input[type=search]{flex:1 1 220px;font:inherit;font-size:16px;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}
+input:focus-visible,select:focus-visible,nav a:focus-visible,summary:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.chk{display:flex;align-items:center;gap:8px;color:var(--dim);min-height:44px}
+.chk input{width:20px;height:20px;accent-color:var(--gold)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:6px 0 4px}
+.chips button{flex:none;font:inherit;font-size:15px;background:var(--bg2);color:var(--dim);border:1px solid var(--line);border-radius:20px;padding:8px 14px;min-height:40px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--gold);color:var(--bg);border-color:var(--gold);font-weight:700}
+.empty{color:var(--dim);padding:14px 0}
+footer{color:var(--dim);font-size:14px;padding-bottom:40px}
+#dlg{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+#dlg.on{display:flex}
+#dlg .box{background:var(--bg2);border:1px solid var(--gold2);border-radius:16px;padding:18px;width:min(440px,100%)}
+#dlg h3{font-size:19px;color:var(--gold);margin-bottom:6px}
+#dlg p{color:var(--dim);margin:0 0 12px;font-size:14px}
+#nm{width:100%;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;justify-content:flex-end}
+.btns button{font:inherit;font-weight:700;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;border:1px solid var(--line);background:var(--bg3);color:var(--ink)}
+.btns .pri{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr) 120px}.hero p{font-size:15px}.stat{padding:10px}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .4s}}
+.appbox{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:18px}
+.appbox h2{margin:0 0 6px}.appbox p{color:var(--dim);margin:0 0 4px}
+.appbox .btns{justify-content:flex-start}
+#msg{color:var(--gold);margin-top:10px}#msg:empty{display:none}
+[hidden]{display:none!important}
+</style>
+</head>
+<body data-g="elden-ring">
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <div class="brand">Guia de platinas</div>
+  </div>
+  <div class="games" id="game" role="group" aria-label="Escolher jogo"></div>
+  <div class="hero">
+   <div>
+    <h1 id="gname">Elden Ring</h1>
+    <p id="gsub">42 troféus, uma platina. Siga o roteiro na ordem e marque tudo o que conseguir.</p>
+   </div>
+   <svg class="tree art art-tree" viewBox="0 0 200 220" aria-hidden="true">
+    <defs>
+     <radialGradient id="glow" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#ffe7a3" stop-opacity=".9"/><stop offset="1" stop-color="#dcb865" stop-opacity="0"/></radialGradient>
+     <linearGradient id="trunk" x1="0" x2="1"><stop offset="0" stop-color="#f3d58a"/><stop offset="1" stop-color="#a8812f"/></linearGradient>
+    </defs>
+    <circle cx="100" cy="95" r="95" fill="url(#glow)"/>
+    <path d="M100 30c-38 0-70 22-70 50 0 20 18 34 42 38-10-10-6-22 6-26-2 12 8 20 22 20s24-8 22-20c12 4 16 16 6 26 24-4 42-18 42-38 0-28-32-50-70-50z" fill="#e9c877" opacity=".85"/>
+    <path d="M100 40c-28 0-52 16-52 36 0 10 8 18 18 22-2-8 4-14 12-14 2 10 10 14 22 14s20-4 22-14c8 0 14 6 12 14 10-4 18-12 18-22 0-20-24-36-52-36z" fill="#fff1c4" opacity=".55"/>
+    <path d="M94 118c2 30-4 60-18 86h48c-14-26-20-56-18-86-4 2-8 2-12 0z" fill="url(#trunk)"/>
+    <path d="M30 206c30-8 110-8 140 0" stroke="#5a4418" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M40 214h120" stroke="#2c261c" stroke-width="6" stroke-linecap="round"/>
+   </svg>
+   <svg class="tree art art-fire" viewBox="0 0 200 220" aria-hidden="true">
+    <defs>
+     <radialGradient id="fglow" cx="50%" cy="62%" r="55%"><stop offset="0" stop-color="#ffb35c" stop-opacity=".85"/><stop offset="1" stop-color="#ef6a43" stop-opacity="0"/></radialGradient>
+     <linearGradient id="blade" x1="0" x2="1"><stop offset="0" stop-color="#d9d2c3"/><stop offset="1" stop-color="#7d766a"/></linearGradient>
+    </defs>
+    <circle cx="100" cy="135" r="95" fill="url(#fglow)"/>
+    <path d="M100 196c-34 0-52-20-46-48 4-18 18-28 20-46 12 14 10 30 18 36 2-22 14-40 34-52-6 22 6 34 14 48 8 14 6 28 2 36-8 16-22 26-42 26z" fill="#ef6a43" opacity=".9"/>
+    <path d="M100 196c-20 0-30-12-26-28 3-12 12-18 14-30 8 10 8 20 14 24 2-14 10-24 22-30-4 14 4 22 8 32 6 16-8 32-32 32z" fill="#ffc46b"/>
+    <path d="M96 44h8l2 130h-12z" fill="url(#blade)"/>
+    <path d="M84 40h32v7H84z" fill="#8a6d2f"/>
+    <path d="M97 20h6v20h-6z" fill="#5a4418"/>
+    <path d="M100 24c10 10 10 22 0 30-10-8-10-20 0-30z" fill="none" stroke="#c9a24a" stroke-width="3"/>
+    <path d="M36 204c26-14 102-14 128 0" stroke="#3a3224" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <path d="M46 212h108" stroke="#2c261c" stroke-width="6" stroke-linecap="round"/>
+   </svg>
+  </div>
+  <div class="stats">
+   <div class="stat"><b id="sT">0/42</b><span>troféus</span><div class="bar"><i id="bT" style="width:0"></i></div></div>
+   <div class="stat"><b id="sI">0/0</b><span>itens e quests</span><div class="bar"><i id="bI" style="width:0"></i></div></div>
+   <div class="stat"><b id="sS">0/0</b><span>etapas do roteiro</span><div class="bar"><i id="bS" style="width:0"></i></div></div>
+  </div>
+  <div class="sync" id="sync">Progresso salvo neste aparelho</div>
+ </div>
+</header>
+<nav class="band" aria-label="Seções"><div class="wrap">
+ <a href="#roteiro" data-v="roteiro">Roteiro</a>
+ <a href="#trofeus" data-v="trofeus">Troféus</a>
+ <a href="#checklist" data-v="checklist">Checklist</a>
+</div></nav>
+<main class="band"><div class="wrap">
+ <section class="view" id="v-roteiro"></section>
+ <section class="view" id="v-trofeus"></section>
+ <section class="view" id="v-checklist">
+  <div class="tools">
+   <input type="search" id="q" placeholder="Buscar item, chefe ou lugar" aria-label="Buscar">
+   <label class="chk"><input type="checkbox" id="hide"> Esconder concluídos</label>
+  </div>
+  <div class="chips" id="cats" role="group" aria-label="Categorias"></div>
+  <div id="cl"></div>
+ </section>
+</div></main>
+<footer class="band"><div class="wrap">
+ <section class="appbox" id="instalar" hidden>
+  <h2>Instalar no celular</h2>
+  <p id="instTxt">Coloque o guia na tela inicial para abrir como um app, até sem internet.</p>
+  <div class="btns"><button type="button" class="pri" id="bInst" hidden>Instalar app</button></div>
+ </section>
+ <section class="appbox">
+  <h2>Backup do progresso</h2>
+  <p>Suas marcações ficam só neste aparelho. Salve um backup de vez em quando ou use o arquivo para levar tudo a outro aparelho. Restaurar junta o backup com o que já está marcado.</p>
+  <div class="btns"><button type="button" id="bExp">Salvar backup</button><button type="button" id="bImp">Restaurar backup</button></div>
+  <input type="file" id="fImp" accept=".json,application/json" hidden>
+  <div id="msg" role="status"></div>
+ </section>
+Nomes em português com o original em inglês embaixo. Se algum nome estiver diferente do seu jogo, toque em “Corrigir nome” e escreva como aparece na tela: a correção fica salva. “Ver imagens” abre fotos e mapas do item fora desta página.</div></footer>
+
+<div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+ <div class="box">
+  <h3 id="dlgT">Corrigir nome</h3>
+  <p id="dlgP"></p>
+  <input id="nm" type="text" aria-label="Nome como aparece no jogo" autocomplete="off">
+  <div class="btns">
+   <button type="button" id="dReset">Voltar ao original</button>
+   <button type="button" id="dCancel">Cancelar</button>
+   <button type="button" id="dSave" class="pri">Salvar</button>
+  </div>
+ </div>
+</div>
+
+<script>
+{
+/* trophies: [id, pt, en, tier, como conseguir, onde, chefe] */
+const GAMES={
+"elden-ring":{
+ name:"Elden Ring",short:"Elden Ring",img:"elden ring ",map:"https://mapgenie.io/elden-ring/maps/the-lands-between",
+ sub:"42 troféus, uma platina. Siga o roteiro na ordem e marque tudo o que conseguir.",
+ trophies:[
+  ["plat","Anel Prístino","Elden Ring","P","Obter todos os troféus.","Vem sozinha no fim"],
+  ["elden-lord","Lorde Prístino","Elden Lord","G","Após o chefe final, escolha restaurar o Anel Prístino sem usar Runa de Reparo.","Fim do jogo"],
+  ["stars","Era das Estrelas","Age of the Stars","G","Complete a quest da Ranni e, após o chefe final, use o sinal de invocação dela.","Fim do jogo (quest da Ranni)"],
+  ["frenzy","Lorde da Chama Frenética","Lord of Frenzied Flame","G","Aceite a chama dos Três Dedos e termine o jogo.","Esgotos de Leyndell (Subterranean Shunning-Grounds)"],
+  ["godrick","Portador de Fragmento, Godrick","Shardbearer Godrick","S","Derrotar Godrick, o Enxertado.","Castelo de Stormveil, Necrolimbo",1],
+  ["radahn","Portador de Fragmento, Radahn","Shardbearer Radahn","S","Derrotar Radahn, Flagelo Estelar.","Castelo da Juba Vermelha, Caelid (Festival de Radahn)",1],
+  ["morgott","Portador de Fragmento, Morgott","Shardbearer Morgott","S","Derrotar Morgott, o Rei Agouro.","Leyndell, Capital Real",1],
+  ["rykard","Portador de Fragmento, Rykard","Shardbearer Rykard","S","Derrotar Rykard, Lorde da Blasfêmia.","Mansão do Vulcão, Monte Gelmir",1],
+  ["malenia","Portadora de Fragmento, Malenia","Shardbearer Malenia","S","Derrotar Malenia, Lâmina de Miquella.","Raízes da Árvore Sacra, Elphael",1],
+  ["mohg","Portador de Fragmento, Mohg","Shardbearer Mohg","S","Derrotar Mohg, Lorde do Sangue.","Palácio de Mohgwyn",1],
+  ["maliketh","Maliketh, a Lâmina Negra","Maliketh the Black Blade","S","Derrotar Maliketh.","Farum Azula em Ruínas",1],
+  ["hoarah","Hoarah Loux, o Guerreiro","Hoarah Loux the Warrior","S","Derrotar Godfrey / Hoarah Loux.","Trono Prístino, Leyndell, Capital das Cinzas",1],
+  ["placidusax","Lorde Dragão Placidusax","Dragonlord Placidusax","S","Derrotar o Lorde Dragão Placidusax.","Farum Azula em Ruínas: da graça Ao Lado da Grande Ponte, desça pelo elevador, saia da igreja e procure a beirada sob o penhasco com árvores; use a opção “Deitar”",1],
+  ["slay","Armamento Mata-Deuses","God-Slaying Armament","S","Melhorar uma arma ao nível máximo (+25 comum ou +10 sombria).","Qualquer ferreiro"],
+  ["leg-arm","Armamentos Lendários","Legendary Armaments","S","Obter as 9 armas lendárias.","Veja o checklist Armas"],
+  ["leg-ash","Cinzas Lendárias","Legendary Ashen Remains","S","Obter as 6 cinzas espirituais lendárias.","Veja o checklist Cinzas"],
+  ["leg-spell","Feitiçarias e Encantamentos Lendários","Legendary Sorceries and Incantations","S","Obter as 7 feitiçarias e encantamentos lendários.","Veja o checklist Magias"],
+  ["leg-tal","Talismãs Lendários","Legendary Talismans","S","Obter os 8 talismãs lendários.","Veja o checklist Talismãs"],
+  ["rennala","Rennala, Rainha da Lua Cheia","Rennala, Queen of the Full Moon","B","Derrotar Rennala.","Academia de Raya Lucaria, Liurnia",1],
+  ["fortissax","Dragão Lich Fortissax","Lichdragon Fortissax","B","Derrotar Fortissax.","Profundezas da Raiz (Deeproot Depths), sonho da Fia (fim da quest dela)",1],
+  ["godskin-duo","Dupla Pele-de-Deus","Godskin Duo","B","Derrotar a dupla Pele-de-Deus.","Farum Azula em Ruínas (Templo do Dragão)",1],
+  ["fire-giant","Gigante de Fogo","Fire Giant","B","Derrotar o Gigante de Fogo.","Cumes dos Gigantes",1],
+  ["dragonkin","Soldado Dracônico de Nokstella","Dragonkin Soldier of Nokstella","B","Derrotar o Soldado Dracônico.","Rio Ainsel (subterrâneo de Liurnia)",1],
+  ["regal","Espírito Ancestral Régio","Regal Ancestor Spirit","B","Derrotar o Espírito Ancestral Régio.","Nokron, Hallowhorn Grounds (acenda as chamas)",1],
+  ["valiant","Gárgula Valente","Valiant Gargoyle","B","Derrotar a dupla de Gárgulas Valentes.","Aqueduto de Siofra, Nokron",1],
+  ["margit","Margit, o Agouro Cruel","Margit, the Fell Omen","B","Derrotar Margit.","Entrada do Castelo de Stormveil, Necrolimbo",1],
+  ["red-wolf","Lobo Vermelho de Radagon","Red Wolf of Radagon","B","Derrotar o Lobo Vermelho.","Academia de Raya Lucaria, Liurnia",1],
+  ["godskin-noble","Nobre Pele-de-Deus","Godskin Noble","B","Derrotar o Nobre Pele-de-Deus.","Mansão do Vulcão (Templo de Eiglay)",1],
+  ["makar","Serpe de Magma Makar","Magma Wyrm Makar","B","Derrotar a Serpe de Magma.","Precipício Coberto de Ruínas, norte de Liurnia",1],
+  ["godfrey","Godfrey, o Primeiro Lorde","Godfrey the First Lord","B","Derrotar a sombra dourada de Godfrey (opcional, fácil de passar batido).","Leyndell, Capital Real: da graça Muralha Oeste da Capital, siga as muralhas e suba pela raiz gigante até a sala no alto",1],
+  ["mohg-omen","Mohg, o Agouro","Mohg, the Omen","B","Derrotar Mohg, o Agouro.","Catedral dos Abandonados, esgotos de Leyndell",1],
+  ["mimic","Lágrima Imitadora","Mimic Tear","B","Derrotar a Lágrima Imitadora.","Nokron, Cidade Eterna",1],
+  ["loretta-hal","Loretta, Cavaleira da Árvore Sacra","Loretta, Knight of the Haligtree","B","Derrotar Loretta na Árvore Sacra.","Árvore Sacra de Miquella (antes de Elphael)",1],
+  ["astel","Astel, Nascido do Vazio","Astel, Naturalborn of the Void","B","Derrotar Astel.","Grande Claustro, depois do Lago da Podridão",1],
+  ["leonine","Bastardo Leonino","Leonine Misbegotten","B","Derrotar o Bastardo Leonino.","Castelo Morne, Península das Lágrimas",1],
+  ["royal-loretta","Cavaleira Real Loretta","Royal Knight Loretta","B","Derrotar a Cavaleira Real Loretta.","Mansão Caria, Liurnia",1],
+  ["elemer","Elemer do Espinheiro","Elemer of the Briar","B","Derrotar Elemer.","Castelo Sombreado, Planalto Altus",1],
+  ["ancestor","Espírito Ancestral","Ancestor Spirit","B","Derrotar o Espírito Ancestral.","Rio Siofra, Hallowhorn Grounds (acenda as chamas)",1],
+  ["niall","Comandante Niall","Commander Niall","B","Derrotar o Comandante Niall.","Castelo Sol, Cumes dos Gigantes",1],
+  ["roundtable","Fortaleza da Mesa Redonda","Roundtable Hold","B","Chegar à Fortaleza da Mesa Redonda.","Melina te convida depois que você ativa graças no mundo aberto, ou ao chegar ao Castelo de Stormveil (Margit)"],
+  ["great-rune","Grande Runa","Great Rune","B","Restaurar o poder de uma Grande Runa.","Torre Divina de Necrolimbo (depois de Godrick)"],
+  ["erdtree","Árvore Térrea em Chamas","Erdtree Aflame","B","Incendiar a Árvore Térrea.","Forja dos Gigantes, Cumes dos Gigantes"]
+ ],
+ cats:[["armas","Armas"],["cinzas","Cinzas"],["magias","Magias"],["talismas","Talismãs"],["quests","Quests"]],
+ /* items: [id, categoria, pt, en, onde, perdível] */
+ items:[
+  ["grafted","armas","Espada Grande de Lâmina Enxertada","Grafted Blade Greatsword","Recompensa do Bastardo Leonino, Castelo Morne (Península das Lágrimas)"],
+  ["night-flame","armas","Espada da Noite e da Chama","Sword of Night and Flame","Mansão Caria, Liurnia: desça da passarela para o telhado e entre no prédio; está num baú"],
+  ["ruins-gs","armas","Espada Grande das Ruínas","Ruins Greatsword","Castelo da Juba Vermelha (Caelid): recompensa da dupla Guerreiro Bastardo + Cavaleiro do Crisol, na praça. Faça antes de começar o festival: durante o festival a dupla some (volta depois que Radahn morre)"],
+  ["marais","armas","Espada do Carrasco de Marais","Marais Executioner's Sword","Recompensa de Elemer do Espinheiro, Castelo Sombreado"],
+  ["darkmoon-gs","armas","Espada Grande da Lua Sombria","Dark Moon Greatsword","Recompensa da Ranni no subsolo da Catedral de Manus Celes, depois que você coloca o Anel da Lua Sombria nela (fim da quest)"],
+  ["bolt","armas","Raio de Gransax","Bolt of Gransax","Leyndell, Capital Real: da graça do Santuário da Árvore Térrea, pegue o elevador e suba a lança gigante cravada na muralha","miss"],
+  ["eclipse","armas","Shotel do Eclipse","Eclipse Shotel","Castelo Sol (Cumes dos Gigantes): no altar da Igreja do Eclipse, logo depois de uma graça dentro do castelo"],
+  ["golden-order","armas","Espada Grande da Ordem Dourada","Golden Order Greatsword","Recompensa do Cruzado Bastardo, no fim da Caverna dos Desamparados (oeste, lado da Árvore Sacra: Campo Nevado Consagrado)"],
+  ["devourer","armas","Cetro do Devorador","Devourer's Scepter","Bernahl. Cedo: mate-o no Barracão do Mestre de Guerra (Colina da Tempestade, Necrolimbo), enquanto ele ainda estiver lá. Tarde: ele invade em Farum Azula, perto da torre ao sul da graça Ao Lado da Grande Ponte (depois de terminar a Mansão do Vulcão)"],
+  ["lhutel","cinzas","Lhutel, a Sem Cabeça","Lhutel the Headless","Sombra do Cemitério, Catacumbas da Ala do Mausoléu (Península das Lágrimas)"],
+  ["tiche","cinzas","Tiche, Faca Negra","Black Knife Tiche","Alecto, Líder dos Facas Negras, na Evergaol do Líder (Altar Lunar, Liurnia)"],
+  ["ogha","cinzas","Ogha, Cavaleiro da Juba Vermelha","Redmane Knight Ogha","Chefe Espírito de Árvore Pútrida, nas Catacumbas dos Mortos de Guerra (leste de Caelid). Só abre depois de derrotar Radahn"],
+  ["mimic-ash","cinzas","Cinzas da Lágrima Imitadora","Mimic Tear Ashes","Nokron, Cidade Eterna: baú atrás de porta de Chave de Espada de Pedra, perto do Campo Noturno Sagrado"],
+  ["kristoff","cinzas","Kristoff, Cavaleiro do Dragão Ancião","Ancient Dragon Knight Kristoff","Chefe Herói Ancestral de Zamor, no Túmulo do Herói Consagrado, a oeste de Leyndell (Planalto Altus)"],
+  ["finlay","cinzas","Finlay, Cavaleira da Podridão Imaculada","Cleanrot Knight Finlay","Elphael: baú numa sala ao lado do gazebo, depois da graça Sala de Orações. Um Cavaleiro da Podridão Imaculada guarda o caminho"],
+  ["fell-god","magias","Chama do Deus Caído","Flame of the Fell God","Adan, Ladrão do Fogo, na Evergaol do Malfeitor (Liurnia)"],
+  ["stars-ruin","magias","Estrelas da Ruína","Stars of Ruin","Feiticeiro Primevo Lusat, atrás da porta selada no fundo do Esconderijo de Sellia (Caelid). A entrada é uma parede ilusória atrás da maior lápide, a nordeste da Igreja da Peste. Para abrir a porta você precisa do Quebra-Selo Selliano, da quest da Sellen"],
+  ["greyoll","magias","Rugido de Greyoll","Greyoll's Roar","Mate a dragoa Greyoll (Dragonbarrow) e troque o Coração de Dragão na Catedral da Comunhão Dracônica (Caelid)"],
+  ["ranni-moon","magias","Lua Sombria de Ranni","Ranni's Dark Moon","Baú na Ascensão de Chelona, no planalto do Altar Lunar (Liurnia). A torre só abre depois que você encontra as 3 tartarugas espectrais (as “bestas sábias”) ao redor dela. O Altar Lunar só é acessível pela quest da Ranni"],
+  ["elden-stars","magias","Estrelas Prístinas","Elden Stars","Profundezas da Raiz (Deeproot Depths): num cadáver no fim da caverna cheia de formigas gigantes. Saindo da graça da Crista da Grande Cachoeira, vá para o oeste"],
+  ["comet-azur","magias","Cometa Azur","Comet Azur","Cadáver do Feiticeiro Primevo Azur, no penhasco atrás da Vila do Eremita (Monte Gelmir), passando pela Rainha Semi-Humana Maggie"],
+  ["founding-rain","magias","Chuva Fundadora de Estrelas","Founding Rain of Stars","Baú no alto da Ascensão Herética, nordeste dos Cumes dos Gigantes. O caminho é uma ponte quebrada com uma passarela invisível"],
+  ["radagon-icon","talismas","Ícone de Radagon","Radagon Icon","Academia de Raya Lucaria: depois do Lobo Vermelho (Salão de Debates), suba a escada até a janela quebrada e atravesse a plataforma à direita até o baú"],
+  ["radagon-sore","talismas","Selo da Ferida de Radagon","Radagon's Soreseal","Forte Faroth (Dragonbarrow): cadáver, descendo pelo buraco no telhado"],
+  ["godfrey-icon","talismas","Ícone de Godfrey","Godfrey Icon","Godefroy, o Enxertado, na Evergaol da Linhagem Dourada (Planalto Altus)"],
+  ["nokstella","talismas","Lua de Nokstella","Moon of Nokstella","Nokstella, Cidade Eterna: baú debaixo do grande trono, no fim das passarelas"],
+  ["marika-sore","talismas","Selo da Ferida de Marika","Marika's Soreseal","Elphael: sala com porta de Chave de Espada de Pedra"],
+  ["dragoncrest","talismas","Talismã de Escudo Grande com Brasão de Dragão","Dragoncrest Greatshield Talisman","Elphael: baú perto da graça do Canal de Drenagem (saia da graça e siga para fora)"],
+  ["old-lord","talismas","Talismã do Velho Lorde","Old Lord's Talisman","Farum Azula em Ruínas: baú cercado por Homens-Fera, perto da graça Ao Lado da Grande Ponte"],
+  ["erdtree-fav","talismas","Favor da Árvore Térrea +2","Erdtree's Favor +2","Leyndell, Capital das Cinzas: no alto de um galho grande no meio de um pátio amplo, no lado leste da capital. Só existe depois de Maliketh"],
+  ["q-ranni1","quests","Ranni: aceitar servi-la","Ranni's questline","Três Irmãs, Ascensão de Ranni (Liurnia). Depois da Mansão Caria"],
+  ["q-ranni2","quests","Ranni: Lâmina Mata-Dedos","Fingerslayer Blade","Nokron (abre após Radahn), Campo Noturno Sagrado. Entregue à Ranni"],
+  ["q-ranni3","quests","Ranni: Rio Ainsel, Nokstella e Lago da Podridão","Ainsel River / Lake of Rot","Siga pelo Rio Ainsel até Nokstella, atravesse o Lago da Podridão até o Grande Claustro e derrote Astel"],
+  ["q-ranni4","quests","Ranni: Anel da Lua Sombria","Dark Moon Ring","Depois de Astel, o caixão leva ao Altar Lunar. Coloque o anel na Ranni no subsolo da Catedral de Manus Celes. Libera o final Era das Estrelas"],
+  ["q-sellen","quests","Sellen: Quebra-Selo Selliano","Sellian Sealbreaker","A Sellen fica no porão das Ruínas do Ponto de Parada (Necrolimbo) e entrega o item durante a quest dela. Ele abre a porta do Lusat (Estrelas da Ruína)"],
+  ["q-med-l","quests","Medalhão Secreto da Árvore Sacra: metade de Albus","Haligtree Secret Medallion","Vila dos Albinauricos, ao sul da Academia (Liurnia): suba a ladeira a partir da graça e quebre o vaso grande, que é o Albus disfarçado"],
+  ["q-med-r","quests","Medalhão Secreto da Árvore Sacra: metade do Castelo Sol","Haligtree Secret Medallion","Castelo Sol: depois do Comandante Niall, vá às ameias e fale com o espírito. Com as duas metades, o Grande Elevador de Rold leva ao Campo Nevado Consagrado"],
+  ["q-mohgwyn","quests","Acesso ao Palácio de Mohgwyn","Mohgwyn Palace","Opção 1: quest do Varre, Máscara Branca (Medalha do Cavaleiro Sangue-Puro). Opção 2: portal nas ruínas do Campo Nevado Consagrado, liberado depois de vencer o invasor Nobre Sanguíneo"],
+  ["q-fia","quests","Quest da Fia (para Fortissax)","Fia's questline","1) Aceite o abraço da Fia na Mesa Redonda. 2) No Planalto Altus, peça o favor dela e receba a Adaga Desgastada. 3) Entregue a adaga ao D na Mesa Redonda (ele morre; pegue a armadura dele). 4) Vença os Campeões da Fia nas Profundezas da Raiz. 5) Abrace a Fia no Trono do Príncipe da Morte e escolha conversar em segredo. 6) Pegue a Marca Mortal no corpo da Ranni, no topo da Torre Divina de Liurnia (exige progresso na quest da Ranni) e entregue-a à Fia. 7) Entre no sonho dela: Fortissax"],
+  ["q-backup","quests","Backup do save antes do chefe final","Save backup","Na graça do Trono Prístino. Ver etapa 13"],
+  ["q-flame","quests","Chama Frenética (por último)","Three Fingers","Três Dedos, no fundo dos esgotos de Leyndell. Ao aceitar a chama, você fica preso a esse final, a não ser que use a Agulha de Miquella (etapa 13). Só depois do backup"]
+ ],
+ steps:[
+  {t:"Antes de tudo",a:"Preparação",p:"Nada aqui é difícil de perder, com uma exceção grande na etapa 7. Leia isto uma vez antes de começar.",c:["Classe: qualquer uma serve. Para corpo a corpo, Samurai ou Vagabundo são as mais fáceis; para magia, Astrólogo. Como presente inicial, a Semente Dourada dá uma carga extra de frasco logo no começo.","Atributos: suba Vigor (vida) até uns 40 até o meio do jogo e depois foque no atributo da sua arma. Você não precisa de Inteligência ou Fé para os troféus de magia: basta pegar o item.","Frascos: Sementes Douradas (pequenas árvores douradas espalhadas pelo mapa) aumentam a quantidade de usos. Lágrimas Sagradas (dentro de igrejas) aumentam a cura. Pegue todas que encontrar.","Melhoria de armas: armas comuns usam Pedras de Forja (até +25); armas únicas usam Pedras de Forja Sombrias (até +10). Escolha uma arma principal cedo e coloque tudo nela: o troféu Armamento Mata-Deuses sai sozinho no fim.","Mapa: cada região tem um pilar com o Fragmento de Mapa. Pegue-o primeiro ao chegar numa região nova; o mapa fica muito mais fácil de ler.","Cada etapa abaixo tem: nível sugerido (aproximado), o passo a passo na ordem e, no fim, as caixinhas do que marcar."],tips:["A platina é possível em uma só jogada: os 3 finais saem com backup do save (etapa 13).","Faça backup do save pela PS4 de vez em quando: Configurações → Gerenciamento de dados salvos de aplicativos → Dados salvos no armazenamento do sistema → Upload para armazenamento online (PS Plus) ou Copiar para USB. Feche o jogo antes."],x:[],m:"Terras Intermédias"},
+  {t:"Necrolimbo",a:"O começo (Limgrave)",lv:"1 a 30",x:["roundtable","margit","godrick","great-rune"],m:"Limgrave",c:["Depois do tutorial, descanse na graça O Primeiro Passo e siga até a Igreja de Elleh, logo à frente. Lá ficam uma mesa de forja e o mercador Kalé (vale comprar o Kit de Criação).","Descanse nas graças que encontrar. Por volta da 3ª, a Melina aparece: aceite a proposta. Você ganha o cavalo Torrent e passa a poder subir de nível.","À noite, volte à Igreja de Elleh: a Renna (que na verdade é a Ranni) te dá o Sino de Invocação Espiritual. Sem ele você não usa cinzas espirituais.","Pegue o Fragmento de Mapa de Necrolimbo Oeste, no pilar perto das Ruínas do Portão Frontal.","Ruínas do Ponto de Parada (Waypoint Ruins): no porão está a Sellen. Fale com ela e comece a quest; ela vai te dar o Quebra-Selo Selliano, necessário para as Estrelas da Ruína.","Explore Necrolimbo com calma: catacumbas, cavernas e túneis dão Pedras de Forja, Sementes Douradas e cinzas. Isso deixa as próximas áreas bem mais fáceis.","Siga a estrada principal para o norte até o Castelo de Stormveil. Margit, o Agouro Cruel, bloqueia a entrada (graça do Túnel da Guarda do Castelo). Se travar nele, explore mais e volte mais forte.","Dentro do castelo, o porteiro Gostoc sugere o caminho lateral: siga por ele. Godrick, o Enxertado, fica na parte alta do castelo.","A Melina te convida para a Fortaleza da Mesa Redonda (troféu). Lá, aceite o abraço da Fia para deixar a quest dela aberta. O ferreiro Hewg melhora armas ali.","Depois de Godrick, vá à graça da Ponte da Torre de Necrolimbo (leste do castelo), use o portal para atravessar a ponte quebrada e suba a Torre Divina de Necrolimbo. No topo, ative a Grande Runa (troféu)."]},
+  {t:"Península das Lágrimas",a:"Ao sul de Necrolimbo (Weeping Peninsula)",lv:"20 a 35",x:["leonine","grafted","lhutel"],m:"Weeping Peninsula",c:["No sul de Necrolimbo, atravesse a Ponte do Sacrifício e descanse na graça do outro lado.","Pegue o Fragmento de Mapa da Península, no pilar ao longo da estrada.","Catacumbas da Ala do Mausoléu (oeste da península): no fim, derrote a Sombra do Cemitério. Ela deixa Lhutel, a Sem Cabeça (cinza lendária).","Castelo Morne, na ponta sul: atravesse o castelo até o chefe Bastardo Leonino. Ele deixa a Espada Grande de Lâmina Enxertada (arma lendária)."],tips:["Pode fazer esta etapa antes de Margit: os inimigos daqui são mais fracos e ajudam a ganhar nível."]},
+  {t:"Liurnia dos Lagos",a:"Academia e Caria (Liurnia of the Lakes)",lv:"35 a 55",x:["red-wolf","rennala","radagon-icon","royal-loretta","night-flame","q-ranni1","makar","fell-god","q-med-l"],m:"Liurnia",c:["Saia pelos fundos de Stormveil: você chega à graça dos Penhascos Frente ao Lago. Pegue os Fragmentos de Mapa de Liurnia pelo caminho.","Chave da Academia: fica num cadáver encostado numa rocha, numa ilhota a oeste da Academia, ao lado do dragão Smarag dormindo. Dá para pegar a cavalo sem lutar.","Academia de Raya Lucaria: entre pelo portão principal com a chave e siga até o Salão de Debates. Derrote o Lobo Vermelho de Radagon.","Depois do Lobo, suba a escada até a janela quebrada e atravesse a plataforma à direita: no baú está o Ícone de Radagon (talismã lendário).","Continue até o fim da Academia e derrote Rennala, Rainha da Lua Cheia. Ela também passa a refazer seus atributos.","Vila dos Albinauricos (ao sul da Academia): suba a ladeira a partir da graça e quebre o vaso grande, que é o Albus disfarçado. Ele te dá uma metade do Medalhão Secreto da Árvore Sacra.","Evergaol do Malfeitor: derrote Adan, Ladrão do Fogo, e pegue a Chama do Deus Caído (encantamento lendário).","Mansão Caria (noroeste de Liurnia): atravesse a mansão. No caminho, desça da passarela para o telhado e entre no prédio: o baú tem a Espada da Noite e da Chama. No fim, derrote a Cavaleira Real Loretta.","Atrás da mansão ficam as Três Irmãs: suba a Ascensão de Ranni e aceite servir à Ranni. Fale também com Blaidd, Iji e Seluvis quando ela pedir.","Precipício Coberto de Ruínas (norte de Liurnia): desça até o fim e derrote a Serpe de Magma Makar. Esse caminho também leva ao Planalto Altus."]},
+  {t:"Caelid e Dragonbarrow",a:"Radahn e dragões",lv:"50 a 70",x:["q-sellen","stars-ruin","ruins-gs","radahn","ogha","greyoll","radagon-sore"],m:"Caelid",c:["Entre em Caelid pelo leste de Necrolimbo. A região tem muita podridão escarlate: leve Bolos Preservadores para curar.","Esconderijo de Sellia: a entrada é uma parede ilusória atrás da maior lápide, a nordeste da Igreja da Peste. No fundo, abra a porta selada com o Quebra-Selo Selliano e fale com o Lusat: Estrelas da Ruína.","Opcional, mas recomendado: no Pântano de Aeonia (sudoeste de Sellia), derrote o Comandante O'Neil e pegue a Agulha de Ouro Não Ligada (começo da quest da Millicent).","Castelo da Juba Vermelha: ANTES de falar com o Jerren, derrote a dupla Guerreiro Bastardo + Cavaleiro do Crisol na praça. Eles deixam a Espada Grande das Ruínas.","Fale com o Jerren para começar o Festival de Radahn. Na arena, invoque os aliados pelos sinais dourados e derrote Radahn, Flagelo Estelar.","Catacumbas dos Mortos de Guerra (leste de Caelid, só abrem depois de Radahn): derrote o Espírito de Árvore Pútrida e pegue Ogha, Cavaleiro da Juba Vermelha.","Dragonbarrow (norte de Caelid): mate a dragoa Greyoll e troque o Coração de Dragão por Rugido de Greyoll na Catedral da Comunhão Dracônica, ao sul.","Forte Faroth (Dragonbarrow): desça pelo buraco no telhado até o cadáver com o Selo da Ferida de Radagon. O forte também tem uma metade do Medalhão de Dectus; a outra fica no Forte Haight, no leste de Necrolimbo."],tips:["Derrotar Radahn faz cair uma estrela em Necrolimbo, perto do Bosque das Névoas: é a entrada de Nokron (etapa 5)."]},
+  {t:"Subterrâneo",a:"Siofra, Nokron, Ainsel, Lago da Podridão",lv:"55 a 80",x:["ancestor","regal","valiant","mimic","mimic-ash","q-ranni2","dragonkin","nokstella","q-ranni3","astel","q-ranni4","darkmoon-gs","ranni-moon","tiche","elden-stars"],m:"Nokron",c:["Rio Siofra: desça pelo Poço do Rio Siofra (leste de Necrolimbo). Nos Hallowhorn Grounds, acenda todas as chamas e derrote o Espírito Ancestral.","Nokron: entre pela cratera da estrela que caiu perto do Bosque das Névoas. Derrote a Lágrima Imitadora.","Campo Noturno Sagrado (Nokron): pegue a Lâmina Mata-Dedos. Ali perto, uma porta de Chave de Espada de Pedra guarda as Cinzas da Lágrima Imitadora.","Hallowhorn Grounds de Nokron: acenda as chamas e derrote o Espírito Ancestral Régio.","Aqueduto de Siofra: derrote a dupla de Gárgulas Valentes. O caixão depois delas leva às Profundezas da Raiz.","Profundezas da Raiz: a partir da graça da Crista da Grande Cachoeira, vá para o oeste até a caverna das formigas gigantes. No fim, num cadáver, estão as Estrelas Prístinas.","Volte à Ascensão de Ranni e entregue a Lâmina Mata-Dedos. A quest continua no subsolo.","Rio Ainsel: derrote o Soldado Dracônico de Nokstella.","Nokstella, Cidade Eterna: no fim das passarelas, embaixo do grande trono, o baú tem a Lua de Nokstella.","Lago da Podridão: atravesse até o Grande Claustro (leve muitos Bolos Preservadores) e derrote Astel, Nascido do Vazio. No caminho depois dele fica o Anel da Lua Sombria.","O caixão depois de Astel leva ao Altar Lunar. Lá: a Evergaol do Líder (Alecto deixa Tiche, Faca Negra), a Ascensão de Chelona (encontre as 3 tartarugas espectrais para abrir a torre; no baú, Lua Sombria de Ranni) e a Catedral de Manus Celes.","No subsolo da Catedral de Manus Celes, coloque o Anel da Lua Sombria na Ranni. Ela te dá a Espada Grande da Lua Sombria e libera o final Era das Estrelas."],tips:["Esta é a etapa mais longa. Pode dividir: faça Siofra e Nokron logo depois de Radahn e deixe Ainsel e o Lago da Podridão para quando estiver mais forte."]},
+  {t:"Planalto Altus e Monte Gelmir",a:"Planalto (Altus Plateau)",lv:"60 a 90",x:["godfrey-icon","elemer","marais","kristoff","comet-azur","godskin-noble","rykard"],m:"Altus Plateau",c:["Suba ao Planalto Altus pelo Grande Elevador de Dectus (com as duas metades do Medalhão de Dectus) ou pelo Precipício Coberto de Ruínas, depois de Makar.","Pegue o Fragmento de Mapa do Planalto Altus.","Quest da Fia: agora que você chegou ao Altus, abrace a Fia na Mesa Redonda e peça o favor. Ela te dá a Adaga Desgastada: entregue ao D, também na Mesa Redonda (ele morre; pegue a armadura dele).","Evergaol da Linhagem Dourada: derrote Godefroy, o Enxertado, e pegue o Ícone de Godfrey.","Túmulo do Herói Consagrado (a oeste de Leyndell): derrote o Herói Ancestral de Zamor e pegue Kristoff, Cavaleiro do Dragão Ancião.","Castelo Sombreado (entre o Altus e o Monte Gelmir): derrote Elemer do Espinheiro e pegue a Espada do Carrasco de Marais.","Monte Gelmir, Vila do Eremita: passe pela Rainha Semi-Humana Maggie e vá até o penhasco. O cadáver do Azur tem o Cometa Azur.","Mansão do Vulcão: fale com a Tanith. Siga até o Templo de Eiglay, derrote o Nobre Pele-de-Deus e depois Rykard, Lorde da Blasfêmia."],tips:["Terminar a Mansão do Vulcão faz o Bernahl invadir você mais tarde em Farum Azula (Cetro do Devorador), caso ainda não o tenha matado."]},
+  {t:"Leyndell, Capital Real",a:"Atenção: item perdível",lv:"80 a 100",x:["bolt","godfrey","morgott","mohg-omen"],m:"Leyndell",warn:"Pegue o Raio de Gransax AGORA. Depois que a capital vira Capital das Cinzas, ele some e o troféu Armamentos Lendários fica bloqueado nesta jogada.",c:["Para passar pelo portão da capital, você precisa ter 2 Grandes Runas (por exemplo, Godrick e Radahn ou Rykard). Entre pelos Arredores da Capital e pegue o Fragmento de Mapa.","Primeiro de tudo, o Raio de Gransax: da graça do Santuário da Árvore Térrea, pegue o elevador e suba a lança gigante cravada na muralha. A arma está no topo.","Godfrey, o Primeiro Lorde (opcional e escondido): da graça Muralha Oeste da Capital, siga pelas muralhas e suba pela raiz gigante até a sala no alto.","Derrote Morgott, o Rei Agouro. Depois descanse e fale com a Melina: ela te dá o Medalhão de Rold.","Esgotos (Subterranean Shunning-Grounds): chegue à Catedral dos Abandonados e derrote Mohg, o Agouro. Descanse na graça para poder voltar lá no fim.","NÃO desça até os Três Dedos agora: eles te prendem ao final da Chama Frenética e a Melina vai embora para sempre. Só a Agulha de Miquella desfaz a chama (etapa 13)."]},
+  {t:"Cumes dos Gigantes e Campo Nevado",a:"Norte gelado",lv:"100 a 130",x:["niall","eclipse","q-med-r","founding-rain","golden-order","q-mohgwyn","mohg"],m:"Mountaintops of the Giants",c:["Use o Medalhão de Rold no Grande Elevador de Rold (ao norte de Leyndell) e suba aos Cumes dos Gigantes. Pegue o Fragmento de Mapa.","Castelo Sol (nordeste dos Cumes): atravesse o castelo. No altar da Igreja do Eclipse está o Shotel do Eclipse. No fim, derrote o Comandante Niall.","Ainda no Castelo Sol, vá às ameias e fale com o espírito: ele te dá a outra metade do Medalhão Secreto da Árvore Sacra.","Ascensão Herética (nordeste dos Cumes): siga a ponte quebrada pela passarela invisível e suba a torre. No topo, o baú tem a Chuva Fundadora de Estrelas.","Volte ao Grande Elevador de Rold. Com as duas metades, troque a ação para levantar o Medalhão Secreto: o elevador leva ao Campo Nevado Consagrado.","Caverna dos Desamparados: derrote o Cruzado Bastardo e pegue a Espada Grande da Ordem Dourada.","Nas ruínas do Campo Nevado, vença o invasor Nobre Sanguíneo e use o portal até o Palácio de Mohgwyn. A outra opção é a Medalha do Cavaleiro Sangue-Puro, da quest do Varre.","Palácio de Mohgwyn: atravesse o palácio e derrote Mohg, Lorde do Sangue."],tips:["O Gigante de Fogo fica na etapa 10 porque a Forja vem logo depois dele, e descansar na Forja é o ponto sem volta."]},
+  {t:"Árvore Sacra e Elphael",a:"A área mais difícil (Haligtree)",lv:"120 a 150",x:["loretta-hal","finlay","marika-sore","dragoncrest","malenia"],m:"Haligtree",c:["No norte do Campo Nevado fica Ordina, Cidade Litúrgica. Acenda as velas das estátuas, em qualquer ordem (há inimigos invisíveis), e use o portal que aparece.","O portal leva à Árvore Sacra de Miquella. Desça pelos galhos com cuidado: as quedas matam.","Antes de Elphael, derrote Loretta, Cavaleira da Árvore Sacra.","Elphael: perto da graça Sala de Orações, o baú ao lado do gazebo tem Finlay, Cavaleira da Podridão Imaculada (um Cavaleiro da Podridão Imaculada guarda o caminho).","Elphael: abra a sala com a porta de Chave de Espada de Pedra e pegue o Selo da Ferida de Marika.","Elphael: perto da graça do Canal de Drenagem fica o baú com o Talismã de Escudo Grande com Brasão de Dragão.","Desça até as Raízes da Árvore Sacra e derrote Malenia, Lâmina de Miquella."],tips:["Se você está fazendo a quest da Millicent, ela termina aqui, na luta contra a Malenia. No final você recebe a agulha de volta e a leva até a flor escarlate na arena da Malenia: assim ela vira a Agulha de Miquella."]},
+  {t:"Gigante de Fogo e a Forja",a:"Ponto sem volta",lv:"120 ou mais",x:["fire-giant","erdtree"],m:"Forge of the Giants",warn:"Antes de descansar na Forja dos Gigantes, confira se o Raio de Gransax está marcado. Ao queimar a árvore você vai para Farum Azula.",c:["Volte aos Cumes dos Gigantes e derrote o Gigante de Fogo.","Antes de seguir, abra o checklist com “Esconder concluídos” e veja se falta algo da Capital Real (principalmente o Raio de Gransax).","Siga até a Forja dos Gigantes e descanse na graça. A Melina queima a Árvore Térrea (troféu) e você acorda em Farum Azula."]},
+  {t:"Farum Azula em Ruínas",a:"Céu em ruínas (Crumbling Farum Azula)",lv:"120 a 150",x:["godskin-duo","devourer","old-lord","placidusax","maliketh"],m:"Crumbling Farum Azula",c:["Siga pelo caminho principal até o Templo do Dragão e derrote a Dupla Pele-de-Deus.","Perto da graça Ao Lado da Grande Ponte: o baú cercado de Homens-Fera tem o Talismã do Velho Lorde.","Perto da torre ao sul da mesma graça, o Bernahl invade (se ainda estiver vivo) e deixa o Cetro do Devorador.","Placidusax: da graça Ao Lado da Grande Ponte, desça pelo elevador, saia da igreja e vá até a beirada sob o penhasco com árvores. Escolha “Deitar” para ir à arena.","No fim da área, derrote Maliketh, a Lâmina Negra. Depois dele, Leyndell vira Capital das Cinzas."]},
+  {t:"Leyndell, Capital das Cinzas",a:"Reta final",lv:"130 ou mais",x:["erdtree-fav","q-fia","fortissax","slay","leg-arm","leg-ash","leg-spell","leg-tal","hoarah"],m:"Leyndell Ashen Capital",c:["Você acorda na Capital das Cinzas. No lado leste, no alto de um galho grande no meio de um pátio, está o Favor da Árvore Térrea +2.","Quest da Fia: se ainda não terminou, pegue a Marca Mortal no corpo da Ranni, no topo da Torre Divina de Liurnia. Entregue à Fia no Trono do Príncipe da Morte (Profundezas da Raiz) e entre no sonho dela: Lichdragon Fortissax.","Melhore sua arma ao máximo (+25 comum ou +10 sombria) para o troféu Armamento Mata-Deuses.","Abra o checklist e confira os 4 troféus lendários. Se faltar algo, use “Esconder concluídos”.","Siga até o Trono Prístino e derrote Godfrey / Hoarah Loux."]},
+  {t:"Os 3 finais",a:"A platina",x:["q-backup","elden-lord","stars","q-flame","frenzy","plat"],m:"Elden Throne",c:["Na graça do Trono Prístino (antes da névoa do chefe final), feche o jogo e faça o backup do save.","Derrote o chefe final e escolha o final Lorde Prístino.","Restaure o backup. Derrote o chefe de novo e use o sinal da Ranni: Era das Estrelas.","Restaure o backup outra vez. Viaje até a graça da Catedral dos Abandonados, desça até os Três Dedos e aceite a chama. Volte e derrote o chefe: Lorde da Chama Frenética.","Com os 3 finais feitos, a platina Anel Prístino aparece."],tips:["Alternativa sem backup: faça um final por NG+ (o jogo recomeça com seus itens).","Aceitou a chama sem querer? Use a Agulha de Miquella na arena do Placidusax (Farum Azula, a mesma opção “Deitar”; não precisa vencer o dragão). A chama some e os outros 2 finais voltam. A Melina não volta, mas isso não afeta nenhum troféu. Lembre: com a chama removida, o troféu Lorde da Chama Frenética não vem; ele exige terminar o jogo com a chama, pelo backup ou em NG+."]}
+ ]
+},
+"dark-souls-r":{
+ name:"Dark Souls Remastered",short:"Dark Souls Remastered",img:"dark souls remastered ",
+ sub:"41 troféus, uma platina. Exige 2 jogadas completas e o começo de uma 3ª (NG++). Siga o roteiro na ordem e marque tudo.",
+ trophies:[
+  ["plat","A Alma Sombria","The Dark Soul","P","Obter todos os troféus.","Vem sozinha no fim"],
+  ["link-fire","Unir o Fogo","To Link the Fire","G","Final “Unir o Fogo”: depois de Gwyn, toque na fogueira.","Fornalha da Primeira Chama, fim do jogo"],
+  ["dark-lord","Senhor Sombrio","Dark Lord","G","Final “Senhor Sombrio”: depois de Gwyn, saia da arena sem tocar na fogueira.","Fornalha da Primeira Chama, fim do jogo (faça na 2ª jogada)"],
+  ["knight","Honra de Cavaleiro","Knight's Honor","S","Obter todas as armas raras (51 no checklist Armas).","Exige 3 jogadas: veja o checklist Armas"],
+  ["sage","Sabedoria de um Sábio","Wisdom of a Sage","S","Obter todas as feitiçarias (24).","Veja o checklist Feitiçarias"],
+  ["pyro","Laço de um Piromante","Bond of a Pyromancer","S","Obter todas as piromancias (19).","Veja o checklist Piromancias"],
+  ["maiden","Oração de uma Donzela","Prayer of a Maiden","S","Obter todos os milagres (23).","Veja o checklist Milagres"],
+  ["c-white","Pacto: Caminho do Branco","Covenant: Way of White","B","Entrar no pacto Caminho do Branco.","Petrus de Thorolund, Santuário do Elo de Fogo (antes do Demônio Capra)","pactos"],
+  ["c-princess","Pacto: Guarda da Princesa","Covenant: Princess's Guard","S","Entrar no pacto Guarda da Princesa.","Princesa Gwynevere, Anor Londo (depois de receber o Receptáculo do Lorde)","pactos"],
+  ["c-darkmoon","Pacto: Lâmina da Lua Sombria","Covenant: Blade of the Darkmoon","S","Entrar no pacto Lâmina da Lua Sombria.","Anor Londo, com o Anel da Sessão Lua Sombria equipado (antes de matar Gwyndolin)","pactos"],
+  ["c-sun","Pacto: Guerreiro da Luz Solar","Covenant: Warrior of Sunlight","S","Entrar no pacto Guerreiro da Luz Solar (25 de Fé).","Altar do Sol, Ponte do Dragão Infernal, Burgo dos Mortos-Vivos","pactos"],
+  ["c-forest","Pacto: Caçador da Floresta","Covenant: Forest Hunter","S","Entrar no pacto Caçador da Floresta.","Alvina, a gata, no Jardim da Raiz Negra","pactos"],
+  ["c-wraith","Pacto: Espectro Sombrio","Covenant: Darkwraith","S","Entrar no pacto Espectro Sombrio.","Kaathe, depois dos Quatro Reis (sem ter falado com Frampt sobre o Receptáculo)","pactos"],
+  ["c-dragon","Pacto: Caminho do Dragão","Covenant: Path of the Dragon","S","Entrar no pacto Caminho do Dragão.","Dragão Eterno, Lago de Cinzas","pactos"],
+  ["c-grave","Pacto: Servo do Senhor dos Túmulos","Covenant: Gravelord Servant","S","Entrar no pacto Servo do Senhor dos Túmulos.","Caixão nas Catacumbas, com um Olho da Morte (antes de matar Nito)","pactos"],
+  ["c-chaos","Pacto: Servo do Caos","Covenant: Chaos Servant","S","Entrar no pacto Servo do Caos.","Filha do Caos, atrás da parede ilusória perto do sino de Quelaag","pactos"],
+  ["w-normal","Arma Mais Forte","Strongest Weapon","B","Arma comum no máximo (+15).","Caminho comum até +15: Brasa Grande (Andre) e uma Placa de Titanita no último nível","melhorias"],
+  ["w-crystal","Arma de Cristal","Crystal Weapon","B","Arma de cristal no máximo (+5).","Sai de uma arma comum +10 com a Brasa de Cristal. O último nível pede Placa de Titanita","melhorias"],
+  ["w-lightning","Arma de Relâmpago","Lightning Weapon","B","Arma de relâmpago no máximo (+5).","Ferreiro Gigante (Anor Londo). O último nível pede Placa de Titanita","melhorias"],
+  ["w-raw","Arma Bruta","Raw Weapon","B","Arma bruta no máximo (+5).","Qualquer ferreiro (sai de uma arma comum +5)","melhorias"],
+  ["w-magic","Arma Mágica","Magic Weapon","B","Arma mágica no máximo (+10).","Brasa Mágica Grande (Rickert de Vinheim, Nova Londo). O último nível pede Placa de Titanita Azul","melhorias"],
+  ["w-enchant","Arma Encantada","Enchanted Weapon","B","Arma encantada no máximo (+5).","Brasa Encantada (Rickert). Usa a Placa Azul de novo: truque do backup ou 2ª jogada","melhorias"],
+  ["w-divine","Arma Divina","Divine Weapon","B","Arma divina no máximo (+10).","Brasa Divina Grande (Andre). O último nível pede Placa de Titanita Branca","melhorias"],
+  ["w-occult","Arma Oculta","Occult Weapon","B","Arma oculta no máximo (+5).","Brasa Sombria (Andre). Usa a Placa Branca de novo: truque do backup ou 2ª jogada","melhorias"],
+  ["w-fire","Arma de Fogo","Fire Weapon","B","Arma de fogo no máximo (+10).","Brasa de Chama Grande (Vamos, Catacumbas). O último nível pede Placa de Titanita Vermelha","melhorias"],
+  ["w-chaos","Arma do Caos","Chaos Weapon","B","Arma do caos no máximo (+5).","Brasa da Chama do Caos (Vamos). Usa a Placa Vermelha de novo: truque do backup ou 2ª jogada","melhorias"],
+  ["enkindle","Avivar","Enkindle","B","Avivar a chama de uma fogueira (em forma humana).","Qualquer fogueira, depois de recuperar a humanidade"],
+  ["estus","Frasco de Estus","Estus Flask","B","Obter o Frasco de Estus.","Asilo dos Mortos-Vivos do Norte (Oscar)"],
+  ["lordran","Chegar a Lordran","Reach Lordran","B","Chegar a Lordran.","Depois do Demônio do Asilo, o corvo te leva"],
+  ["bell1","Tocar o Sino (Igreja dos Mortos-Vivos)","Ring the Bell (Undead Church)","B","Tocar o Sino do Despertar da Igreja.","Topo da Igreja, depois das Gárgulas do Sino"],
+  ["bell2","Tocar o Sino (Domínio de Quelaag)","Ring the Bell (Quelaag's Domain)","B","Tocar o Sino do Despertar de Quelaag.","Depois de Quelaag, Cidade Infestada"],
+  ["rite","Rito de Avivamento","Rite of Kindling","B","Obter o Rito de Avivamento.","Recompensa do Pinwheel, Catacumbas"],
+  ["abyss","Arte da Caminhada no Abismo","Art of Abysswalking","B","Obter a Arte da Caminhada no Abismo (Pacto de Artorias).","Recompensa de Sif, Jardim da Raiz Negra"],
+  ["anor","Chegar a Anor Londo","Reach Anor Londo","S","Chegar a Anor Londo.","Depois da Fortaleza de Sen, os demônios te levam"],
+  ["vessel","Receptáculo do Lorde","Lordvessel","S","Obter o Receptáculo do Lorde.","Gwynevere, depois de Ornstein e Smough"],
+  ["nito","Derrotar Nito","Defeat Gravelord Nito","S","Derrotar Nito, Senhor dos Túmulos.","Fundo da Tumba dos Gigantes",1],
+  ["bed","Derrotar o Leito do Caos","Defeat Bed of Chaos","S","Derrotar o Leito do Caos.","Izalith Perdida",1],
+  ["kings","Derrotar os Quatro Reis","Defeat the Four Kings","S","Derrotar os Quatro Reis.","O Abismo, Ruínas de Nova Londo (precisa do Pacto de Artorias)",1],
+  ["seath","Derrotar Seath","Defeat Seath the Scaleless","S","Derrotar Seath, o Sem Escamas.","Caverna de Cristal",1],
+  ["gwyndolin","Derrotar Gwyndolin","Defeat the Dark Sun Gwyndolin","S","Derrotar Gwyndolin, o Sol Sombrio.","Anor Londo, atrás da estátua (entre no pacto da Lua Sombria antes)",1],
+  ["priscilla","Derrotar Priscilla","Defeat Crossbreed Priscilla","S","Derrotar Priscilla, a Híbrida.","Mundo Pintado de Ariamis",1]
+ ],
+ cats:[["armas","Armas raras"],["feitiços","Feitiçarias"],["piro","Piromancias"],["milagres","Milagres"],["pactos","Pactos"],["melhorias","Melhorias"],["quests","Quests e NPCs"]],
+ items:[
+  ["a-horn","armas","Chifre da Borboleta do Luar","Moonlight Butterfly Horn","Alma da Borboleta do Luar + lança +10 (Ferreiro Gigante, Anor Londo). Precisa de 2 almas da Borboleta: uma por jogada"],
+  ["a-crystalring","armas","Escudo do Anel de Cristal","Crystal Ring Shield","Alma da Borboleta do Luar + escudo +10 (Ferreiro Gigante)"],
+  ["a-chaosblade","armas","Lâmina do Caos","Chaos Blade","Alma de Quelaag + katana +10. Precisa de 2 almas de Quelaag: uma por jogada"],
+  ["a-furysword","armas","Espada da Fúria de Quelaag","Quelaag's Furysword","Alma de Quelaag + espada curva +10"],
+  ["a-gs-artorias","armas","Espadão de Artorias","Greatsword of Artorias","Alma de Sif + espada reta/espadão +10. As 3 armas de Artorias exigem 3 almas de Sif (NG, NG+ e NG++)"],
+  ["a-gs-cursed","armas","Espadão de Artorias (Amaldiçoado)","Greatsword of Artorias (Cursed)","Alma de Sif + espada reta/espadão no caminho oculto no máximo"],
+  ["a-shield-artorias","armas","Escudão de Artorias","Greatshield of Artorias","Alma de Sif + escudo +10"],
+  ["a-bonefist","armas","Punho de Osso de Dragão","Dragon Bone Fist","Núcleo do Golem de Ferro + manopla +10 (o Caestus custa 200 almas com o Andre). Precisa de 2 núcleos: um por jogada"],
+  ["a-golemaxe","armas","Machado do Golem","Golem Axe","Núcleo do Golem de Ferro + machado +10"],
+  ["a-lifehunt","armas","Foice Caçadora de Vidas","Lifehunt Scythe","Alma de Priscilla + alabarda +10"],
+  ["a-tincat","armas","Catalisador Lua Sombria de Estanho","Tin Darkmoon Catalyst","Alma de Gwyndolin + catalisador. Precisa de 2 almas de Gwyndolin: uma por jogada"],
+  ["a-darkmoonbow","armas","Arco da Lua Sombria","Darkmoon Bow","Alma de Gwyndolin + arco +10"],
+  ["a-smough","armas","Martelo de Smough","Smough's Hammer","Alma de Smough (mate Ornstein primeiro) + martelo +10 (use o Grande Porrete da Cidade Infestada). Faça na 1ª jogada"],
+  ["a-dragonslayer","armas","Lança Mata-Dragões","Dragonslayer Spear","Alma de Ornstein (mate Smough primeiro) + lança +10. Faça na 2ª jogada"],
+  ["a-greatlord","armas","Espadão do Grande Lorde","Great Lord Greatsword","Alma de Gwyn + espada reta/espadão +10. A alma de Gwyn só sai no fim da jogada: use-a na seguinte"],
+  ["a-drake","armas","Espada do Dragão","Drake Sword","Corte a cauda do Dragão Infernal: atire flechas de baixo da ponte, no Burgo dos Mortos-Vivos","miss"],
+  ["a-gargoyle","armas","Machado da Cauda da Gárgula","Gargoyle Tail Axe","Corte a cauda da Gárgula do Sino durante a luta","miss"],
+  ["a-kingaxe","armas","Machadão do Rei Dragão","Dragon King Greataxe","Corte a cauda do Dragão Escancarado, nas Profundezas","miss"],
+  ["a-dragongs","armas","Espadão do Dragão","Dragon Greatsword","Corte a cauda do Dragão Eterno, no Lago de Cinzas (golpes corpo a corpo na cauda)"],
+  ["a-priscilladagger","armas","Adaga de Priscilla","Priscilla's Dagger","Corte a cauda de Priscilla","miss"],
+  ["a-moonlight","armas","Espadão do Luar","Moonlight Greatsword","Corte a cauda de Seath (a mais difícil: use arma longa e ataques carregados)","miss"],
+  ["a-stonegs","armas","Espadão de Pedra","Stone Greatsword","Drop raro dos Cavaleiros de Pedra no Jardim da Raiz Negra. A Shiva do Leste também vende (pacto Caçador da Floresta)"],
+  ["a-stoneshield","armas","Escudão de Pedra","Stone Greatshield","Drop raro dos Cavaleiros de Pedra, Jardim da Raiz Negra"],
+  ["a-crescent","armas","Machado Crescente","Crescent Axe","Patches, a Hiena: mate-o ou compre dele depois no Santuário do Elo de Fogo"],
+  ["a-giantshield","armas","Escudo do Gigante","Giant's Shield","Drop raro das Sentinelas, Anor Londo"],
+  ["a-gianthalberd","armas","Alabarda do Gigante","Giant's Halberd","Drop raro das Sentinelas, Anor Londo"],
+  ["a-skshield","armas","Escudo do Cavaleiro de Prata","Silver Knight Shield","Drop dos Cavaleiros de Prata, Anor Londo"],
+  ["a-skspear","armas","Lança do Cavaleiro de Prata","Silver Knight Spear","Drop dos Cavaleiros de Prata, Anor Londo"],
+  ["a-sksword","armas","Espada Reta do Cavaleiro de Prata","Silver Knight Straight Sword","Drop dos Cavaleiros de Prata, Anor Londo"],
+  ["a-crest","armas","Escudo Brasonado","Crest Shield","Oscar, o Cavaleiro de Astora, na 2ª visita ao Asilo (ele estará hollow)"],
+  ["a-demoncat","armas","Catalisador do Demônio","Demon's Catalyst","Recompensa do Demônio Sábio do Fogo, Ruínas Demoníacas"],
+  ["a-izalithcat","armas","Catalisador de Izalith","Izalith Catalyst","Piromante na frente da névoa do Leito do Caos, Izalith Perdida"],
+  ["a-trident","armas","Tridente do Canalizador","Channeler's Trident","Drop dos Canalizadores, Arquivos do Duque (não renascem)","miss"],
+  ["a-grant","armas","Grant","Grant","Paladino Leeroy, que invade na Tumba dos Gigantes depois do Receptáculo do Lorde (não o derrube do penhasco)"],
+  ["a-sanctus","armas","Sanctus","Sanctus","Paladino Leeroy, Tumba dos Gigantes"],
+  ["a-bkshield","armas","Escudo do Cavaleiro Negro","Black Knight Shield","Drop dos Cavaleiros Negros, Fornalha da Primeira Chama"],
+  ["a-bksword","armas","Espada do Cavaleiro Negro","Black Knight Sword","Drop dos Cavaleiros Negros, Fornalha da Primeira Chama"],
+  ["a-bkaxe","armas","Machadão do Cavaleiro Negro","Black Knight Greataxe","Drop dos Cavaleiros Negros, Fornalha da Primeira Chama"],
+  ["a-bkgs","armas","Espadão do Cavaleiro Negro","Black Knight Greatsword","Drop dos Cavaleiros Negros, Fornalha da Primeira Chama"],
+  ["a-bkhalberd","armas","Alabarda do Cavaleiro Negro","Black Knight Halberd","Drop dos Cavaleiros Negros, Fornalha da Primeira Chama (o drop mais raro)"],
+  ["a-astora","armas","Espada Reta de Astora","Astora's Straight Sword","Cadáver no Vale dos Dragões"],
+  ["a-dragoncrest","armas","Escudo do Brasão do Dragão","Dragon Crest Shield","Cadáver no Vale dos Dragões"],
+  ["a-blackiron","armas","Escudão de Ferro Negro","Black Iron Greatshield","Cadáver em Anor Londo"],
+  ["a-dragontooth","armas","Dente de Dragão","Dragon Tooth","Baú atrás da lareira ilusória (sala dos 4 baús), Anor Londo"],
+  ["a-havelshield","armas","Escudão de Havel","Havel's Greatshield","Mesmo lugar: baús atrás da lareira ilusória, Anor Londo"],
+  ["a-greatbow","armas","Grande Arco Mata-Dragões","Dragonslayer Greatbow","Cadáver numa beirada, antes de Ornstein e Smough: pule pela janela, Anor Londo"],
+  ["a-bloodshield","armas","Escudo de Sangue","Bloodshield","Cadáver na ponte do Mundo Pintado de Ariamis"],
+  ["a-velka","armas","Rapieira de Velka","Velka's Rapier","Mundo Pintado de Ariamis, na área aberta com a Chave do Anexo"],
+  ["a-effigy","armas","Escudo da Efígie","Effigy Shield","Cadáver na Tumba dos Gigantes"],
+  ["a-gravesword","armas","Espada do Senhor dos Túmulos","Gravelord Sword","Entrar no pacto Servo do Senhor dos Túmulos"],
+  ["a-darkhand","armas","Mão Sombria","Dark Hand","Entrar no pacto Espectro Sombrio"],
+  ["s-arrow","feitiços","Flecha da Alma","Soul Arrow","Griggs de Vinheim (vende no Santuário do Elo de Fogo depois de solto)"],
+  ["s-heavyarrow","feitiços","Flecha da Alma Pesada","Heavy Soul Arrow","Griggs de Vinheim"],
+  ["s-greatarrow","feitiços","Grande Flecha da Alma","Great Soul Arrow","Griggs de Vinheim"],
+  ["s-greatheavy","feitiços","Grande Flecha da Alma Pesada","Great Heavy Soul Arrow","Griggs de Vinheim"],
+  ["s-fall","feitiços","Controle de Queda","Fall Control","Griggs de Vinheim"],
+  ["s-magicweapon","feitiços","Arma Mágica","Magic Weapon","Griggs de Vinheim"],
+  ["s-greatmagicweapon","feitiços","Grande Arma Mágica","Great Magic Weapon","Griggs ou Big Hat Logan"],
+  ["s-decoy","feitiços","Chamariz Aural","Aural Decoy","Griggs de Vinheim"],
+  ["s-shield","feitiços","Escudo Mágico","Magic Shield","Griggs de Vinheim"],
+  ["s-hush","feitiços","Silêncio","Hush","Griggs de Vinheim (deixa ao morrer, depois de você comprar o resto)"],
+  ["s-resist","feitiços","Resistir à Maldição","Resist Curse","Ingward, no topo das Ruínas de Nova Londo"],
+  ["s-hiddenbody","feitiços","Corpo Oculto","Hidden Body","Dusk de Oolacile (solte-a no Jardim da Raiz Negra)"],
+  ["s-light","feitiços","Lançar Luz","Cast Light","Dusk de Oolacile"],
+  ["s-repair","feitiços","Reparar","Repair","Dusk de Oolacile"],
+  ["s-chameleon","feitiços","Camaleão","Chameleon","Dusk de Oolacile"],
+  ["s-hiddenweapon","feitiços","Arma Oculta","Hidden Weapon","Dusk de Oolacile"],
+  ["s-soulmass","feitiços","Massa de Alma Teleguiada","Homing Soulmass","Big Hat Logan (depois de solto na Fortaleza de Sen)"],
+  ["s-spear","feitiços","Lança da Alma","Soul Spear","Big Hat Logan"],
+  ["s-crystalspear","feitiços","Lança da Alma de Cristal","Crystal Soul Spear","Big Hat Logan, depois de solto nos Arquivos do Duque"],
+  ["s-crystalweapon","feitiços","Arma Mágica de Cristal","Crystal Magic Weapon","Big Hat Logan, depois dos Arquivos"],
+  ["s-crystalsoulmass","feitiços","Massa de Alma de Cristal Teleguiada","Homing Crystal Soulmass","Big Hat Logan, depois dos Arquivos"],
+  ["s-whitebreath","feitiços","Sopro do Dragão Branco","White Dragon Breath","Big Hat Logan, ao morrer, depois de Seath (ele enlouquece nos Arquivos)"],
+  ["s-remedy","feitiços","Remédio","Remedy","Baú na Cidade Infestada, perto da roda d'água"],
+  ["s-strongshield","feitiços","Escudo Mágico Forte","Strong Magic Shield","Baú nos Arquivos do Duque (nível alto, parte interna)"],
+  ["p-combustion","piro","Combustão","Combustion","Laurentius (solte-o do barril nas Profundezas). Compre tudo dele antes de ir à Cidade Infestada"],
+  ["p-fireball","piro","Bola de Fogo","Fireball","Laurentius"],
+  ["p-ironflesh","piro","Carne de Ferro","Iron Flesh","Laurentius"],
+  ["p-flashsweat","piro","Suor Rápido","Flash Sweat","Laurentius"],
+  ["p-fireorb","piro","Orbe de Fogo","Fire Orb","Laurentius"],
+  ["p-greatcomb","piro","Grande Combustão","Great Combustion","Quelana de Izalith (aparece na Cidade Infestada com Chama de Piromancia +10)"],
+  ["p-firewhip","piro","Chicote de Fogo","Fire Whip","Quelana de Izalith"],
+  ["p-rapport","piro","Afinidade Morta-Viva","Undead Rapport","Quelana de Izalith"],
+  ["p-greatfireball","piro","Grande Bola de Fogo","Great Fireball","Quelana de Izalith"],
+  ["p-firestorm","piro","Tempestade de Fogo","Firestorm","Quelana de Izalith"],
+  ["p-tempest","piro","Tormenta de Fogo","Fire Tempest","Presente da Quelana depois que você derrota o Leito do Caos"],
+  ["p-poison","piro","Névoa Venenosa","Poison Mist","Eingyi (vira vendedor depois que você vira “cabeça de ovo” nas Ruínas Demoníacas)"],
+  ["p-toxic","piro","Névoa Tóxica","Toxic Mist","Eingyi"],
+  ["p-within","piro","Poder Interior","Power Within","Cidade Infestada, numa beirada (cuidado com o inimigo que se cola na parede)"],
+  ["p-acid","piro","Surto Ácido","Acid Surge","Mundo Pintado de Ariamis, perto do cemitério"],
+  ["p-firesurge","piro","Surto de Fogo","Fire Surge","Mundo Pintado de Ariamis, perto do Zumbi Inchado (pelo poço e túneis)"],
+  ["p-chaoswhip","piro","Chicote de Fogo do Caos","Chaos Fire Whip","Baú em Izalith Perdida, depois da névoa do Leito do Caos"],
+  ["p-chaosball","piro","Grande Bola de Fogo do Caos","Great Chaos Fireball","Presente ao entrar no pacto Servo do Caos"],
+  ["p-chaosstorm","piro","Tempestade do Caos","Chaos Storm","Ofereça 30 de Humanidade à Filha do Caos (uma de cada vez)"],
+  ["m-karmic","milagres","Justiça Cármica","Karmic Justice","Oswald de Carim, no pé da torre da Paróquia (40.000 almas)"],
+  ["m-emit","milagres","Emitir Força","Emit Force","Presente do Siegmeyer de Catarina ao fim da quest dele"],
+  ["m-heal","milagres","Cura","Heal","Petrus ou Rhea de Thorolund (Rhea é bem mais barata)"],
+  ["m-seek","milagres","Buscar Orientação","Seek Guidance","Petrus ou Rhea"],
+  ["m-homeward","milagres","Volta ao Lar","Homeward","Petrus ou Rhea"],
+  ["m-force","milagres","Força","Force","Petrus ou Rhea"],
+  ["m-greatheal","milagres","Grande Cura","Great Heal","Rhea de Thorolund"],
+  ["m-excerpt","milagres","Trecho da Grande Cura","Great Heal Excerpt","Rhea de Thorolund"],
+  ["m-barrier","milagres","Barreira Mágica","Magic Barrier","Rhea de Thorolund"],
+  ["m-wrath","milagres","Ira dos Deuses","Wrath of the Gods","Rhea de Thorolund"],
+  ["m-replenish","milagres","Reabastecimento","Replenishment","Presente da Rhea depois que você mata os 2 guarda-costas dela, hollow, na Tumba dos Gigantes"],
+  ["m-tranquil","milagres","Caminhada Tranquila da Paz","Tranquil Walk of Peace","Cadáver nas Catacumbas"],
+  ["m-greatbarrier","milagres","Grande Barreira Mágica","Great Magic Barrier","Cadáver no Lago de Cinzas"],
+  ["m-vow","milagres","Voto de Silêncio","Vow of Silence","Cadáver no Mundo Pintado de Ariamis (área da Chave do Anexo)"],
+  ["m-sunblade","milagres","Lâmina da Luz Solar","Sunlight Blade","Baú em Anor Londo, depois de Gwyndolin"],
+  ["m-soothing","milagres","Luz Solar Calmante","Soothing Sunlight","Arquivos do Duque: Pisacas nas celas da prisão"],
+  ["m-bountiful","milagres","Luz Solar Abundante","Bountiful Sunlight","Arquivos do Duque: Pisacas nas celas da prisão"],
+  ["m-lspear","milagres","Lança de Relâmpago","Lightning Spear","Ao entrar no pacto Guerreiro da Luz Solar"],
+  ["m-greatlspear","milagres","Grande Lança de Relâmpago","Great Lightning Spear","Ofereça 10 Medalhas do Sol no altar (farm: Insetos do Caos em Izalith Perdida)"],
+  ["m-sunspear","milagres","Lança da Luz Solar","Sunlight Spear","Ofereça uma Alma de Gwyn no altar do Guerreiro da Luz Solar (na 2ª ou 3ª jogada)"],
+  ["m-gravedance","milagres","Dança da Espada do Senhor dos Túmulos","Gravelord Sword Dance","Ao entrar no pacto Servo do Senhor dos Túmulos"],
+  ["m-gravegreat","milagres","Dança do Espadão do Senhor dos Túmulos","Gravelord Greatsword Dance","Ofereça 10 Olhos da Morte no caixão de Nito"],
+  ["m-darkmoon","milagres","Lâmina da Lua Sombria","Darkmoon Blade","Ofereça 10 Lembranças de Represália (farm: Demônios Corvo em Ariamis). Antes de matar Gwyndolin"],
+  ["q-petrus","quests","Rhea e Petrus: compre os milagres cedo","Rhea / Petrus","Quando a Rhea sair do Santuário rumo às Catacumbas, a quest dela pode terminar mal. Compre tudo antes"],
+  ["q-griggs","quests","Soltar o Griggs","Griggs of Vinheim","Burgo Inferior: compre a Chave da Residência com o mercador e abra a porta do Griggs. Ele vai para o Santuário"],
+  ["q-logan","quests","Soltar o Big Hat Logan (2 vezes)","Big Hat Logan","1ª: cela na Fortaleza de Sen (Chave da Gaiola). 2ª: cela nos Arquivos do Duque. Ele precisa estar vivo para vender as de cristal"],
+  ["q-laurentius","quests","Soltar o Laurentius","Laurentius","Barril nas Profundezas, perto do açougueiro. Ele vai para o Santuário"],
+  ["q-dusk","quests","Soltar a Dusk","Dusk of Oolacile","Bacia da Raiz Negra: mate a Hidra e depois o Golem de Cristal Dourado; invoque a Dusk pelo sinal e fale com ela"],
+  ["q-siegmeyer","quests","Quest do Siegmeyer","Siegmeyer of Catarina","Fortaleza de Sen → Anor Londo (ajude contra os Cavaleiros de Prata) → Santuário → Cidade Infestada / Izalith. O presente é Emitir Força"],
+  ["q-crest","quests","Brasão de Artorias","Crest of Artorias","Andre (Paróquia) vende por 20.000 almas. Abre a porta do Jardim da Raiz Negra (Alvina, Sif)"],
+  ["q-darkmoonring","quests","Anel da Sessão Lua Sombria","Darkmoon Seance Ring","Caixão nas Catacumbas (depois da parede quebrável, área da 2ª fogueira)"],
+  ["q-eyes","quests","Olhos da Morte","Eye of Death","3 Olhos atrás do Demônio de Titanita no corredor longo das Catacumbas. Use 1 para entrar no pacto, depois junte 10"],
+  ["q-slabs","quests","Truque do backup para as Placas","Titanite Slabs","Faça backup do save, use a placa, ganhe o troféu e restaure o backup para reusar a placa em outro troféu"]
+ ],
+ steps:[
+  {t:"Antes de tudo",a:"Plano da platina",p:"A platina de Dark Souls exige 2 jogadas completas e o começo de uma 3ª (NG++), porque várias armas usam a alma do mesmo chefe mais de uma vez. Nada aqui te prende para sempre: o que perder, pega na jogada seguinte.",c:["1ª jogada (NG): faça tudo o que der, incluindo todos os pactos, todas as magias, os cortes de cauda, o final Unir o Fogo e o Martelo de Smough.","2ª jogada (NG+): pegue as segundas almas (Borboleta, Quelaag, Golem, Gwyndolin, Sif), mate Smough antes de Ornstein (Lança Mata-Dragões), use a Alma de Gwyn da 1ª jogada e faça o final Senhor Sombrio.","3ª jogada (NG++), curta: só até Sif (3ª alma de Sif) e Anor Londo, para forjar a última arma de Artorias e usar a 2ª Alma de Gwyn.","Atributos: para as magias você só precisa comprar e pegar, mas para entrar no pacto Guerreiro da Luz Solar precisa de 25 de Fé. Vigor e Resistência primeiro.","Itens úteis: o Anel da Serpente Dourada Cobiçosa (Fortaleza de Sen) aumenta a chance de drops; use-o ao farmar armas dos Cavaleiros.","Faça backup do save antes de cada chefe com cauda e antes de usar Placas de Titanita (veja Quests e NPCs)."],tips:["Faça backup do save pela PS4: Configurações → Gerenciamento de dados salvos de aplicativos → Upload para armazenamento online (PS Plus) ou Copiar para USB. Feche o jogo antes."],x:["q-slabs"],m:"Lordran map"},
+  {t:"Asilo e chegada a Lordran",a:"O começo (Northern Undead Asylum)",lv:"1 a 10",x:["estus","lordran"],m:"Undead Asylum",c:["Saia da cela e siga o tutorial. Fuja do Demônio do Asilo na primeira vez.","O cavaleiro Oscar te dá o Frasco de Estus (troféu) e a chave do térreo.","Volte e derrote o Demônio do Asilo por cima (ataque mergulhando).","No topo, o corvo te leva: troféu Chegar a Lordran ao chegar no Santuário do Elo de Fogo."]},
+  {t:"Santuário, Burgo e Paróquia",a:"Undead Burg e Undead Parish",lv:"10 a 30",x:["enkindle","c-white","q-petrus","m-heal","m-seek","m-homeward","m-force","q-griggs","s-arrow","s-heavyarrow","s-greatarrow","s-greatheavy","s-fall","s-magicweapon","s-decoy","s-shield","s-hush","a-drake","a-gargoyle","bell1","m-karmic","q-crest","c-sun","m-lspear"],m:"Undead Burg",c:["Santuário do Elo de Fogo: use uma Humanidade para virar humano e avive a fogueira (troféu Avivar).","Fale com o Petrus de Thorolund até ele oferecer o pacto Caminho do Branco e aceite (troféu). Faça isso ANTES de matar o Demônio Capra.","Burgo dos Mortos-Vivos: compre a Chave da Residência com o Mercador Morto-Vivo e use-a para soltar o Griggs no Burgo Inferior (feitiçarias).","Drake Sword: debaixo da ponte do Dragão Infernal, atire flechas na cauda até ela cair. Leve arco e muitas flechas.","Derrote o Demônio Taurino. Mais à frente, na Igreja, derrote as Gárgulas do Sino e corte a cauda de uma delas durante a luta (Machado da Cauda da Gárgula). Faça backup antes.","Suba e toque o sino da Igreja (troféu). O Oswald de Carim aparece no pé da torre: Justiça Cármica custa 40.000 almas (compre quando puder).","Andre, o ferreiro, fica na Paróquia. Junte 20.000 almas para comprar o Brasão de Artorias.","Assim que a Rhea aparecer no Santuário, compre todos os milagres dela (é mais barato que com o Petrus).","Pacto Guerreiro da Luz Solar: com 25 de Fé, vá até a estátua quebrada no fim da Ponte do Dragão Infernal (suba a escada à direita da fogueira) e entre no pacto (troféu + Lança de Relâmpago). Se ainda não tiver a Fé, volte depois."]},
+  {t:"Profundezas e Burgo Inferior",a:"The Depths",lv:"25 a 35",x:["m-greatheal","m-excerpt","m-barrier","m-wrath","q-laurentius","p-combustion","p-fireball","p-ironflesh","p-flashsweat","p-fireorb","a-kingaxe"],m:"The Depths",c:["Burgo Inferior: derrote o Demônio Capra (com a chave dele você abre as Profundezas).","Depois do Capra, a Rhea aparece no Santuário: compre os outros milagres dela (Grande Cura, Trecho da Grande Cura, Barreira Mágica, Ira dos Deuses).","Profundezas: solte o Laurentius do barril perto do açougueiro. Ele vai para o Santuário: compre as 5 piromancias dele antes de ir à Cidade Infestada.","Dragão Escancarado (chefe opcional): corte a cauda para o Machadão do Rei Dragão. Faça backup antes."]},
+  {t:"Jardim da Raiz Negra",a:"Darkroot Garden",lv:"30 a 45",x:["c-forest","q-dusk","s-hiddenbody","s-light","s-repair","s-chameleon","s-hiddenweapon","a-stonegs","a-stoneshield","abyss"],m:"Darkroot Garden",c:["Use o Brasão de Artorias na porta trancada perto da fogueira escondida antes da Borboleta do Luar.","Lá dentro, na construção pequena à esquerda, fale com a gata Alvina e entre no pacto Caçador da Floresta (troféu).","Derrote a Borboleta do Luar e guarde a alma (Chifre ou Escudo do Anel de Cristal).","Bacia da Raiz Negra: mate a Hidra e depois o Golem de Cristal Dourado. Invoque a Dusk pelo sinal e fale com ela: compre as 5 feitiçarias.","Farme os Cavaleiros de Pedra pelo Espadão e o Escudão de Pedra (drops raros).","Derrote Sif, o Grande Lobo: ganha o Pacto de Artorias (troféu Arte da Caminhada no Abismo) e a Alma de Sif."],tips:["Guarde a alma de Sif para uma das 3 armas de Artorias. As outras duas saem nas jogadas seguintes."]},
+  {t:"Cidade Infestada, Quelaag e Lago de Cinzas",a:"Blighttown",lv:"35 a 50",x:["p-within","s-remedy","bell2","c-chaos","p-chaosball","p-chaosstorm","c-dragon","a-dragongs","m-greatbarrier"],m:"Blighttown",c:["Leve antídotos (veneno e toxina). Pegue Poder Interior (piromancia) numa beirada e o Grande Porrete (para o Martelo de Smough).","Baú perto da roda d'água: Remédio (feitiçaria).","Derrote Quelaag e guarde a alma. Toque o segundo sino (troféu).","Perto do sino, atrás da parede ilusória: fale com o Eingyi, aceite, e entre no pacto Servo do Caos com a Filha do Caos (troféu + Grande Bola de Fogo do Caos).","Ofereça 30 de Humanidade à Filha do Caos, uma de cada vez: Tempestade do Caos.","Lago de Cinzas: da fogueira da Cidade Infestada, vá à esquerda até o tronco inclinado, bata nas duas paredes ilusórias e desça o Grande Oco. Pegue a Grande Barreira Mágica num cadáver.","No fim do lago, fale com o Dragão Eterno: pacto Caminho do Dragão (troféu). Corte a cauda dele com golpes corpo a corpo (Espadão do Dragão)."]},
+  {t:"Fortaleza de Sen",a:"Sen's Fortress",lv:"45 a 55",x:["q-logan","s-soulmass","s-spear","s-greatmagicweapon","anor"],m:"Sen's Fortress",c:["Atravesse a fortaleza (armadilhas e lâminas pendulares).","Pegue a Chave da Gaiola e solte o Big Hat Logan da cela. Ele vai para o Santuário: compre as feitiçarias dele.","Siegmeyer: ajude-o quando ele travar no caminho para continuar a quest.","Derrote o Golem de Ferro e guarde o núcleo (Punho de Osso de Dragão ou Machado do Golem).","Os demônios te levam a Anor Londo (troféu)."]},
+  {t:"Anor Londo e Mundo Pintado",a:"Anor Londo e Painted World of Ariamis",lv:"50 a 70",x:["a-crest","a-greatbow","a-dragontooth","a-havelshield","a-blackiron","a-skshield","a-skspear","a-sksword","a-giantshield","a-gianthalberd","a-smough","vessel","c-princess","priscilla","a-priscilladagger","a-lifehunt","a-bloodshield","a-velka","m-vow","p-acid","p-firesurge"],m:"Anor Londo",c:["Pegue o Escudão de Ferro Negro e o Grande Arco Mata-Dragões (cadáver na beirada antes de Ornstein e Smough; pule pela janela).","Sala dos 4 baús atrás da lareira ilusória: Dente de Dragão e Escudão de Havel.","Farme Cavaleiros de Prata e Sentinelas pelos drops raros (use o Anel da Serpente Dourada Cobiçosa).","Ajude o Siegmeyer contra os Cavaleiros de Prata (fora da sala) para a quest dele.","Ornstein e Smough: mate ORNSTEIN primeiro, depois Smough, e fique com a Alma de Smough (Martelo de Smough, com o Grande Porrete +10).","Fale com a Gwynevere: Receptáculo do Lorde (troféu). Fale de novo e entre no pacto Guarda da Princesa (troféu).","Ferreiro Gigante (Anor Londo): forje as armas de alma (ele só faz armas de chefe).","Mundo Pintado de Ariamis: pegue a Boneca Peculiar no Asilo (2ª visita, onde também está o Oscar hollow com o Escudo Brasonado) e toque na pintura de Anor Londo.","Em Ariamis: Escudo de Sangue (ponte), Rapieira de Velka e Voto de Silêncio (Chave do Anexo), Surto Ácido e Surto de Fogo. Farme os Demônios Corvo (Lembranças de Represália).","Derrote Priscilla: corte a cauda (Adaga) e guarde a alma (Foice Caçadora de Vidas). Faça backup antes."],tips:["O Oscar hollow do Escudo Brasonado fica no Asilo, onde você volta para pegar a Boneca Peculiar."],warn:"Na 1ª jogada mate Ornstein primeiro (Alma de Smough). Na 2ª jogada, faça o contrário (Alma de Ornstein → Lança Mata-Dragões)."},
+  {t:"Catacumbas e Tumba dos Gigantes",a:"Catacombs e Tomb of the Giants",lv:"55 a 70",x:["a-crescent","q-darkmoonring","q-eyes","c-grave","a-gravesword","m-gravedance","m-gravegreat","m-tranquil","rite","m-replenish","a-effigy","a-grant","a-sanctus","nito"],m:"Tomb of the Giants",c:["Leve uma arma divina contra os esqueletos (ou mate os Necromantes que os reviveram).","Patches, a Hiena, te empurra num buraco na Tumba dos Gigantes. Depois ele vai para o Santuário: compre o Machado Crescente dele (ou mate-o).","Pegue o Anel da Sessão Lua Sombria num caixão e a Caminhada Tranquila da Paz num cadáver.","Atrás do Demônio de Titanita, no corredor longo: 3 Olhos da Morte. Use o caixão saliente, escolha “Aninhar-se” e entre no pacto Servo do Senhor dos Túmulos (troféu, espada e milagre). Faça isso ANTES de matar Nito.","Junte 10 Olhos da Morte e ofereça no caixão: Dança do Espadão do Senhor dos Túmulos.","Derrote o Pinwheel: Rito de Avivamento (troféu).","Tumba dos Gigantes: pegue o Escudo da Efígie. Mate os 2 guarda-costas hollow da Rhea para ganhar o Reabastecimento.","Depois de ter o Receptáculo, o Paladino Leeroy invade aqui: Grant e Sanctus (não o derrube do penhasco).","Derrote Nito, Senhor dos Túmulos (troféu)."]},
+  {t:"Lua Sombria e Gwyndolin",a:"Blade of the Darkmoon",lv:"60 a 75",x:["c-darkmoon","m-darkmoon","m-sunblade","gwyndolin","a-tincat"],m:"Anor Londo Darkmoon",c:["Em Anor Londo, abaixe a escada em espiral do centro com o Anel da Sessão Lua Sombria equipado e ajoelhe-se quando a voz falar: pacto Lâmina da Lua Sombria (troféu).","Ofereça 10 Lembranças de Represália: Lâmina da Lua Sombria (milagre).","Só depois disso, entre na névoa de Gwyndolin e derrote-o (troféu). Guarde a alma (Catalisador ou Arco).","O baú liberado depois dele tem a Lâmina da Luz Solar."],warn:"Não entre na névoa de Gwyndolin antes de entrar no pacto e pegar a Lâmina da Lua Sombria."},
+  {t:"Nova Londo e Quatro Reis",a:"New Londo Ruins",lv:"60 a 75",x:["a-astora","a-dragoncrest","s-resist","kings","c-wraith","a-darkhand"],m:"New Londo Ruins",c:["Vale dos Dragões (passagem entre a Bacia da Raiz Negra, Nova Londo e a Cidade Infestada): pegue a Espada Reta de Astora e o Escudo do Brasão do Dragão nos cadáveres.","Suba ao topo das Ruínas de Nova Londo e fale com o Ingward: Resistir à Maldição e a Chave do Selo.","Use a chave para baixar a água.","Equipe o Pacto de Artorias e desça ao Abismo: Os Quatro Reis (troféu).","Fale com o Kaathe e diga Sim a tudo: pacto Espectro Sombrio (troféu + Mão Sombria)."],warn:"Não entregue o Receptáculo do Lorde ao Frampt antes de falar com o Kaathe, senão ele não aparece nesta jogada."},
+  {t:"Arquivos do Duque e Caverna de Cristal",a:"Duke's Archives",lv:"65 a 80",x:["a-trident","s-strongshield","m-soothing","m-bountiful","s-crystalspear","s-crystalweapon","s-crystalsoulmass","seath","a-moonlight","s-whitebreath"],m:"Duke's Archives",c:["Mate os Canalizadores (não renascem): Tridente do Canalizador.","Você é preso na cela: escape e solte o Big Hat Logan de novo. Ele passa a vender as feitiçarias de cristal (compre todas).","Celas da prisão: os Pisacas deixam Luz Solar Calmante e Luz Solar Abundante.","Baú no nível alto: Escudo Mágico Forte.","Caverna de Cristal: derrote Seath (troféu) e corte a cauda dele (Espadão do Luar). Faça backup antes.","Depois de Seath, o Logan enlouquece nos Arquivos: ao matá-lo, ele deixa o Sopro do Dragão Branco."]},
+  {t:"Ruínas Demoníacas e Izalith Perdida",a:"Demon Ruins e Lost Izalith",lv:"65 a 80",x:["a-demoncat","p-poison","p-toxic","a-izalithcat","p-chaoswhip","bed","p-greatcomb","p-firewhip","p-rapport","p-greatfireball","p-firestorm","p-tempest","m-greatlspear","q-siegmeyer","m-emit"],m:"Lost Izalith",c:["Ruínas Demoníacas: derrote o Demônio Sábio do Fogo (Catalisador do Demônio).","Deixe um Carregador de Ovos te pegar para virar “cabeça de ovo” e fale com o Eingyi: compre Névoa Venenosa e Névoa Tóxica.","Antes, melhore a Chama de Piromancia até +10 e fale com a Quelana na Cidade Infestada para comprar as 5 piromancias dela.","Izalith Perdida: o piromante na frente da névoa deixa o Catalisador de Izalith. Farme os Insetos do Caos pelas Medalhas do Sol (Grande Lança de Relâmpago).","Derrote o Leito do Caos (troféu). Volte à Quelana: Tormenta de Fogo. Baú depois da névoa: Chicote de Fogo do Caos.","Termine a quest do Siegmeyer (ele aparece em Izalith) para ganhar Emitir Força."]},
+  {t:"Melhorias de arma",a:"Os 10 troféus de melhoria",lv:"qualquer",x:["w-normal","w-crystal","w-lightning","w-raw","w-magic","w-enchant","w-divine","w-occult","w-fire","w-chaos"],m:"Dark Souls ascension chart",c:["Cada troféu pede uma arma no nível máximo de um caminho de melhoria. Use armas baratas (como Adaga ou Espada Curta) só para isso.","Para cada caminho você precisa da brasa (ember) certa entregue a um ferreiro: Andre (Paróquia), Vamos (Catacumbas), Rickert (Nova Londo) ou o Ferreiro Gigante (Anor Londo).","O último nível de cada caminho pede uma Placa de Titanita. Use o truque do backup: backup, usar a placa, troféu, restaurar o backup.","Oculta, Caos e Encantada usam a placa da mesma cor que Divina, Fogo e Mágica. Deixe as duas armas a um nível do máximo, faça backup, use a placa numa, ganhe o troféu, restaure e use a placa na outra. Sem backup, a 2ª placa só vem na 2ª jogada."]},
+  {t:"Fim da 1ª jogada",a:"Fornalha da Primeira Chama",lv:"70 ou mais",x:["a-bkshield","a-bksword","a-bkaxe","a-bkgs","a-bkhalberd","link-fire"],m:"Kiln of the First Flame",c:["Coloque as almas de Lorde no Receptáculo e vá à Fornalha da Primeira Chama.","Farme os Cavaleiros Negros pelos 5 drops (a Alabarda é a mais rara).","Confira o checklist: tudo que for perdível nesta jogada (cortes de cauda, NPCs) deve estar marcado.","Derrote Gwyn e toque na fogueira: final Unir o Fogo (troféu). Guarde a Alma de Gwyn."]},
+  {t:"2ª jogada (NG+)",a:"As segundas almas",x:["a-horn","a-crystalring","a-chaosblade","a-furysword","a-bonefist","a-golemaxe","a-darkmoonbow","a-dragonslayer","a-greatlord","m-sunspear","a-gs-artorias","a-gs-cursed","dark-lord"],m:"Dark Souls NG+",c:["Siga o mesmo caminho, mais rápido. Pegue de novo os itens perdidos.","Pegue a 2ª alma da Borboleta, de Quelaag, do Golem, de Gwyndolin e de Sif: forje a arma que faltou de cada um.","Ornstein e Smough: desta vez mate SMOUGH primeiro (Alma de Ornstein → Lança Mata-Dragões).","Use a Alma de Gwyn da 1ª jogada: Espadão do Grande Lorde ou Lança da Luz Solar.","Pegue de novo as Placas de Titanita (Oculta, Caos, Encantada).","No fim, derrote Gwyn e saia da arena SEM tocar na fogueira: final Senhor Sombrio (troféu)."]},
+  {t:"3ª jogada (NG++)",a:"Só o que falta",x:["a-shield-artorias","knight","sage","pyro","maiden","plat"],m:"Dark Souls Sif",c:["Vá direto até Sif e pegue a 3ª alma.","No Ferreiro Gigante, forje a última arma de Artorias (normalmente o Escudão de Artorias).","Use a Alma de Gwyn da 2ª jogada no que faltou (Espadão do Grande Lorde ou Lança da Luz Solar).","Confira os 4 troféus de coleção. A platina A Alma Sombria aparece em seguida."]}
+ ]
+}
+};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TIER={P:"Platina",G:"Ouro",S:"Prata",B:"Bronze"};
+const KEY="platinas-v1",GKEY="platinas-jogo";
+let gid="elden-ring";try{const g=localStorage.getItem(GKEY);if(GAMES[g])gid=g}catch(e){}
+let G=GAMES[gid],cat="chefes",editId=null;
+let store={};
+try{store=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){store={}}
+const done=()=>store[gid]||(store[gid]={});
+const names=()=>{store._n=store._n||{};return store._n[gid]||(store._n[gid]={})};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){$("#sync").textContent="Não consegui salvar neste aparelho. Libere espaço ou saia do modo anônimo"}};
+const img=(en,extra)=>"https://www.google.com/search?tbm=isch&q="+encodeURIComponent(G.img+en+" "+(extra||"location"));
+
+function info(id){
+ const t=G.trophies.find(x=>x[0]===id);
+ if(t)return{id,pt:t[1],en:t[2],tier:t[3],d:t[4],w:t[5],boss:t[6]===1,q:t[6]?t[2].replace(/^(Shardbearer |Defeat (the )?|Covenant: )/,""):null};
+ const i=G.items.find(x=>x[0]===id);
+ if(i)return{id,pt:i[2],en:i[3],w:i[4],miss:i[5]==="miss",cat:i[1],q:i[3]};
+ return{id,pt:id,en:"",w:""};
+}
+const shown=o=>names()[o.id]||o.pt;
+function row(id){
+ const o=info(id),on=!!done()[id],nm=shown(o);
+ const tags=(o.tier?`<span class="tag ${o.tier}">${TIER[o.tier]}</span>`:"")+(o.miss?`<span class="tag miss">Perdível</span>`:"");
+ const link=o.q?`<a href="${img(o.q)}" target="_blank" rel="noopener">Ver imagens</a>`:"";
+ return `<div class="row${on?" done":""}"><label><input type="checkbox" data-id="${esc(id)}"${on?" checked":""}><span><span class="n">${esc(nm)}</span>${o.en&&o.en!==nm?`<span class="en">${esc(o.en)}</span>`:""}<span class="w">${esc(o.d&&o.tier!=="P"&&!o.boss?o.d+" "+o.w:o.w)}</span></span></label><span class="tags">${tags}</span><div class="acts">${link}<button type="button" data-edit="${esc(id)}">Corrigir nome</button></div></div>`;
+}
+const stepDone=s=>s.x.length&&s.x.every(id=>done()[id]);
+
+function renderRoteiro(){
+ let firstOpen=false;const any=Object.keys(done()).length;
+ $("#v-roteiro").innerHTML=`<div class="note"><strong>Como usar:</strong> abra a etapa em que você está e marque cada coisa ao conseguir. A marcação aparece igual nas abas Troféus e Checklist. Em cada item, “Ver imagens” mostra fotos e a localização no mapa.</div>`+
+ G.steps.map((s,i)=>{
+  const c=s.x.filter(id=>done()[id]).length,d=stepDone(s);
+  let open="";if(!firstOpen&&!d&&(s.x.length||!any)){open=" open";firstOpen=true}
+  return `<details class="step" data-done="${d?1:0}" data-i="${i}"${open}><summary><span class="num">${i}</span><span><h3>${esc(s.t)}</h3><small>${esc(s.a)}</small></span><span class="cnt">${s.x.length?c+"/"+s.x.length:""}</span></summary><div class="body">${s.p?`<p>${esc(s.p)}</p>`:""}${s.warn?`<div class="note warn"><strong>Perdível:</strong> ${esc(s.warn)}</div>`:""}${s.lv?`<p class="lv">Nível sugerido: <b>${esc(s.lv)}</b> (aproximado)</p>`:""}${s.c?`<h4>Passo a passo</h4><ol class="path">${s.c.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>`:""}${s.tips?`<h4>Dicas</h4><ul class="tips">${s.tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}<a class="maplink" href="${i||!G.map?img(s.m,"map"):G.map}" target="_blank" rel="noopener">${i?"Ver mapa da região":G.map?"Abrir mapa interativo":"Ver mapa do jogo"}</a>${s.x.length?`<h4>Para marcar</h4>`:""}${s.x.map(row).join("")}</div></details>`;
+ }).join("");
+}
+function renderTrofeus(){
+ $("#v-trofeus").innerHTML=[["P","Platina"],["G","Ouro"],["S","Prata"],["B","Bronze"]].map(([k,l])=>{
+  const ts=G.trophies.filter(t=>t[3]===k),c=ts.filter(t=>done()[t[0]]).length;
+  return `<h2>${l}<span>${c}/${ts.length}</span></h2><div class="list">${ts.map(t=>row(t[0])).join("")}</div>`;
+ }).join("");
+}
+const catIds=k=>k==="chefes"?G.trophies.filter(t=>t[6]===1).map(t=>t[0]):[...G.trophies.filter(t=>t[6]===k).map(t=>t[0]),...G.items.filter(i=>i[1]===k).map(i=>i[0])];
+function renderChecklist(){
+ $("#cats").innerHTML=[["chefes","Chefes"],...G.cats].map(([k,l])=>{const ids=catIds(k),c=ids.filter(id=>done()[id]).length;return `<button type="button" data-c="${k}" aria-pressed="${k===cat}">${l} ${c}/${ids.length}</button>`}).join("");
+ const q=$("#q").value.trim().toLowerCase(),hide=$("#hide").checked;
+ const ids=catIds(cat).filter(id=>{const o=info(id);if(hide&&done()[id])return false;return!q||(shown(o)+" "+o.pt+" "+o.en+" "+o.w).toLowerCase().includes(q)});
+ $("#cl").innerHTML=`<div class="list">${ids.length?ids.map(row).join(""):`<div class="empty">Nada aqui.${hide?" Tudo concluído nesta categoria.":""}</div>`}</div>`;
+}
+function renderStats(){
+ const tc=G.trophies.filter(t=>done()[t[0]]).length,ic=G.items.filter(i=>done()[i[0]]).length,ss=G.steps.filter(s=>s.x.length),sc=ss.filter(stepDone).length;
+ $("#sT").textContent=tc+"/"+G.trophies.length;$("#bT").style.width=(100*tc/G.trophies.length)+"%";
+ $("#sI").textContent=ic+"/"+G.items.length;$("#bI").style.width=(100*ic/G.items.length)+"%";
+ $("#sS").textContent=sc+"/"+ss.length;$("#bS").style.width=(100*sc/ss.length)+"%";
+}
+function render(){
+ const had=document.querySelector("details.step"),open=[...document.querySelectorAll("details.step[open]")].map(d=>d.dataset.i);
+ renderRoteiro();renderTrofeus();renderChecklist();renderStats();
+ if(had)document.querySelectorAll("details.step").forEach(d=>d.open=open.includes(d.dataset.i));
+}
+function route(){
+ const h=location.hash.slice(1),v=["roteiro","trofeus","checklist"].includes(h)?h:"roteiro";
+ document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));
+ document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+}
+function setGame(id,keep){
+ if(!GAMES[id])return;gid=id;G=GAMES[id];if(!keep){cat="chefes";$("#q").value=""}
+ try{localStorage.setItem(GKEY,id)}catch(e){}
+ document.body.dataset.g=id;document.title=G.name+" · Guia de platinas";
+ $("#gname").textContent=G.name;$("#gsub").textContent=G.sub;
+ $("#game").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g===id));
+ render();
+}
+
+function openEdit(id){
+ const o=info(id);editId=id;
+ $("#dlgP").textContent="Original: "+o.pt+(o.en?" ("+o.en+")":"")+". Escreva como aparece no seu jogo.";
+ $("#nm").value=shown(o);$("#dlg").classList.add("on");$("#nm").focus();$("#nm").select();
+}
+function closeEdit(){$("#dlg").classList.remove("on");const b=document.querySelector(`[data-edit="${editId}"]`);editId=null;if(b)b.focus()}
+function setName(v){
+ const id=editId,o=info(id);v=(v||"").trim();
+ if(v&&v!==o.pt){names()[id]=v}else{delete names()[id]}
+ save();closeEdit();render();
+}
+$("#dSave").addEventListener("click",()=>setName($("#nm").value));
+$("#dReset").addEventListener("click",()=>setName(""));
+$("#dCancel").addEventListener("click",closeEdit);
+$("#nm").addEventListener("keydown",e=>{if(e.key==="Enter")setName($("#nm").value);if(e.key==="Escape")closeEdit()});
+$("#dlg").addEventListener("click",e=>{if(e.target.id==="dlg")closeEdit()});
+
+$("#game").innerHTML=Object.entries(GAMES).map(([k,g])=>`<button type="button" data-g="${k}" aria-pressed="false">${esc(g.short)}</button>`).join("");
+$("#game").addEventListener("click",e=>{const b=e.target.closest("button");if(b&&b.dataset.g!==gid)setGame(b.dataset.g)});
+document.addEventListener("change",e=>{
+ const id=e.target.dataset&&e.target.dataset.id;if(!id)return;
+ const on=e.target.checked;
+ if(on)done()[id]=1;else delete done()[id];
+ save();render();
+});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-edit]");if(b)openEdit(b.dataset.edit)});
+$("#cats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;renderChecklist()});
+$("#q").addEventListener("input",renderChecklist);
+$("#hide").addEventListener("change",renderChecklist);
+addEventListener("hashchange",route);
+setGame(gid,true);route();
+
+/* backup */
+const say=t=>{$("#msg").textContent=t};
+$("#bExp").addEventListener("click",async()=>{
+ const name="platinas-backup-"+new Date().toISOString().slice(0,10)+".json";
+ const file=new File([JSON.stringify({app:"guia-de-platinas",v:1,store})],name,{type:"application/json"});
+ if(matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[file]})){
+  try{await navigator.share({files:[file]});say("Backup enviado.");return}catch(e){if(e.name==="AbortError")return}
+ }
+ const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),10000);say("Backup salvo: "+name);
+});
+$("#bImp").addEventListener("click",()=>$("#fImp").click());
+$("#fImp").addEventListener("change",async e=>{
+ const f=e.target.files[0];e.target.value="";if(!f)return;
+ try{
+  const d=JSON.parse(await f.text());if(d.app!=="guia-de-platinas"||!d.store)throw 0;
+  let n=0;
+  for(const g in GAMES){
+   const ids=[...GAMES[g].trophies,...GAMES[g].items].map(x=>x[0]),a=d.store[g]||{},b=(d.store._n||{})[g]||{};
+   store[g]=store[g]||{};store._n=store._n||{};store._n[g]=store._n[g]||{};
+   ids.forEach(id=>{if(a[id]){store[g][id]=1;n++}if(typeof b[id]==="string")store._n[g][id]=b[id].slice(0,200)});
+  }
+  save();render();say("Backup restaurado: "+n+" marcações.");
+ }catch(x){say("Esse arquivo não é um backup deste guia.")}
+});
+
+/* instalar */
+const standalone=matchMedia("(display-mode:standalone)").matches||navigator.standalone===true;
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+let ask=null;
+if(!standalone&&ios){$("#instTxt").textContent="No Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”. Faça isso antes de começar a marcar: no iPhone, o app instalado guarda o progresso separado do Safari.";$("#instalar").hidden=false}
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;$("#instalar").hidden=false;$("#bInst").hidden=false});
+$("#bInst").addEventListener("click",async()=>{if(!ask)return;ask.prompt();await ask.userChoice;ask=null;$("#bInst").hidden=true;$("#instalar").hidden=true});
+addEventListener("appinstalled",()=>{$("#instalar").hidden=true});
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>
