@@ -1,6 +1,7 @@
 /* Abre sem internet. Online, busca sempre a versão mais nova do guia. */
-const CACHE="platinas-app-v1",FONTS="platinas-fontes-v1";
+const CACHE="platinas-app-v2",IMG="platinas-img-v1",FONTS="platinas-fontes-v1";
 const FILES=["./","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/apple-180.png"];
+const MINIS=["img/er-mini-1a1cb650.bin", "img/ds-mini-f2d942c0.bin"];
 const CSS="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap";
 const FONT=/^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
 
@@ -13,9 +14,9 @@ async function fonts(){
 }
 addEventListener("install",e=>{
  skipWaiting();
- e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:"reload"})))).then(()=>fonts().catch(()=>{})));
+ e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:"reload"})))).then(()=>Promise.all([fonts().catch(()=>{}),caches.open(IMG).then(c=>c.addAll(MINIS)).catch(()=>{})])));
 });
-addEventListener("activate",e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("platinas-")&&k!==CACHE&&k!==FONTS).map(k=>caches.delete(k)))).then(()=>clients.claim())));
+addEventListener("activate",e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("platinas-")&&k!==CACHE&&k!==FONTS&&k!==IMG).map(k=>caches.delete(k)))).then(()=>clients.claim())));
 
 async function page(req){
  const c=await caches.open(CACHE);
@@ -33,5 +34,6 @@ addEventListener("fetch",e=>{
  const r=e.request;if(r.method!=="GET")return;
  if(r.mode==="navigate")e.respondWith(page(r));
  else if(FONT.test(r.url))e.respondWith(asset(r,FONTS));
+ else if(r.url.startsWith(registration.scope+"img/"))e.respondWith(asset(r,IMG));
  else if(r.url.startsWith(registration.scope))e.respondWith(asset(r,CACHE));
 });
