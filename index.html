@@ -248,11 +248,6 @@ img:not([src]){visibility:hidden}
   <input type="file" id="fImp" accept=".json,application/json" hidden>
   <div id="msg" role="status"></div>
  </section>
- <section class="appbox">
-  <h2>Imagens sem internet</h2>
-  <p id="offTxt"></p>
-  <div class="btns"><button type="button" id="bOff">Baixar todas as imagens</button></div>
- </section>
 Nomes em português com o original em inglês embaixo. Guia de fã, sem ligação com a FromSoftware ou a Bandai Namco, donas das imagens de Elden Ring e Dark Souls.</div></footer>
 
 <dialog id="vw" aria-labelledby="vT">
@@ -768,23 +763,8 @@ $("#fImp").addEventListener("change",async e=>{
  }catch(x){say("Esse arquivo não é um backup deste guia.")}
 });
 
-/* imagens offline */
-const ICACHE="platinas-img-v1",MB=n=>Math.max(1,Math.round(n/1e6))+" MB";
-async function offState(){
- if(!("caches" in window)){$("#offTxt").textContent="Este navegador não guarda imagens para usar sem internet.";$("#bOff").hidden=true;return[]}
- const c=await caches.open(ICACHE),want=IM.f.map(f=>f[0]),have=new Set();
- for(const r of await c.keys()){const n=r.url.split("/").pop();if(want.includes(n))have.add(n);else await c.delete(r)}
- const miss=IM.f.filter(f=>!have.has(f[0]));$("#bOff").hidden=!miss.length;
- $("#offTxt").textContent=miss.length?"As imagens que você abre ficam guardadas no aparelho. Para ter todas sem internet, baixe o resto agora ("+MB(miss.reduce((a,f)=>a+f[1],0))+"), de preferência no Wi-Fi.":"Todas as imagens já estão guardadas neste aparelho.";
- return miss;
-}
-$("#bOff").addEventListener("click",async()=>{
- const b=$("#bOff");b.disabled=true;
- try{const miss=await offState(),c=await caches.open(ICACHE);let n=0;for(const f of miss){$("#offTxt").textContent="Baixando… "+Math.round(100*n++/miss.length)+"%";await c.add("img/"+f[0])}await offState()}
- catch(x){await offState().catch(()=>{});$("#offTxt").textContent="O download parou no meio. Confira a internet e o espaço livre e toque de novo: ele continua de onde parou."}
- b.disabled=false;
-});
-offState().catch(()=>{});
+/* apaga pacotes de imagem antigos guardados no aparelho */
+if("caches" in window)caches.open("platinas-img-v1").then(async c=>{const want=IM.f.map(f=>f[0]);for(const r of await c.keys())if(!want.includes(r.url.split("/").pop()))await c.delete(r)}).catch(()=>{});
 
 /* instalar */
 const standalone=matchMedia("(display-mode:standalone)").matches||navigator.standalone===true;
