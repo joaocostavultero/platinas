@@ -117,6 +117,8 @@ footer{color:var(--dim);font-size:14px;padding-bottom:40px}
 .appbox h2{margin:0 0 6px}.appbox p{color:var(--dim);margin:0 0 4px}
 .appbox .btns{justify-content:flex-start}
 #msg{color:var(--gold);margin-top:10px}#msg:empty{display:none}
+#novo{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:12px;justify-content:space-between;background:var(--bg2);border:1px solid var(--gold);border-radius:14px;padding:10px 12px 10px 16px;box-shadow:0 6px 20px #000a}
+#novo button{font:inherit;font-weight:700;background:var(--gold);color:var(--bg);border:0;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer}
 [hidden]{display:none!important}
 body[data-v=inicio] header,body[data-v=inicio] nav{display:none}
 body[data-v=inicio] main{padding-top:max(18px,env(safe-area-inset-top))}
@@ -299,6 +301,7 @@ body[data-v=mapa] main{padding-top:0;padding-bottom:0}
  </section>
 Nomes em português com o original em inglês embaixo. Guia de fã, sem ligação com a FromSoftware ou a Bandai Namco, donas das imagens de Elden Ring e Dark Souls.</div></footer>
 
+<div id="novo" role="status" hidden><span>Nova versão do guia disponível.</span><button type="button" id="bNovo">Atualizar</button></div>
 <dialog id="vw" aria-labelledby="vT">
  <div class="vtop"><h3 id="vT"></h3><button type="button" id="vX">Fechar</button></div>
  <div id="vStage"></div>
@@ -993,6 +996,19 @@ $("#bInst").addEventListener("click",async()=>{if(!ask)return;ask.prompt();await
 addEventListener("appinstalled",()=>{$("#instalar").hidden=true});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+
+/* avisa quando há versão nova publicada (versao.json muda a cada publicação) */
+const VER="2026-12-21c";
+async function checaVersao(){
+ try{const r=await fetch("versao.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const d=await r.json();$("#novo").hidden=!d.v||d.v===VER}catch(e){}
+}
+$("#bNovo").addEventListener("click",async()=>{
+ $("#bNovo").disabled=true;$("#bNovo").textContent="Atualizando…";
+ try{const r=await fetch("./",{cache:"reload"});if(r.ok&&"caches" in window)await (await caches.open("platinas-app-v2")).put("./",r)}catch(e){}
+ location.reload();
+});
+checaVersao();
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checaVersao()});
 }
 </script>
 </body>

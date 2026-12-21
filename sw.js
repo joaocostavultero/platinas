@@ -32,6 +32,7 @@ async function asset(req,name){
 }
 addEventListener("fetch",e=>{
  const r=e.request;if(r.method!=="GET")return;
+ if(r.url.startsWith(registration.scope+"versao.json"))return; /* sempre da rede */
  if(r.mode==="navigate")e.respondWith(page(r));
  else if(FONT.test(r.url))e.respondWith(asset(r,FONTS));
  else if(r.url.startsWith(registration.scope+"img/"))e.respondWith(asset(r,IMG));
