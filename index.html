@@ -196,6 +196,9 @@ body[data-v=mapa] main{padding-top:0;padding-bottom:0}
 .pop label{display:flex;align-items:center;gap:8px;min-height:40px;cursor:pointer;font-weight:600}
 .pop label input{width:22px;height:22px;accent-color:var(--gold);margin:0}
 .pop .acts{padding-left:0;margin-top:4px}
+.pop .it{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}
+.pop .it .n{padding-right:0}
+#mapBox.svgmap{background:#0c0a07}
 .leaflet-control-zoom a{background:var(--bg2)!important;color:var(--ink)!important;border-color:var(--line)!important;width:36px!important;height:36px!important;line-height:36px!important}
 </style>
 </head>
@@ -465,6 +468,9 @@ const GAMES={
   ["priscilla","Derrotar Priscilla","Defeat Crossbreed Priscilla","S","Derrotar Priscilla, a Híbrida.","Mundo Pintado de Ariamis",1]
  ],
  cats:[["armas","Armas raras"],["feitiços","Feitiçarias"],["piro","Piromancias"],["milagres","Milagres"],["pactos","Pactos"],["melhorias","Melhorias"],["quests","Quests e NPCs"]],
+ /* mapa esquemático de Lordran (não há mapa oficial): cada lugar junta os itens que saem dali. mapaCfg.spots: "x,y" -> [lugar, área] */
+ mapaCfg:{"img":"mapa/ds/lordran-1.svg","w":2400,"h":2000,"spots":{"2160,218":["Oscar de Astora (2ª visita ao Asilo)","Asilo dos Mortos-Vivos do Norte"],"819,1030":["Griggs de Vinheim (depois de solto)","Santuário do Elo de Fogo"],"908,1030":["Laurentius (depois de solto)","Santuário do Elo de Fogo"],"1008,1030":["Petrus e Rhea de Thorolund","Santuário do Elo de Fogo"],"819,1099":["Big Hat Logan (depois da Fortaleza de Sen)","Santuário do Elo de Fogo"],"908,1099":["Patches (depois das Catacumbas)","Santuário do Elo de Fogo"],"1008,1099":["Siegmeyer (depois de Anor Londo)","Santuário do Elo de Fogo"],"1318,1033":["Ponte do Dragão Infernal (atire na cauda de baixo da ponte)","Burgo dos Mortos-Vivos"],"1063,818":["Andre de Astora (ferreiro)","Paróquia dos Mortos-Vivos"],"1168,792":["Oswald de Carim (torre do sino)","Paróquia dos Mortos-Vivos"],"1260,792":["Telhado da Igreja (Gárgulas do Sino)","Paróquia dos Mortos-Vivos"],"1357,818":["Altar da Luz Solar (depois da ponte do Dragão Infernal)","Paróquia dos Mortos-Vivos"],"1640,1077":["Porta do Griggs (Chave da Residência)","Burgo Inferior"],"1548,1293":["Barril do Laurentius (perto do açougueiro)","Profundezas"],"1699,1293":["Dragão Escancarado","Profundezas"],"1185,576":["Siegmeyer, no portão da Fortaleza","Fortaleza de Sen"],"1366,576":["Cela do Big Hat Logan (Chave da Gaiola, no alto)","Fortaleza de Sen"],"1064,205":["Ferreiro Gigante (armas de alma de chefe)","Anor Londo"],"1192,205":["Sentinelas (drop raro)","Anor Londo"],"1320,205":["Cavaleiros de Prata (drop)","Anor Londo"],"1448,205":["Beirada antes de Ornstein e Smough (saia pela janela)","Anor Londo"],"1563,205":["Lareira ilusória (sala dos baús)","Anor Londo"],"1320,264":["Cadáver (Escudão de Ferro Negro)","Anor Londo"],"1179,330":["Túmulo da Lua Sombria (estátua ilusória)","Anor Londo"],"1397,330":["Siegmeyer (Cavaleiros de Prata)","Anor Londo"],"1550,330":["Princesa Gwynevere","Anor Londo"],"2034,467":["Ponte","Mundo Pintado de Ariamis"],"2142,467":["Área da Chave do Anexo","Mundo Pintado de Ariamis"],"2268,467":["Cemitério","Mundo Pintado de Ariamis"],"2070,534":["Poço e túneis (Zumbi Inchado)","Mundo Pintado de Ariamis"],"2232,534":["Priscilla, a Híbrida","Mundo Pintado de Ariamis"],"625,214":["Biblioteca: Big Hat Logan","Arquivos do Duque"],"772,214":["Baú (parte interna, nível alto)","Arquivos do Duque"],"877,214":["Canalizadores (não renascem)","Arquivos do Duque"],"625,283":["Cela do Big Hat Logan (prisão)","Arquivos do Duque"],"772,283":["Celas da prisão (Pisacas)","Arquivos do Duque"],"280,236":["Seath, o Sem Escamas","Caverna de Cristal"],"510,716":["Alvina (Caçador da Floresta)","Jardim da Raiz Negra"],"744,716":["Cavaleiros de Pedra (drop raro)","Jardim da Raiz Negra"],"560,917":["Dusk de Oolacile (depois da Hidra e do Golem Dourado)","Bacia da Raiz Negra"],"510,1133":["Cadáveres do Vale","Vale dos Dragões"],"828,1283":["Ingward (topo das ruínas)","Ruínas de Nova Londo"],"979,1283":["Rickert de Vinheim (ferreiro, numa cela)","Ruínas de Nova Londo"],"795,1500":["Quatro Reis","O Abismo"],"945,1500":["Kaathe","O Abismo"],"520,1400":["Cavaleiros Negros (drop)","Fornalha da Primeira Chama"],"130,1028":["Cadáver (Caminhada Tranquila da Paz)","Catacumbas"],"250,1028":["Caixão do pacto (corredor do Demônio de Titanita)","Catacumbas"],"250,1086":["Caixão do Anel da Sessão Lua Sombria","Catacumbas"],"130,1086":["Vamos (ferreiro)","Catacumbas"],"130,1299":["Paladino Leeroy (invasão)","Tumba dos Gigantes"],"262,1299":["Cadáver (Escudo da Efígie)","Tumba dos Gigantes"],"262,1342":["Rhea e os guarda-costas dela","Tumba dos Gigantes"],"144,1383":["Nito, Senhor dos Túmulos","Tumba dos Gigantes"],"1263,1502":["Beirada (Poder Interior)","Cidade Infestada"],"1368,1502":["Baú perto da roda d'água","Cidade Infestada"],"1473,1528":["Quelana de Izalith (pântano)","Cidade Infestada"],"1570,1528":["Siegmeyer","Cidade Infestada"],"1460,1737":["Filha do Caos e Eingyi (parede ilusória perto do sino)","Domínio de Quelaag"],"880,1863":["Cadáver (Grande Barreira Mágica)","Lago de Cinzas"],"1052,1863":["Dragão Eterno","Lago de Cinzas"],"1865,1725":["Demônio Sábio do Fogo","Ruínas Demoníacas"],"1916,1933":["Siegmeyer (Comedores do Caos)","Izalith Perdida"],"2140,1933":["Leito do Caos (névoa)","Izalith Perdida"]}},
+ mapa:{"a-crest":[["s",2160,218]],"s-arrow":[["s",819,1030]],"s-heavyarrow":[["s",819,1030]],"s-greatarrow":[["s",819,1030]],"s-greatheavy":[["s",819,1030]],"s-fall":[["s",819,1030]],"s-magicweapon":[["s",819,1030]],"s-greatmagicweapon":[["s",819,1030]],"s-decoy":[["s",819,1030]],"s-shield":[["s",819,1030]],"s-hush":[["s",819,1030]],"p-combustion":[["s",908,1030]],"p-fireball":[["s",908,1030]],"p-ironflesh":[["s",908,1030]],"p-flashsweat":[["s",908,1030]],"p-fireorb":[["s",908,1030]],"c-white":[["s",1008,1030]],"q-petrus":[["s",1008,1030]],"m-heal":[["s",1008,1030]],"m-seek":[["s",1008,1030]],"m-homeward":[["s",1008,1030]],"m-force":[["s",1008,1030]],"m-greatheal":[["s",1008,1030]],"m-excerpt":[["s",1008,1030]],"m-barrier":[["s",1008,1030]],"m-wrath":[["s",1008,1030]],"s-soulmass":[["s",819,1099]],"s-spear":[["s",819,1099]],"a-crescent":[["s",908,1099]],"m-emit":[["s",1008,1099]],"a-drake":[["s",1318,1033]],"q-crest":[["s",1063,818]],"w-normal":[["s",1063,818]],"w-raw":[["s",1063,818]],"w-divine":[["s",1063,818]],"w-occult":[["s",1063,818]],"m-karmic":[["s",1168,792]],"a-gargoyle":[["s",1260,792]],"c-sun":[["s",1357,818]],"m-lspear":[["s",1357,818]],"m-greatlspear":[["s",1357,818]],"m-sunspear":[["s",1357,818]],"q-griggs":[["s",1640,1077]],"q-laurentius":[["s",1548,1293]],"a-kingaxe":[["s",1699,1293]],"a-horn":[["s",1064,205]],"a-crystalring":[["s",1064,205]],"a-chaosblade":[["s",1064,205]],"a-furysword":[["s",1064,205]],"a-gs-artorias":[["s",1064,205]],"a-gs-cursed":[["s",1064,205]],"a-shield-artorias":[["s",1064,205]],"a-bonefist":[["s",1064,205]],"a-golemaxe":[["s",1064,205]],"a-lifehunt":[["s",1064,205]],"a-tincat":[["s",1064,205]],"a-darkmoonbow":[["s",1064,205]],"a-smough":[["s",1064,205]],"a-dragonslayer":[["s",1064,205]],"a-greatlord":[["s",1064,205]],"w-lightning":[["s",1064,205]],"w-crystal":[["s",1064,205]],"a-giantshield":[["s",1192,205]],"a-gianthalberd":[["s",1192,205]],"a-skshield":[["s",1320,205]],"a-skspear":[["s",1320,205]],"a-sksword":[["s",1320,205]],"a-greatbow":[["s",1448,205]],"a-dragontooth":[["s",1563,205]],"a-havelshield":[["s",1563,205]],"a-blackiron":[["s",1320,264]],"c-darkmoon":[["s",1179,330]],"gwyndolin":[["s",1179,330]],"m-sunblade":[["s",1179,330]],"m-darkmoon":[["s",1179,330]],"c-princess":[["s",1550,330]],"a-bloodshield":[["s",2034,467]],"a-velka":[["s",2142,467]],"m-vow":[["s",2142,467]],"p-acid":[["s",2268,467]],"p-firesurge":[["s",2070,534]],"priscilla":[["s",2232,534]],"a-priscilladagger":[["s",2232,534]],"s-crystalspear":[["s",625,214]],"s-crystalweapon":[["s",625,214]],"s-crystalsoulmass":[["s",625,214]],"s-whitebreath":[["s",625,214]],"s-strongshield":[["s",772,214]],"a-trident":[["s",877,214]],"m-soothing":[["s",772,283]],"m-bountiful":[["s",772,283]],"seath":[["s",280,236]],"a-moonlight":[["s",280,236]],"c-forest":[["s",510,716]],"a-stonegs":[["s",744,716]],"a-stoneshield":[["s",744,716]],"q-dusk":[["s",560,917]],"s-hiddenbody":[["s",560,917]],"s-light":[["s",560,917]],"s-repair":[["s",560,917]],"s-chameleon":[["s",560,917]],"s-hiddenweapon":[["s",560,917]],"a-astora":[["s",510,1133]],"a-dragoncrest":[["s",510,1133]],"s-resist":[["s",828,1283]],"w-magic":[["s",979,1283]],"w-enchant":[["s",979,1283]],"kings":[["s",795,1500]],"c-wraith":[["s",945,1500]],"a-darkhand":[["s",945,1500]],"a-bkshield":[["s",520,1400]],"a-bksword":[["s",520,1400]],"a-bkaxe":[["s",520,1400]],"a-bkgs":[["s",520,1400]],"a-bkhalberd":[["s",520,1400]],"m-tranquil":[["s",130,1028]],"q-eyes":[["s",250,1028]],"c-grave":[["s",250,1028]],"a-gravesword":[["s",250,1028]],"m-gravedance":[["s",250,1028]],"m-gravegreat":[["s",250,1028]],"q-darkmoonring":[["s",250,1086]],"w-fire":[["s",130,1086]],"w-chaos":[["s",130,1086]],"a-grant":[["s",130,1299]],"a-sanctus":[["s",130,1299]],"a-effigy":[["s",262,1299]],"m-replenish":[["s",262,1342]],"nito":[["s",144,1383]],"p-within":[["s",1263,1502]],"s-remedy":[["s",1368,1502]],"p-greatcomb":[["s",1473,1528]],"p-firewhip":[["s",1473,1528]],"p-rapport":[["s",1473,1528]],"p-greatfireball":[["s",1473,1528]],"p-firestorm":[["s",1473,1528]],"p-tempest":[["s",1473,1528]],"c-chaos":[["s",1460,1737]],"p-chaosball":[["s",1460,1737]],"p-chaosstorm":[["s",1460,1737]],"p-poison":[["s",1460,1737]],"p-toxic":[["s",1460,1737]],"m-greatbarrier":[["s",880,1863]],"c-dragon":[["s",1052,1863]],"a-dragongs":[["s",1052,1863]],"a-demoncat":[["s",1865,1725]],"bed":[["s",2140,1933]],"a-izalithcat":[["s",2140,1933]],"p-chaoswhip":[["s",2140,1933]],"q-logan":[["s",1366,576,"1","Passo 1: soltar na Fortaleza de Sen"],["s",625,283,"2","Passo 2: soltar nos Arquivos do Duque"]],"q-siegmeyer":[["s",1185,576,"1","Passo 1: Fortaleza de Sen"],["s",1397,330,"2","Passo 2: Anor Londo"],["s",1008,1099,"3","Passo 3: Santuário (dá Emitir Força)"],["s",1570,1528,"4","Passo 4: Cidade Infestada"],["s",1916,1933,"5","Passo 5: Izalith Perdida"]]},
  items:[
   ["a-horn","armas","Chifre da Borboleta do Luar","Moonlight Butterfly Horn","Alma da Borboleta do Luar + lança +10 (Ferreiro Gigante, Anor Londo). Precisa de 2 almas da Borboleta: uma por jogada"],
   ["a-crystalring","armas","Escudo do Anel de Cristal","Crystal Ring Shield","Alma da Borboleta do Luar + escudo +10 (Ferreiro Gigante)"],
@@ -561,7 +567,7 @@ const GAMES={
   ["p-chaosball","piro","Grande Bola de Fogo do Caos","Great Chaos Fireball","Presente ao entrar no pacto Servo do Caos"],
   ["p-chaosstorm","piro","Tempestade do Caos","Chaos Storm","Ofereça 30 de Humanidade à Filha do Caos (uma de cada vez)"],
   ["m-karmic","milagres","Justiça Cármica","Karmic Justice","Oswald de Carim, no pé da torre da Paróquia (40.000 almas)"],
-  ["m-emit","milagres","Emitir Força","Emit Force","Presente do Siegmeyer de Catarina ao fim da quest dele"],
+  ["m-emit","milagres","Emitir Força","Emit Force","Presente do Siegmeyer no Santuário do Elo de Fogo, depois que você o encontra em Anor Londo: responda “Sim” quando ele perguntar se foi você que abriu os portões da Fortaleza de Sen"],
   ["m-heal","milagres","Cura","Heal","Petrus ou Rhea de Thorolund (Rhea é bem mais barata)"],
   ["m-seek","milagres","Buscar Orientação","Seek Guidance","Petrus ou Rhea"],
   ["m-homeward","milagres","Volta ao Lar","Homeward","Petrus ou Rhea"],
@@ -584,7 +590,7 @@ const GAMES={
   ["m-gravegreat","milagres","Dança do Espadão do Senhor dos Túmulos","Gravelord Greatsword Dance","Ofereça 10 Olhos da Morte no caixão de Nito"],
   ["m-darkmoon","milagres","Lâmina da Lua Sombria","Darkmoon Blade","Ofereça 10 Lembranças de Represália (farm: Demônios Corvo em Ariamis). Antes de matar Gwyndolin"],
   ["q-petrus","quests","Rhea e Petrus: compre os milagres cedo","Rhea / Petrus","Quando a Rhea sair do Santuário rumo às Catacumbas, a quest dela pode terminar mal. Compre tudo antes"],
-  ["q-griggs","quests","Soltar o Griggs","Griggs of Vinheim","Burgo Inferior: compre a Chave da Residência com o mercador e abra a porta do Griggs. Ele vai para o Santuário"],
+  ["q-griggs","quests","Soltar o Griggs","Griggs of Vinheim","Compre a Chave da Residência com o Mercador Morto-Vivo (Burgo dos Mortos-Vivos) e abra a porta do Griggs no Burgo Inferior. Ele vai para o Santuário"],
   ["q-logan","quests","Soltar o Big Hat Logan (2 vezes)","Big Hat Logan","1ª: cela na Fortaleza de Sen (Chave da Gaiola). 2ª: cela nos Arquivos do Duque. Ele precisa estar vivo para vender as de cristal"],
   ["q-laurentius","quests","Soltar o Laurentius","Laurentius","Barril nas Profundezas, perto do açougueiro. Ele vai para o Santuário"],
   ["q-dusk","quests","Soltar a Dusk","Dusk of Oolacile","Bacia da Raiz Negra: mate a Hidra e depois o Golem de Cristal Dourado; invoque a Dusk pelo sinal e fale com ela"],
@@ -731,21 +737,26 @@ function setGame(id,keep){
 }
 
 /* mapa (só jogos com G.mapa) */
-const MCOR={chefes:"#d9483b",armas:"#e8962e",cinzas:"#7fb6d6",magias:"#5f7fe8",talismas:"#3fb596",quests:"#b276e0"};
+const MCOR={chefes:"#d9483b",armas:"#e8962e",cinzas:"#7fb6d6",magias:"#5f7fe8",talismas:"#3fb596",quests:"#b276e0","feitiços":"#5f7fe8",piro:"#ef6f8f",milagres:"#d9b43a",pactos:"#3fb596",melhorias:"#8f9aab"};
 const MSVG={
  chefes:'<path fill-rule="evenodd" d="M12 3a7 7 0 0 0-7 7c0 2.4 1.2 4 2.5 5v3h9v-3c1.3-1 2.5-2.6 2.5-5a7 7 0 0 0-7-7zM9 11.6a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4zm6 0a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4zM9 19h6v2H9z"/>',
  armas:'<path d="M19.5 2.5 21.5 4.5 11 15l1.6 1.6-1.4 1.4-1.6-1.6-3.5 3.5-1.4-1.4 3.5-3.5-1.6-1.6 1.4-1.4L9 12.6z"/>',
  cinzas:'<path d="M12 2c1.2 3 4.5 4.6 4.5 8.4a4.5 4.5 0 0 1-9 0C7.5 8 9.6 7 10 4.8c1.6 1.2 2 3.2 2 3.2s.4-3.1 0-6zM7 16h10l-1.6 6H8.6z"/>',
  magias:'<path d="m12 2 2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3z"/>',
  talismas:'<path fill-rule="evenodd" d="m12 2 6.5 10L12 22 5.5 12zm0 5.2L9.1 12l2.9 4.8 2.9-4.8z"/>',
- quests:'<path d="M10 3h4l-.7 12h-2.6zm2 14a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/>'
+ quests:'<path d="M10 3h4l-.7 12h-2.6zm2 14a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/>',
+ piro:'<path d="M12 2c1.5 3.5 6 5.5 6 11a6 6 0 0 1-12 0c0-3.2 2.4-4.6 3-7.2 1.9 1.5 2.3 4 2.3 4S12.8 6.4 12 2z"/>',
+ milagres:'<path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v4h-2zm0 18h2v4h-2zM1 11h4v2H1zm18 0h4v2h-4zM4.2 5.6l1.4-1.4 2.8 2.8L7 8.4zm11.4 11.4 1.4-1.4 2.8 2.8-1.4 1.4zM4.2 18.4l2.8-2.8 1.4 1.4-2.8 2.8zM15.6 7 18.4 4.2l1.4 1.4L17 8.4z"/>',
+ pactos:'<path fill-rule="evenodd" d="M12 6a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm0 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM9 1h6l-1.5 4h-3z"/>',
+ melhorias:'<path d="M14 2l6 6-3 3-1.5-1.5L6 19l-2-2 9.5-9.5L12 6zM3 20h8v2H3z"/>'
 };
+MSVG["feitiços"]=MSVG.magias;
 const MKEY="platinas-mapa";
 const mp={map:null,layer:"s",tiles:null,lay:null,group:null,on:{},hide:false,loading:null,open:null};
 try{Object.assign(mp,JSON.parse(localStorage.getItem(MKEY))||{})}catch(e){}
 mp.map=null;mp.tiles=null;mp.lay=null;mp.group=null;mp.loading=null;mp.open=null;
 const mSave=()=>{try{localStorage.setItem(MKEY,JSON.stringify({layer:mp.layer,on:mp.on,hide:mp.hide}))}catch(e){}};
-const mCat=id=>{const t=G.trophies.find(x=>x[0]===id);if(t)return"chefes";const i=G.items.find(x=>x[0]===id);return i?i[1]:"quests"};
+const mCat=id=>{const t=G.trophies.find(x=>x[0]===id);if(t)return typeof t[6]==="string"?t[6]:"chefes";const i=G.items.find(x=>x[0]===id);return i?i[1]:"quests"};
 const mCats=()=>[["chefes","Chefes"],...G.cats];
 const mOn=k=>mp.on[k]!==false;
 const mSteps=id=>(G.mapa[id]||[]).filter(e=>/^\d/.test(e[3]||""));
@@ -753,33 +764,47 @@ const stepOk=(id,k)=>!!done()[id]||!!done()[id+"#"+k];
 function loadFile(tag,attr){return new Promise((ok,no)=>{const e=document.createElement(tag);Object.assign(e,attr);e.onload=ok;e.onerror=no;document.head.appendChild(e)})}
 function openMapa(){
  renderMcats();
+ if(mp.map&&mp.gid!==gid){mp.map.remove();mp.map=null;mp.open=null}
  if(mp.map){setTimeout(()=>mp.map.invalidateSize(),0);return}
  if(mp.loading)return;
  $("#mapMsg").hidden=false;$("#mapMsg").textContent="Carregando o mapa…";
+ const g=gid;
  mp.loading=Promise.all([
   window.L?0:loadFile("link",{rel:"stylesheet",href:"vendor/leaflet/leaflet.css"}).then(()=>loadFile("script",{src:"vendor/leaflet/leaflet.js"})),
-  fetch("mapa/er/blocos.json").then(r=>{if(!r.ok)throw 0;return r.json()})
- ]).then(([,b])=>{mp.tiles={s:new Set(b.s),u:new Set(b.u)};initMapa()}).catch(()=>{mp.loading=null;$("#mapMsg").textContent="Não consegui carregar o mapa. Abra com internet uma vez para ele ficar guardado no aparelho."});
+  G.mapaCfg||mp.tiles?0:fetch("mapa/er/blocos.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(b=>{mp.tiles={s:new Set(b.s),u:new Set(b.u)}})
+ ]).then(()=>{mp.loading=null;if(g===gid&&document.body.dataset.v==="mapa")initMapa()}).catch(()=>{mp.loading=null;$("#mapMsg").textContent="Não consegui carregar o mapa. Abra com internet uma vez para ele ficar guardado no aparelho."});
 }
 const BLANK="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
 const LAND={s:[[1150,600],[7250,9050]],u:[[1350,3000],[6150,7300]]};
 function initMapa(){
- const map=L.map("mapBox",{crs:L.CRS.Simple,minZoom:1,maxZoom:7,zoomSnap:1,zoomDelta:1,attributionControl:false,zoomControl:false});
+ const C=G.mapaCfg;mp.gid=gid;
+ const map=L.map("mapBox",C?{crs:L.CRS.Simple,minZoom:-2,maxZoom:2,zoomSnap:.5,zoomDelta:.5,attributionControl:false,zoomControl:false}:{crs:L.CRS.Simple,minZoom:1,maxZoom:7,zoomSnap:1,zoomDelta:1,attributionControl:false,zoomControl:false});
  L.control.zoom({position:"bottomright",zoomInTitle:"Aproximar",zoomOutTitle:"Afastar"}).addTo(map);
  mp.map=map;$("#mapMsg").hidden=true;
+ map.on("popupclose",()=>{mp.open=null});
+ if(C){
+  const ll=(x,y)=>map.unproject([x,y],0);mp.ll=ll;
+  const bb=L.latLngBounds(ll(0,C.h),ll(C.w,0));
+  map.setMaxBounds(bb.pad(.25));
+  L.imageOverlay(C.img,bb).addTo(map);
+  $("#mapBox").classList.add("svgmap");$("#mapBox").classList.remove("u");
+  mp.group=L.layerGroup().addTo(map);
+  map.setView(ll(925,1000),-.5);drawMarks();
+  return;
+ }
+ $("#mapBox").classList.remove("svgmap");
  const ll=(x,y)=>map.unproject([x,y],6);mp.ll=ll;
  map.setMaxBounds(L.latLngBounds(ll(0,10496),ll(10496,0)).pad(.2));
  const T=L.TileLayer.extend({getTileUrl(c){return mp.tiles[mp.layer].has(c.z*10000+c.y*100+c.x)?`mapa/er/${mp.layer}/${c.z}/${c.y}/${c.x}.webp`:BLANK}});
  mp.lay=new T("",{tileSize:256,minNativeZoom:0,maxNativeZoom:6,noWrap:true,keepBuffer:2,errorTileUrl:BLANK,bounds:L.latLngBounds(ll(0,10496),ll(10496,0))}).addTo(map);
  mp.group=L.layerGroup().addTo(map);
- map.on("popupclose",()=>{mp.open=null});
  setLayer(mp.layer,true);
 }
 function setLayer(l,first){
  mp.layer=l==="u"?"u":"s";mSave();
  $("#mlayer").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===mp.layer));
  $("#mapBox").classList.toggle("u",mp.layer==="u");
- if(!mp.map)return;
+ if(!mp.map||G.mapaCfg)return;
  mp.map.closePopup();mp.lay.redraw();
  const [a,b]=LAND[mp.layer];mp.map.fitBounds(L.latLngBounds(mp.ll(a[0],b[1]),mp.ll(b[0],a[1])));
  drawMarks();
@@ -787,7 +812,7 @@ function setLayer(l,first){
 function renderMcats(){
  const all=Object.keys(G.mapa);
  $("#mcats").innerHTML=mCats().map(([k,l])=>{const ids=all.filter(id=>mCat(id)===k),c=ids.filter(id=>done()[id]).length;return `<button type="button" data-c="${k}" aria-pressed="${mOn(k)}"><span class="dot" style="background:${MCOR[k]}"></span>${l} ${c}/${ids.length}</button>`}).join("");
- $("#mhide").checked=!!mp.hide;
+ $("#mhide").checked=!!mp.hide;$("#mlayer").hidden=!!G.mapaCfg;
  const n={s:0,u:0};for(const id of all){if(!mOn(mCat(id))||(mp.hide&&done()[id]))continue;G.mapa[id].forEach((e,k)=>{if(!(mp.hide&&stepOk(id,k)))n[e[0]]++})}
  $("#mlayer").querySelectorAll("button").forEach(b=>b.setAttribute("aria-label",(b.dataset.l==="s"?"Superfície":"Subterrâneo")+", "+n[b.dataset.l]+" marcadores"));
 }
@@ -801,9 +826,41 @@ function popHtml(id,k){
  const stepBox=steps.length>1&&/^\d/.test(e[3]||"")?`<label><input type="checkbox" data-step="${esc(id)}#${k}"${stepOk(id,k)?" checked":""}> Passo feito</label>`:"";
  return `<div class="pop"><small class="k">${head}</small><span class="n">${esc(nm)}</span>${o.en&&o.en!==nm?`<span class="en">${esc(o.en)}</span>`:""}${sub}<span class="w">${esc(o.w)}</span>${stepBox}<label><input type="checkbox" data-id="${esc(id)}"${done()[id]?" checked":""}> ${steps.length>1?"Quest/item concluído":"Concluído"}</label>${im.length?`<div class="acts"><button type="button" class="see" data-v="${esc(id)}">Ver imagens (${im.length})</button></div>`:""}</div>`;
 }
+const POP=()=>({maxWidth:290,maxHeight:Math.max(220,$("#mapa").clientHeight-80),autoPanPaddingTopLeft:[10,10],autoPanPaddingBottomRight:[60,10]});
+function itemHtml(id,k,showStep){
+ const o=info(id),e=G.mapa[id][k],nm=shown(o),cat=mCat(id),steps=mSteps(id),im=pics(id);
+ const lbl=mCats().find(c=>c[0]===cat)[1];
+ const step=e[3]&&e[4]?`<span class="w"><b>${esc(e[4])}</b></span>`:"";
+ const stepBox=steps.length>1&&/^\d/.test(e[3]||"")?`<label><input type="checkbox" data-step="${esc(id)}#${k}"${stepOk(id,k)?" checked":""}> Passo feito</label>`:"";
+ return `<div class="it"><small class="k" style="color:${MCOR[cat]}">${esc(lbl)}</small><span class="n">${esc(nm)}</span>${o.en&&o.en!==nm?`<span class="en">${esc(o.en)}</span>`:""}${step}<span class="w">${esc(o.d&&o.tier!=="P"&&!o.boss?o.d+" "+o.w:o.w)}</span>${stepBox}<label><input type="checkbox" data-id="${esc(id)}"${done()[id]?" checked":""}> ${steps.length>1?"Quest concluída":"Concluído"}</label>${im.length?`<div class="acts"><button type="button" class="see" data-v="${esc(id)}">Ver imagens (${im.length})</button></div>`:""}</div>`;
+}
+function groupHtml(key,list){
+ const sp=G.mapaCfg.spots[key]||["",""];
+ return `<div class="pop"><small class="k">${esc(sp[1])}</small><span class="n">${esc(sp[0])}</span>${list.map(([id,k])=>itemHtml(id,k)).join("")}</div>`;
+}
+function drawGroups(){
+ const want=mp.open;mp.group.clearLayers();let reopen=null;const gr={};
+ for(const id in G.mapa){
+  const cat=mCat(id);if(!mOn(cat))continue;
+  G.mapa[id].forEach((e,k)=>{if(mp.hide&&stepOk(id,k))return;(gr[e[1]+","+e[2]]=gr[e[1]+","+e[2]]||[]).push([id,k])});
+ }
+ for(const key in gr){
+  const list=gr[key],[x,y]=key.split(",").map(Number),cats=[...new Set(list.map(([id])=>mCat(id)))];
+  const ok=list.every(([id,k])=>stepOk(id,k)),cat=cats[0],one=list.length===1,e=G.mapa[list[0][0]][list[0][1]];
+  const inner=!one?`<b>${list.length}</b>`:e[3]?`<b>${esc(e[3])}</b>`:`<svg viewBox="0 0 24 24">${MSVG[cat]||MSVG.quests}</svg>`;
+  const icon=L.divIcon({className:"",html:`<div class="pin${ok?" ok":""}" style="background:${cats.length>1?"#a8873f":MCOR[cat]}">${inner}</div>`,iconSize:[30,30],iconAnchor:[15,36],popupAnchor:[0,-34]});
+  const m=L.marker(mp.ll(x,y),{icon,title:(G.mapaCfg.spots[key]||[""])[0],riseOnHover:true,zIndexOffset:ok?-500:0});
+  m.bindPopup(()=>groupHtml(key,gr[key]),POP());
+  m.on("popupopen",()=>{mp.open="g:"+key});
+  mp.group.addLayer(m);
+  if(want==="g:"+key)reopen=m;
+ }
+ if(reopen)reopen.openPopup();
+}
 function drawMarks(){
- if(!mp.map||!G.mapa)return;
+ if(!mp.map||!G.mapa||mp.gid!==gid)return;
  renderMcats();
+ if(G.mapaCfg)return drawGroups();
  const want=mp.open;mp.group.clearLayers();let reopen=null;
  for(const id in G.mapa){
   const cat=mCat(id);if(!mOn(cat))continue;
@@ -813,7 +870,7 @@ function drawMarks(){
    const inner=e[3]?`<b>${esc(e[3])}</b>`:`<svg viewBox="0 0 24 24">${MSVG[cat]}</svg>`;
    const icon=L.divIcon({className:"",html:`<div class="pin${ok?" ok":""}" style="background:${MCOR[cat]}">${inner}</div>`,iconSize:[30,30],iconAnchor:[15,36],popupAnchor:[0,-34]});
    const m=L.marker(mp.ll(e[1],e[2]),{icon,title:shown(info(id)),riseOnHover:true,zIndexOffset:ok?-500:0});
-   m.bindPopup(()=>popHtml(id,k),{maxWidth:280,autoPanPaddingTopLeft:[10,10],autoPanPaddingBottomRight:[60,10]});
+   m.bindPopup(()=>popHtml(id,k),POP());
    m.on("popupopen",()=>{mp.open=id+"#"+k});
    mp.group.addLayer(m);
    if(want===id+"#"+k)reopen=m;

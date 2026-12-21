@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 2000" width="2400" height="2000">
+<defs><pattern id="p" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24L24 0" stroke="#ffffff" stroke-opacity=".03" stroke-width="2"/></pattern>
+<linearGradient id="d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2418"/><stop offset=".55" stop-color="#17140e"/><stop offset="1" stop-color="#0c0a07"/></linearGradient></defs>
+<rect width="2400" height="2000" fill="url(#d)"/><rect width="2400" height="2000" fill="url(#p)"/>
+<g font-family="Georgia,serif" fill="#8a7a58" font-size="26" letter-spacing="3"><text x="2370" y="980" text-anchor="end" opacity=".55">▲ ALTO</text><text x="2370" y="1020" text-anchor="end" opacity=".55">▼ FUNDO</text></g>
+<g stroke="#b9a06a" stroke-opacity=".55" stroke-width="6" stroke-dasharray="14 12" fill="none" stroke-linecap="round">
+<path d="M925 998L1285 985"/>
+<path d="M1285 985L1210 765"/>
+<path d="M1210 765L925 998"/>
+<path d="M1210 765L1290 520"/>
+<path d="M1290 520L1320 205"/>
+<path d="M1320 205L730 180"/>
+<path d="M730 180L280 180"/>
+<path d="M1320 205L2160 435"/>
+<path d="M1210 765L640 660"/>
+<path d="M640 660L560 875"/>
+<path d="M560 875L510 1085"/>
+<path d="M510 1085L900 1235"/>
+<path d="M900 1235L925 998"/>
+<path d="M510 1085L1410 1475"/>
+<path d="M1285 985L1640 1035"/>
+<path d="M1640 1035L1620 1245"/>
+<path d="M1620 1245L1410 1475"/>
+<path d="M1410 1475L1460 1695"/>
+<path d="M1460 1695L1865 1680"/>
+<path d="M1865 1680L2000 1885"/>
+<path d="M1410 1475L980 1620"/>
+<path d="M980 1620L980 1815"/>
+<path d="M925 998L200 1000"/>
+<path d="M200 1000L200 1280"/>
+<path d="M900 1235L870 1440"/>
+<path d="M925 998L520 1335"/>
+</g>
+<g><rect x="100" y="80" width="360" height="200" rx="22" fill="#3d5f6e" fill-opacity="1" stroke="#dcb865" stroke-opacity=".75" stroke-width="3"/>
+<text x="280.0" y="118" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="27" fill="#f3e6c4">Caverna de Cristal</text>
+<text x="280.0" y="144" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="19" fill="#d6c79e" fill-opacity=".8">Crystal Cave</text></g>
+<g><rect x="520" y="60" width="420" height="240" rx="22" fill="#4a4a63" fill-opacity="1" stroke="#dcb865" stroke-opacity=".75" stroke-width="3"/>
+<text x="730.0" y="98" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="27" fill="#f3e6c4">Arquivos do Duque</text>
+<text x="730.0" y="124" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="19" fill="#d6c79e" fill-opacity=".8">The Duke's Archives</text></g>
+<g><rect x="1000" y="40" width="640" height="330" rx="22" fill="#6b5a2e" fill-opacity="1" stroke="#dcb865" stroke-opacity=".75" stroke-width="3"/>
+<text x="1320.0" y="78" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="27" fill="#f3e6c4">Anor Londo</text>
+<text x="1320.0" y="104" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="19" fill="#d6c79e" fill-opacity=".8">Anor Londo</text></g>
+<g><rect x="1980" y="60" width="360" height="170" rx="22" fill="#3f3f3a" fill-opacity="1" stroke="#dcb865" stroke-opacity=".75" stroke-width="3"/>
+<text x="2160.0" y="98" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="27" fill="#f3e6c4">Asilo dos Mortos-Vivos do Norte</text>
+<text x="2160.0" y="124" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="19" fill="#d6c79e" fill-opacity=".8">Northern Undead Asylum</text><text x="2160.0" y="148" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="#e8c97a">(fora de Lordran, ao norte)</text></g>
+<g><rect x="1980" y="320" width="360" height="230" rx="22" fill="#5d6670" fill-opacity="1" stroke="#dcb865" stroke-opacity=".75" stroke-width="3"/>
+<text x="2160.0" y="358" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="27" fill="#f3e6c4">Mundo Pintado de Ariamis</text>
+<text x="2160.0" y="384" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="19" fill="#d6c79e" fill-opacity=".8">Painted World of Ariamis</text><text x="2160.0" y="408" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="#e8c97a">(dentro do quadro de Anor Londo)</text></g>
+<g><rect x="1080" y="420" width="420" height="200" rx="22" fill="#55503f" fill-opacity="1" stroke="#dcb865" stroke-opacity=".75" stroke-width="3"/>
+<text x="1290.0" y="458" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="27" fill="#f3e6c4">Fortaleza de Sen</text>
+<text x="1290.0" y="484" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="19" fill="#d6c79e" fill-opacity=".8">Sen's Fortress</text></g>
+<g><rect x="380" y="560" width="520" height="200" rx="22" fill="#33502f" fill-opacity="1" stroke="#dcb865" stroke-opacity=".75" stroke-width="3"/>
+<text x="640.0" y="598" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="27" fill="#f3e6c4">Jardim da Raiz Negra</text>
+<text x="640.0" y="624" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="19" fill="#d6c79e" fill-opacity=".8">Darkroot Garden</text></g>
+<g><rect x="1000" y="670" width="420" height="190" rx="22" fill="#5a4d3a" fill-opacity="1" stroke="#dcb865" stroke-opacity=".75" stroke-width="3"/>
+<text x="1210.0" y="708" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="27" fill="#f3e6c4">Paróquia dos Mortos-Vivos</text>
+<text x="1210.0" y="734" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="19" fill="#d6c79e" fill-opacity=".8">Undead Parish</text></g>
+<g><rect x="380" y="800" width="360" height="150" rx="22" fill="#2f4a33" fill-opacity="1" stroke="#dcb865" stroke-opacity=".75" stroke-width="3"/>
+<text x="560.0" y="838" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="27" fill="#f3e6c4">Bacia da Raiz Negra</text>
+<text x="560.0" y="864" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="19" fill="#d6c79e" fill-opacity=".8">Darkroot Basin</text></g>
+<g><rect x="760" y="880" width="330" height="235" rx="22" fill="#6e4a22" fill-opacity="1" stroke="#dcb865" stroke-opacity=".75" stroke-width="3"/>
+<text x="925.0" y="918" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="27" fill="#f3e6c4">Santuário do Elo de Fogo</text>
+<text x="925.0" y="944" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="19" fill="#d6c79e" fill-opacity=".8">Firelink Shrine</text></g>
+<g><rect x="1120" y="900" width="330" height="170" rx="22" fill="#4f4a40" fill-opacity="1" stroke="#dcb865" stroke-opacity=".75" stroke-width="3"/>
+<text x="1285.0" y="938" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="27" fill="#f3e6c4">Burgo dos Mortos-Vivos</text>
+<text x="1285.0" y="964" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="19" fill="#d6c79e" fill-opacity=".8">Undead Burg</text></g>
+<g><rect x="1480" y="960" width="320" height="150" rx="22" fill="#46413a" fill-opacity="1" stroke="#dcb865" stroke-opacity=".75" stroke-width="3"/>
+<text x="1640.0" y="998" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="27" fill="#f3e6c4">Burgo Inferior</text>
+<text x="1640.0" y="1024" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="19" fill="#d6c79e" fill-opacity=".8">Lower Undead Burg</text></g>
+<g><rect x="60" y="900" width="280" height="200" rx="22" fill="#3e3a46" fill-opacity="1" stroke="#dcb865" stroke-opacity=".75" stroke-width="3"/>
+<text x="200.0" y="938" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="27" fill="#f3e6c4">Catacumbas</text>
+<text x="200.0" y="964" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="19" fill="#d6c79e" fill-opacity=".8">The Catacombs</text></g>
+<g><rect x="360" y="1000" width="300" height="170" rx="22" fill="#3c4a45" fill-opacity="1" stroke="#dcb865" stroke-opacity=".75" stroke-width="3"/>
+<text x="510.0" y="1038" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="27" fill="#f3e6c4">Vale dos Dragões</text>
+<text x="510.0" y="1064" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="19" fill="#d6c79e" fill-opacity=".8">Valley of the Drakes</text></g>
+<g><rect x="720" y="1150" width="360" height="170" rx="22" fill="#2f4656" fill-opacity="1" stroke="#dcb865" stroke-opacity=".75" stroke-width="3"/>
+<text x="900.0" y="1188" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="27" fill="#f3e6c4">Ruínas de Nova Londo</text>
+<text x="900.0" y="1214" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="19" fill="#d6c79e" fill-opacity=".8">New Londo Ruins</text></g>
+<g><rect x="1440" y="1160" width="360" height="170" rx="22" fill="#3a3f35" fill-opacity="1" stroke="#dcb865" stroke-opacity=".75" stroke-width="3"/>
+<text x="1620.0" y="1198" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="27" fill="#f3e6c4">Profundezas</text>
+<text x="1620.0" y="1224" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="19" fill="#d6c79e" fill-opacity=".8">The Depths</text></g>
+<g><rect x="60" y="1160" width="280" height="240" rx="22" fill="#26262c" fill-opacity="1" stroke="#dcb865" stroke-opacity=".75" stroke-width="3"/>
+<text x="200.0" y="1198" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="27" fill="#f3e6c4">Tumba dos Gigantes</text>
+<text x="200.0" y="1224" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="19" fill="#d6c79e" fill-opacity=".8">Tomb of the Giants</text></g>
+<g><rect x="350" y="1260" width="340" height="150" rx="22" fill="#5e5a52" fill-opacity="1" stroke="#dcb865" stroke-opacity=".75" stroke-width="3"/>
+<text x="520.0" y="1298" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="27" fill="#f3e6c4">Fornalha da Primeira Chama</text>
+<text x="520.0" y="1324" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="19" fill="#d6c79e" fill-opacity=".8">Kiln of the First Flame</text><text x="520.0" y="1348" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="#e8c97a">(pelo altar do Santuário)</text></g>
+<g><rect x="720" y="1370" width="300" height="140" rx="22" fill="#1d1d26" fill-opacity="1" stroke="#dcb865" stroke-opacity=".75" stroke-width="3"/>
+<text x="870.0" y="1408" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="27" fill="#f3e6c4">O Abismo</text>
+<text x="870.0" y="1434" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="19" fill="#d6c79e" fill-opacity=".8">The Abyss</text></g>
+<g><rect x="1200" y="1380" width="420" height="190" rx="22" fill="#4b4a26" fill-opacity="1" stroke="#dcb865" stroke-opacity=".75" stroke-width="3"/>
+<text x="1410.0" y="1418" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="27" fill="#f3e6c4">Cidade Infestada</text>
+<text x="1410.0" y="1444" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="19" fill="#d6c79e" fill-opacity=".8">Blighttown</text></g>
+<g><rect x="820" y="1560" width="320" height="120" rx="22" fill="#3d3a2c" fill-opacity="1" stroke="#dcb865" stroke-opacity=".75" stroke-width="3"/>
+<text x="980.0" y="1598" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="27" fill="#f3e6c4">Grande Oco</text>
+<text x="980.0" y="1624" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="19" fill="#d6c79e" fill-opacity=".8">The Great Hollow</text></g>
+<g><rect x="1280" y="1620" width="360" height="150" rx="22" fill="#5e3524" fill-opacity="1" stroke="#dcb865" stroke-opacity=".75" stroke-width="3"/>
+<text x="1460.0" y="1658" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="27" fill="#f3e6c4">Domínio de Quelaag</text>
+<text x="1460.0" y="1684" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="19" fill="#d6c79e" fill-opacity=".8">Quelaag's Domain</text></g>
+<g><rect x="1700" y="1600" width="330" height="160" rx="22" fill="#6a2e1e" fill-opacity="1" stroke="#dcb865" stroke-opacity=".75" stroke-width="3"/>
+<text x="1865.0" y="1638" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="27" fill="#f3e6c4">Ruínas Demoníacas</text>
+<text x="1865.0" y="1664" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="19" fill="#d6c79e" fill-opacity=".8">Demon Ruins</text></g>
+<g><rect x="780" y="1730" width="400" height="170" rx="22" fill="#4c5560" fill-opacity="1" stroke="#dcb865" stroke-opacity=".75" stroke-width="3"/>
+<text x="980.0" y="1768" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="27" fill="#f3e6c4">Lago de Cinzas</text>
+<text x="980.0" y="1794" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="19" fill="#d6c79e" fill-opacity=".8">Ash Lake</text></g>
+<g><rect x="1720" y="1800" width="560" height="170" rx="22" fill="#71391c" fill-opacity="1" stroke="#dcb865" stroke-opacity=".75" stroke-width="3"/>
+<text x="2000.0" y="1838" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="27" fill="#f3e6c4">Izalith Perdida</text>
+<text x="2000.0" y="1864" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="19" fill="#d6c79e" fill-opacity=".8">Lost Izalith</text></g>
+<g font-family="Georgia,serif" font-size="20" fill="#e8d9a8" fill-opacity=".85" paint-order="stroke" stroke="#120f0a" stroke-width="6"><text x="1105" y="983" text-anchor="middle">aqueduto</text><text x="1068" y="873" text-anchor="middle">elevador</text><text x="1740" y="312" text-anchor="middle">quadro</text><text x="912" y="1108" text-anchor="middle">elevador</text><text x="722" y="1158" text-anchor="middle">altar</text></g>
+</svg>
