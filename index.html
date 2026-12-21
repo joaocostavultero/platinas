@@ -163,6 +163,40 @@ img:not([src]){visibility:hidden}
 .vnav{display:flex;justify-content:center;align-items:center;gap:12px;padding:0 14px}
 #vN{min-width:64px;text-align:center;color:var(--dim);font-variant-numeric:tabular-nums}
 #vw .more{display:inline-flex;align-items:center;text-decoration:none;color:var(--gold);font-weight:600;font-size:14px}
+
+/* mapa */
+body[data-v=mapa] header,body[data-v=mapa] footer{display:none}
+body[data-v=mapa] main{padding-top:0;padding-bottom:0}
+#v-mapa .mtools{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:8px 0 6px}
+#v-mapa .chips{flex:1 1 100%;padding:0 0 2px}
+#v-mapa .chips button{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;min-height:38px;font-size:14px}
+#v-mapa .chips button[aria-pressed=false]{opacity:.55}
+#v-mapa .chips button[aria-pressed=true]{background:var(--bg3);color:var(--ink);border-color:var(--gold2);font-weight:700}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;border:1px solid #0008}
+#v-mapa .chk{min-height:36px;font-size:14px}
+#mapa{position:relative;height:calc(100dvh - 150px);min-height:360px;margin:0 calc(-1*max(16px,4vw,env(safe-area-inset-left,0px)));background:#0e0c09}
+#mapa .leaflet-container,#mapBox{position:absolute;inset:0;background:#2b3a3f;font:inherit}
+#mapBox.u{background:#000}
+.mlayer{display:flex;background:var(--bg2);border:1px solid var(--gold2);border-radius:12px;overflow:hidden}
+.mlayer button{font:inherit;font-size:14px;font-weight:700;color:var(--dim);background:none;border:0;padding:6px 12px;min-height:38px;cursor:pointer}
+.mlayer button[aria-pressed=true]{background:var(--gold);color:var(--bg)}
+#mapMsg{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);text-align:center;padding:20px;z-index:400}
+.pin{position:relative;width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #16140f;box-shadow:0 2px 5px #000a;display:grid;place-items:center}
+.pin>*{transform:rotate(45deg)}
+.pin svg{width:17px;height:17px;fill:#fff}
+.pin b{font:700 12px/1 "Source Sans 3",sans-serif;color:#fff;letter-spacing:-.02em}
+.pin.ok{filter:grayscale(.85) brightness(.75);opacity:.6}
+.pin.ok::after{content:"✓";position:absolute;transform:rotate(45deg);top:-9px;right:-9px;width:16px;height:16px;border-radius:50%;background:var(--gold);color:var(--bg);font:700 11px/16px sans-serif;text-align:center}
+#mapa .leaflet-popup-content-wrapper,#mapa .leaflet-popup-tip{background:var(--bg2);color:var(--ink);border:1px solid var(--gold2)}
+#mapa .leaflet-popup-content{margin:12px 14px;font:15px/1.45 "Source Sans 3",system-ui,sans-serif;min-width:200px}
+.leaflet-container a.leaflet-popup-close-button{color:var(--dim);width:32px;height:32px;font-size:22px;line-height:30px}
+.pop small.k{display:block;color:var(--gold);font-weight:700;font-size:13px;margin-bottom:2px;padding-right:18px}
+.pop .n{display:block;font-weight:700;padding-right:18px}
+.pop .w{margin:6px 0 8px}
+.pop label{display:flex;align-items:center;gap:8px;min-height:40px;cursor:pointer;font-weight:600}
+.pop label input{width:22px;height:22px;accent-color:var(--gold);margin:0}
+.pop .acts{padding-left:0;margin-top:4px}
+.leaflet-control-zoom a{background:var(--bg2)!important;color:var(--ink)!important;border-color:var(--line)!important;width:36px!important;height:36px!important;line-height:36px!important}
 </style>
 </head>
 <body data-g="elden-ring">
@@ -217,6 +251,7 @@ img:not([src]){visibility:hidden}
  <a href="#roteiro" data-v="roteiro">Roteiro</a>
  <a href="#trofeus" data-v="trofeus">Troféus</a>
  <a href="#checklist" data-v="checklist">Checklist</a>
+ <a href="#mapa" data-v="mapa" id="navMapa">Mapa</a>
 </div></nav>
 <main class="band"><div class="wrap">
  <section class="view" id="v-inicio">
@@ -233,6 +268,17 @@ img:not([src]){visibility:hidden}
   </div>
   <div class="chips" id="cats" role="group" aria-label="Categorias"></div>
   <div id="cl"></div>
+ </section>
+ <section class="view" id="v-mapa">
+  <div class="mtools">
+   <div class="chips" id="mcats" role="group" aria-label="Mostrar no mapa"></div>
+   <div class="mlayer" id="mlayer" role="group" aria-label="Camada do mapa"><button type="button" data-l="s" aria-pressed="true">Superfície</button><button type="button" data-l="u" aria-pressed="false">Subterrâneo</button></div>
+   <label class="chk"><input type="checkbox" id="mhide"> Esconder concluídos</label>
+  </div>
+  <div id="mapa">
+   <div id="mapBox"></div>
+   <div id="mapMsg">Carregando o mapa…</div>
+  </div>
  </section>
 </div></main>
 <footer class="band"><div class="wrap">
@@ -309,6 +355,8 @@ const GAMES={
   ["erdtree","Árvore Térrea em Chamas","Erdtree Aflame","B","Incendiar a Árvore Térrea.","Forja dos Gigantes, Cumes dos Gigantes"]
  ],
  cats:[["armas","Armas"],["cinzas","Cinzas"],["magias","Magias"],["talismas","Talismãs"],["quests","Quests"]],
+ /* mapa: id do checklist -> [camada (s = superfície, u = subterrâneo), x, y, passo, texto do passo]. x e y em pixels do mapa de 10496 px */
+ mapa:{"godrick":[["s",3097,6460]],"radahn":[["s",6225,6824]],"morgott":[["s",4564,3776]],"rykard":[["s",2282,2952]],"malenia":[["s",5588,892]],"mohg":[["u",5568,6800]],"maliketh":[["s",6981,2569]],"hoarah":[["s",4538,3742]],"placidusax":[["s",6798,2614]],"rennala":[["s",1878,4821]],"fortissax":[["u",4382,3189]],"godskin-duo":[["s",6780,2538]],"fire-giant":[["s",6377,3141]],"dragonkin":[["u",2183,4477]],"regal":[["u",4856,6729]],"valiant":[["u",5055,6261]],"margit":[["s",3314,6828]],"red-wolf":[["s",1959,5021]],"godskin-noble":[["s",2250,3046]],"makar":[["s",2374,3606]],"godfrey":[["s",4365,3707]],"mohg-omen":[["s",4572,3402]],"mimic":[["u",4836,7046]],"loretta-hal":[["s",5788,1061]],"astel":[["u",1564,6141]],"leonine":[["s",3936,8854]],"royal-loretta":[["s",1888,3611]],"elemer":[["s",2890,2632]],"ancestor":[["u",5280,6676]],"niall":[["s",6094,1710]],"grafted":[["s",3937,8839]],"night-flame":[["s",1958,3755]],"ruins-gs":[["s",6113,7259]],"marais":[["s",2896,2640]],"darkmoon-gs":[["s",1906,5784]],"bolt":[["s",4333,3580]],"eclipse":[["s",6089,1835]],"golden-order":[["s",5735,2054]],"devourer":[["s",3724,6694,"A","Opção cedo: Barracão do Mestre de Guerra"],["s",6913,2386,"B","Opção tarde: invasão em Farum Azula"]],"lhutel":[["s",3970,7998]],"tiche":[["s",1367,5674]],"ogha":[["s",6141,6105]],"mimic-ash":[["u",4913,6858]],"kristoff":[["s",3530,3186]],"finlay":[["s",5685,834]],"fell-god":[["s",2692,6141]],"stars-ruin":[["s",5780,6358]],"greyoll":[["s",5760,6272,"1","Passo 1: matar a dragoa Greyoll"],["s",5286,7196,"2","Passo 2: trocar o Coração de Dragão"]],"ranni-moon":[["s",1403,6244]],"elden-stars":[["u",4468,3469]],"comet-azur":[["s",2437,3013]],"founding-rain":[["s",6374,1982]],"radagon-icon":[["s",1952,5011]],"radagon-sore":[["s",5959,6431]],"godfrey-icon":[["s",2898,3798]],"nokstella":[["u",2047,4263]],"marika-sore":[["s",5713,950]],"dragoncrest":[["s",5741,796]],"old-lord":[["s",6929,2391]],"erdtree-fav":[["s",4507,3561]],"q-ranni1":[["s",1579,3698,"1","Passo 1: aceitar servir à Ranni"]],"q-ranni2":[["u",4873,6759,"2","Passo 2: pegar a Lâmina Mata-Dedos"],["s",1607,3688,"3","Passo 3: entregar a lâmina à Ranni"]],"q-ranni3":[["u",2777,4640,"4","Passo 4: Rio Ainsel"],["u",2406,4460,"5","Passo 5: Nokstella, Cidade Eterna"],["u",2072,4597,"6","Passo 6: Lago da Podridão"],["u",1582,6124,"7","Passo 7: derrotar Astel"]],"q-ranni4":[["s",1846,4809,"8","Passo 8: Anel da Lua Sombria (Grande Biblioteca)"],["s",1671,5936,"9","Passo 9: chegar ao Altar Lunar"],["s",1888,5768,"10","Passo 10: pôr o anel na Ranni"]],"q-sellen":[["s",4242,7277]],"q-med-l":[["s",1818,5877]],"q-med-r":[["s",6104,1643]],"q-mohgwyn":[["s",1849,5345,"A","Opção 1: Varré (Igreja da Rosa)"],["s",4940,2215,"B","Opção 2: portal no Campo Nevado, a noroeste das Ruínas de Yelough Anix (posição aproximada)"]],"q-fia":[["s",2860,7605,"1-3","Passos 1 a 3: Fortaleza da Mesa Redonda (fora do mapa, vá por viagem rápida)"],["u",4452,3118,"4-5","Passos 4 e 5: Trono do Príncipe da Morte"],["s",3345,5134,"6","Passo 6: Marca Mortal (Torre Divina de Liurnia)"],["u",4400,3172,"7","Passo 7: Fortissax"]],"q-backup":[["s",4512,3722]],"q-flame":[["s",4623,3384]]},
  /* items: [id, categoria, pt, en, onde, perdível] */
  items:[
   ["grafted","armas","Espada Grande de Lâmina Enxertada","Grafted Blade Greatsword","Recompensa do Bastardo Leonino, Castelo Morne (Península das Lágrimas)"],
@@ -344,7 +392,7 @@ const GAMES={
   ["q-ranni1","quests","Ranni: aceitar servi-la","Ranni's questline","Três Irmãs, Ascensão de Ranni (Liurnia). Depois da Mansão Caria"],
   ["q-ranni2","quests","Ranni: Lâmina Mata-Dedos","Fingerslayer Blade","Nokron (abre após Radahn), Campo Noturno Sagrado. Entregue à Ranni"],
   ["q-ranni3","quests","Ranni: Rio Ainsel, Nokstella e Lago da Podridão","Ainsel River / Lake of Rot","Siga pelo Rio Ainsel até Nokstella, atravesse o Lago da Podridão até o Grande Claustro e derrote Astel"],
-  ["q-ranni4","quests","Ranni: Anel da Lua Sombria","Dark Moon Ring","Depois de Astel, o caixão leva ao Altar Lunar. Coloque o anel na Ranni no subsolo da Catedral de Manus Celes. Libera o final Era das Estrelas"],
+  ["q-ranni4","quests","Ranni: Anel da Lua Sombria","Dark Moon Ring","Pegue o anel no baú da Grande Biblioteca de Raya Lucaria, com a Chave do Palácio Descartada (a Ranni te dá depois que você vence a Sombra Funesta). Depois de Astel, pegue o elevador até o Altar Lunar e coloque o anel na Ranni no subsolo da Catedral de Manus Celes. Libera o final Era das Estrelas"],
   ["q-sellen","quests","Sellen: Quebra-Selo Selliano","Sellian Sealbreaker","A Sellen fica no porão das Ruínas do Ponto de Parada (Necrolimbo) e entrega o item durante a quest dela. Ele abre a porta do Lusat (Estrelas da Ruína)"],
   ["q-med-l","quests","Medalhão Secreto da Árvore Sacra: metade de Albus","Haligtree Secret Medallion","Vila dos Albinauricos, ao sul da Academia (Liurnia): suba a ladeira a partir da graça e quebre o vaso grande, que é o Albus disfarçado"],
   ["q-med-r","quests","Medalhão Secreto da Árvore Sacra: metade do Castelo Sol","Haligtree Secret Medallion","Castelo Sol: depois do Comandante Niall, vá às ameias e fale com o espírito. Com as duas metades, o Grande Elevador de Rold leva ao Campo Nevado Consagrado"],
@@ -359,7 +407,7 @@ const GAMES={
   {t:"Península das Lágrimas",a:"Ao sul de Necrolimbo (Weeping Peninsula)",lv:"20 a 35",x:["leonine","grafted","lhutel"],m:"Weeping Peninsula",c:["No sul de Necrolimbo, atravesse a Ponte do Sacrifício e descanse na graça do outro lado.","Pegue o Fragmento de Mapa da Península, no pilar ao longo da estrada.","Catacumbas da Ala do Mausoléu (oeste da península): no fim, derrote a Sombra do Cemitério. Ela deixa Lhutel, a Sem Cabeça (cinza lendária).","Castelo Morne, na ponta sul: atravesse o castelo até o chefe Bastardo Leonino. Ele deixa a Espada Grande de Lâmina Enxertada (arma lendária)."],tips:["Pode fazer esta etapa antes de Margit: os inimigos daqui são mais fracos e ajudam a ganhar nível."]},
   {t:"Liurnia dos Lagos",a:"Academia e Caria (Liurnia of the Lakes)",lv:"35 a 55",x:["red-wolf","rennala","radagon-icon","royal-loretta","night-flame","q-ranni1","makar","fell-god","q-med-l"],m:"Liurnia",c:["Saia pelos fundos de Stormveil: você chega à graça dos Penhascos Frente ao Lago. Pegue os Fragmentos de Mapa de Liurnia pelo caminho.","Chave da Academia: fica num cadáver encostado numa rocha, numa ilhota a oeste da Academia, ao lado do dragão Smarag dormindo. Dá para pegar a cavalo sem lutar.","Academia de Raya Lucaria: entre pelo portão principal com a chave e siga até o Salão de Debates. Derrote o Lobo Vermelho de Radagon.","Depois do Lobo, suba a escada até a janela quebrada e atravesse a plataforma à direita: no baú está o Ícone de Radagon (talismã lendário).","Continue até o fim da Academia e derrote Rennala, Rainha da Lua Cheia. Ela também passa a refazer seus atributos.","Vila dos Albinauricos (ao sul da Academia): suba a ladeira a partir da graça e quebre o vaso grande, que é o Albus disfarçado. Ele te dá uma metade do Medalhão Secreto da Árvore Sacra.","Evergaol do Malfeitor: derrote Adan, Ladrão do Fogo, e pegue a Chama do Deus Caído (encantamento lendário).","Mansão Caria (noroeste de Liurnia): atravesse a mansão. No caminho, desça da passarela para o telhado e entre no prédio: o baú tem a Espada da Noite e da Chama. No fim, derrote a Cavaleira Real Loretta.","Atrás da mansão ficam as Três Irmãs: suba a Ascensão de Ranni e aceite servir à Ranni. Fale também com Blaidd, Iji e Seluvis quando ela pedir.","Precipício Coberto de Ruínas (norte de Liurnia): desça até o fim e derrote a Serpe de Magma Makar. Esse caminho também leva ao Planalto Altus."]},
   {t:"Caelid e Dragonbarrow",a:"Radahn e dragões",lv:"50 a 70",x:["q-sellen","stars-ruin","ruins-gs","radahn","ogha","greyoll","radagon-sore"],m:"Caelid",c:["Entre em Caelid pelo leste de Necrolimbo. A região tem muita podridão escarlate: leve Bolos Preservadores para curar.","Esconderijo de Sellia: a entrada é uma parede ilusória atrás da maior lápide, a nordeste da Igreja da Peste. No fundo, abra a porta selada com o Quebra-Selo Selliano e fale com o Lusat: Estrelas da Ruína.","Opcional, mas recomendado: no Pântano de Aeonia (sudoeste de Sellia), derrote o Comandante O'Neil e pegue a Agulha de Ouro Não Ligada (começo da quest da Millicent).","Castelo da Juba Vermelha: ANTES de falar com o Jerren, derrote a dupla Guerreiro Bastardo + Cavaleiro do Crisol na praça. Eles deixam a Espada Grande das Ruínas.","Fale com o Jerren para começar o Festival de Radahn. Na arena, invoque os aliados pelos sinais dourados e derrote Radahn, Flagelo Estelar.","Catacumbas dos Mortos de Guerra (leste de Caelid, só abrem depois de Radahn): derrote o Espírito de Árvore Pútrida e pegue Ogha, Cavaleiro da Juba Vermelha.","Dragonbarrow (norte de Caelid): mate a dragoa Greyoll e troque o Coração de Dragão por Rugido de Greyoll na Catedral da Comunhão Dracônica, ao sul.","Forte Faroth (Dragonbarrow): desça pelo buraco no telhado até o cadáver com o Selo da Ferida de Radagon. O forte também tem uma metade do Medalhão de Dectus; a outra fica no Forte Haight, no leste de Necrolimbo."],tips:["Derrotar Radahn faz cair uma estrela em Necrolimbo, perto do Bosque das Névoas: é a entrada de Nokron (etapa 5)."]},
-  {t:"Subterrâneo",a:"Siofra, Nokron, Ainsel, Lago da Podridão",lv:"55 a 80",x:["ancestor","regal","valiant","mimic","mimic-ash","q-ranni2","dragonkin","nokstella","q-ranni3","astel","q-ranni4","darkmoon-gs","ranni-moon","tiche","elden-stars"],m:"Nokron",c:["Rio Siofra: desça pelo Poço do Rio Siofra (leste de Necrolimbo). Nos Hallowhorn Grounds, acenda todas as chamas e derrote o Espírito Ancestral.","Nokron: entre pela cratera da estrela que caiu perto do Bosque das Névoas. Derrote a Lágrima Imitadora.","Campo Noturno Sagrado (Nokron): pegue a Lâmina Mata-Dedos. Ali perto, uma porta de Chave de Espada de Pedra guarda as Cinzas da Lágrima Imitadora.","Hallowhorn Grounds de Nokron: acenda as chamas e derrote o Espírito Ancestral Régio.","Aqueduto de Siofra: derrote a dupla de Gárgulas Valentes. O caixão depois delas leva às Profundezas da Raiz.","Profundezas da Raiz: a partir da graça da Crista da Grande Cachoeira, vá para o oeste até a caverna das formigas gigantes. No fim, num cadáver, estão as Estrelas Prístinas.","Volte à Ascensão de Ranni e entregue a Lâmina Mata-Dedos. A quest continua no subsolo.","Rio Ainsel: derrote o Soldado Dracônico de Nokstella.","Nokstella, Cidade Eterna: no fim das passarelas, embaixo do grande trono, o baú tem a Lua de Nokstella.","Lago da Podridão: atravesse até o Grande Claustro (leve muitos Bolos Preservadores) e derrote Astel, Nascido do Vazio. No caminho depois dele fica o Anel da Lua Sombria.","O caixão depois de Astel leva ao Altar Lunar. Lá: a Evergaol do Líder (Alecto deixa Tiche, Faca Negra), a Ascensão de Chelona (encontre as 3 tartarugas espectrais para abrir a torre; no baú, Lua Sombria de Ranni) e a Catedral de Manus Celes.","No subsolo da Catedral de Manus Celes, coloque o Anel da Lua Sombria na Ranni. Ela te dá a Espada Grande da Lua Sombria e libera o final Era das Estrelas."],tips:["Esta é a etapa mais longa. Pode dividir: faça Siofra e Nokron logo depois de Radahn e deixe Ainsel e o Lago da Podridão para quando estiver mais forte."]},
+  {t:"Subterrâneo",a:"Siofra, Nokron, Ainsel, Lago da Podridão",lv:"55 a 80",x:["ancestor","regal","valiant","mimic","mimic-ash","q-ranni2","dragonkin","nokstella","q-ranni3","astel","q-ranni4","darkmoon-gs","ranni-moon","tiche","elden-stars"],m:"Nokron",c:["Rio Siofra: desça pelo Poço do Rio Siofra (leste de Necrolimbo). Nos Hallowhorn Grounds, acenda todas as chamas e derrote o Espírito Ancestral.","Nokron: entre pela cratera da estrela que caiu perto do Bosque das Névoas. Derrote a Lágrima Imitadora.","Campo Noturno Sagrado (Nokron): pegue a Lâmina Mata-Dedos. Ali perto, uma porta de Chave de Espada de Pedra guarda as Cinzas da Lágrima Imitadora.","Hallowhorn Grounds de Nokron: acenda as chamas e derrote o Espírito Ancestral Régio.","Aqueduto de Siofra: derrote a dupla de Gárgulas Valentes. O caixão depois delas leva às Profundezas da Raiz.","Profundezas da Raiz: a partir da graça da Crista da Grande Cachoeira, vá para o oeste até a caverna das formigas gigantes. No fim, num cadáver, estão as Estrelas Prístinas.","Volte à Ascensão de Ranni e entregue a Lâmina Mata-Dedos. A quest continua no subsolo.","Rio Ainsel: derrote o Soldado Dracônico de Nokstella.","Nokstella, Cidade Eterna: no fim das passarelas, embaixo do grande trono, o baú tem a Lua de Nokstella.","Lago da Podridão: atravesse até o Grande Claustro (leve muitos Bolos Preservadores) e derrote Astel, Nascido do Vazio.","Anel da Lua Sombria: no caminho para o Lago da Podridão, a sombra do Blaidd (Sombra Funesta) invade. Vença e a Ranni te dá a Chave do Palácio Descartada, que abre o baú da Grande Biblioteca de Raya Lucaria, onde você venceu a Rennala. O anel está nele. Depois de Astel, atravesse a arena e pegue o elevador até o Altar Lunar: ele só funciona com o anel. Lá: a Evergaol do Líder (Alecto deixa Tiche, Faca Negra), a Ascensão de Chelona (encontre as 3 tartarugas espectrais para abrir a torre; no baú, Lua Sombria de Ranni) e a Catedral de Manus Celes.","No subsolo da Catedral de Manus Celes, coloque o Anel da Lua Sombria na Ranni. Ela te dá a Espada Grande da Lua Sombria e libera o final Era das Estrelas."],tips:["Esta é a etapa mais longa. Pode dividir: faça Siofra e Nokron logo depois de Radahn e deixe Ainsel e o Lago da Podridão para quando estiver mais forte."]},
   {t:"Planalto Altus e Monte Gelmir",a:"Planalto (Altus Plateau)",lv:"60 a 90",x:["godfrey-icon","elemer","marais","kristoff","comet-azur","godskin-noble","rykard"],m:"Altus Plateau",c:["Suba ao Planalto Altus pelo Grande Elevador de Dectus (com as duas metades do Medalhão de Dectus) ou pelo Precipício Coberto de Ruínas, depois de Makar.","Pegue o Fragmento de Mapa do Planalto Altus.","Quest da Fia: agora que você chegou ao Altus, abrace a Fia na Mesa Redonda e peça o favor. Ela te dá a Adaga Desgastada: entregue ao D, também na Mesa Redonda (ele morre; pegue a armadura dele).","Evergaol da Linhagem Dourada: derrote Godefroy, o Enxertado, e pegue o Ícone de Godfrey.","Túmulo do Herói Consagrado (a oeste de Leyndell): derrote o Herói Ancestral de Zamor e pegue Kristoff, Cavaleiro do Dragão Ancião.","Castelo Sombreado (entre o Altus e o Monte Gelmir): derrote Elemer do Espinheiro e pegue a Espada do Carrasco de Marais.","Monte Gelmir, Vila do Eremita: passe pela Rainha Semi-Humana Maggie e vá até o penhasco. O cadáver do Azur tem o Cometa Azur.","Mansão do Vulcão: fale com a Tanith. Siga até o Templo de Eiglay, derrote o Nobre Pele-de-Deus e depois Rykard, Lorde da Blasfêmia."],tips:["Terminar a Mansão do Vulcão faz o Bernahl invadir você mais tarde em Farum Azula (Cetro do Devorador), caso ainda não o tenha matado."]},
   {t:"Leyndell, Capital Real",a:"Atenção: item perdível",lv:"80 a 100",x:["bolt","godfrey","morgott","mohg-omen"],m:"Leyndell",warn:"Pegue o Raio de Gransax AGORA. Depois que a capital vira Capital das Cinzas, ele some e o troféu Armamentos Lendários fica bloqueado nesta jogada.",c:["Para passar pelo portão da capital, você precisa ter 2 Grandes Runas (por exemplo, Godrick e Radahn ou Rykard). Entre pelos Arredores da Capital e pegue o Fragmento de Mapa.","Primeiro de tudo, o Raio de Gransax: da graça do Santuário da Árvore Térrea, pegue o elevador e suba a lança gigante cravada na muralha. A arma está no topo.","Godfrey, o Primeiro Lorde (opcional e escondido): da graça Muralha Oeste da Capital, siga pelas muralhas e suba pela raiz gigante até a sala no alto.","Derrote Morgott, o Rei Agouro. Depois descanse e fale com a Melina: ela te dá o Medalhão de Rold.","Esgotos (Subterranean Shunning-Grounds): chegue à Catedral dos Abandonados e derrote Mohg, o Agouro. Descanse na graça para poder voltar lá no fim.","NÃO desça até os Três Dedos agora: eles te prendem ao final da Chama Frenética e a Melina vai embora para sempre. Só a Agulha de Miquella desfaz a chama (etapa 13)."]},
   {t:"Cumes dos Gigantes e Campo Nevado",a:"Norte gelado",lv:"100 a 130",x:["niall","eclipse","q-med-r","founding-rain","golden-order","q-mohgwyn","mohg"],m:"Mountaintops of the Giants",c:["Use o Medalhão de Rold no Grande Elevador de Rold (ao norte de Leyndell) e suba aos Cumes dos Gigantes. Pegue o Fragmento de Mapa.","Castelo Sol (nordeste dos Cumes): atravesse o castelo. No altar da Igreja do Eclipse está o Shotel do Eclipse. No fim, derrote o Comandante Niall.","Ainda no Castelo Sol, vá às ameias e fale com o espírito: ele te dá a outra metade do Medalhão Secreto da Árvore Sacra.","Ascensão Herética (nordeste dos Cumes): siga a ponte quebrada pela passarela invisível e suba a torre. No topo, o baú tem a Chuva Fundadora de Estrelas.","Volte ao Grande Elevador de Rold. Com as duas metades, troque a ação para levantar o Medalhão Secreto: o elevador leva ao Campo Nevado Consagrado.","Caverna dos Desamparados: derrote o Cruzado Bastardo e pegue a Espada Grande da Ordem Dourada.","Nas ruínas do Campo Nevado, vença o invasor Nobre Sanguíneo e use o portal até o Palácio de Mohgwyn. A outra opção é a Medalha do Cavaleiro Sangue-Puro, da quest do Varre.","Palácio de Mohgwyn: atravesse o palácio e derrote Mohg, Lorde do Sangue."],tips:["O Gigante de Fogo fica na etapa 10 porque a Forja vem logo depois dele, e descansar na Forja é o ponto sem volta."]},
@@ -643,6 +691,7 @@ function renderStats(){
 function render(){
  const had=document.querySelector("details.step"),open=[...document.querySelectorAll("details.step[open]")].map(d=>d.dataset.i);
  renderRoteiro();renderTrofeus();renderChecklist();renderStats();if(document.body.dataset.v==="inicio")renderHome();
+ if(mp.map)drawMarks();
  if(had)document.querySelectorAll("details.step").forEach(d=>d.open=open.includes(d.dataset.i));
 }
 const CUP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3zm0 4H6v1a2 2 0 0 0 1 1.7zm10 0v2.7A2 2 0 0 0 18 8V7z" fill="#cfe3ff"/></svg>';
@@ -663,12 +712,13 @@ let fromHome=false;
 $("#glist").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(!b)return;setGame(b.dataset.open);fromHome=true;location.hash="roteiro"});
 $("#toHome").addEventListener("click",e=>{e.preventDefault();if(fromHome)history.back();else location.hash=""});
 function route(){
- const h=location.hash.slice(1),v=["roteiro","trofeus","checklist"].includes(h)?h:"inicio";
+ const h=location.hash.slice(1),v=["roteiro","trofeus","checklist"].includes(h)||(h==="mapa"&&G.mapa)?h:"inicio";
  const was=document.body.dataset.v;document.body.dataset.v=v;
  if(v==="inicio"){fromHome=false;renderHome();document.title="Minhas platinas · Guia de platinas"}else document.title=G.name+" · Guia de platinas";
  if((was==="inicio")!==(v==="inicio"))scrollTo(0,0);
  document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));
  document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ if(v==="mapa")openMapa();
 }
 function setGame(id,keep){
  if(!GAMES[id])return;gid=id;G=GAMES[id];if(!keep){cat="chefes";$("#q").value=""}
@@ -676,8 +726,117 @@ function setGame(id,keep){
  document.body.dataset.g=id;if(document.body.dataset.v!=="inicio")document.title=G.name+" · Guia de platinas";
  $("#gname").textContent=G.name;$("#gsub").textContent=G.sub;
  $("#game").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g===id));
+ $("#navMapa").hidden=!G.mapa;if(document.body.dataset.v==="mapa"&&!G.mapa)location.replace("#roteiro");
  render();loadMinis();
 }
+
+/* mapa (só jogos com G.mapa) */
+const MCOR={chefes:"#d9483b",armas:"#e8962e",cinzas:"#7fb6d6",magias:"#5f7fe8",talismas:"#3fb596",quests:"#b276e0"};
+const MSVG={
+ chefes:'<path fill-rule="evenodd" d="M12 3a7 7 0 0 0-7 7c0 2.4 1.2 4 2.5 5v3h9v-3c1.3-1 2.5-2.6 2.5-5a7 7 0 0 0-7-7zM9 11.6a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4zm6 0a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4zM9 19h6v2H9z"/>',
+ armas:'<path d="M19.5 2.5 21.5 4.5 11 15l1.6 1.6-1.4 1.4-1.6-1.6-3.5 3.5-1.4-1.4 3.5-3.5-1.6-1.6 1.4-1.4L9 12.6z"/>',
+ cinzas:'<path d="M12 2c1.2 3 4.5 4.6 4.5 8.4a4.5 4.5 0 0 1-9 0C7.5 8 9.6 7 10 4.8c1.6 1.2 2 3.2 2 3.2s.4-3.1 0-6zM7 16h10l-1.6 6H8.6z"/>',
+ magias:'<path d="m12 2 2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3z"/>',
+ talismas:'<path fill-rule="evenodd" d="m12 2 6.5 10L12 22 5.5 12zm0 5.2L9.1 12l2.9 4.8 2.9-4.8z"/>',
+ quests:'<path d="M10 3h4l-.7 12h-2.6zm2 14a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/>'
+};
+const MKEY="platinas-mapa";
+const mp={map:null,layer:"s",tiles:null,lay:null,group:null,on:{},hide:false,loading:null,open:null};
+try{Object.assign(mp,JSON.parse(localStorage.getItem(MKEY))||{})}catch(e){}
+mp.map=null;mp.tiles=null;mp.lay=null;mp.group=null;mp.loading=null;mp.open=null;
+const mSave=()=>{try{localStorage.setItem(MKEY,JSON.stringify({layer:mp.layer,on:mp.on,hide:mp.hide}))}catch(e){}};
+const mCat=id=>{const t=G.trophies.find(x=>x[0]===id);if(t)return"chefes";const i=G.items.find(x=>x[0]===id);return i?i[1]:"quests"};
+const mCats=()=>[["chefes","Chefes"],...G.cats];
+const mOn=k=>mp.on[k]!==false;
+const mSteps=id=>(G.mapa[id]||[]).filter(e=>/^\d/.test(e[3]||""));
+const stepOk=(id,k)=>!!done()[id]||!!done()[id+"#"+k];
+function loadFile(tag,attr){return new Promise((ok,no)=>{const e=document.createElement(tag);Object.assign(e,attr);e.onload=ok;e.onerror=no;document.head.appendChild(e)})}
+function openMapa(){
+ renderMcats();
+ if(mp.map){setTimeout(()=>mp.map.invalidateSize(),0);return}
+ if(mp.loading)return;
+ $("#mapMsg").hidden=false;$("#mapMsg").textContent="Carregando o mapa…";
+ mp.loading=Promise.all([
+  window.L?0:loadFile("link",{rel:"stylesheet",href:"vendor/leaflet/leaflet.css"}).then(()=>loadFile("script",{src:"vendor/leaflet/leaflet.js"})),
+  fetch("mapa/er/blocos.json").then(r=>{if(!r.ok)throw 0;return r.json()})
+ ]).then(([,b])=>{mp.tiles={s:new Set(b.s),u:new Set(b.u)};initMapa()}).catch(()=>{mp.loading=null;$("#mapMsg").textContent="Não consegui carregar o mapa. Abra com internet uma vez para ele ficar guardado no aparelho."});
+}
+const BLANK="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+const LAND={s:[[1150,600],[7250,9050]],u:[[1350,3000],[6150,7300]]};
+function initMapa(){
+ const map=L.map("mapBox",{crs:L.CRS.Simple,minZoom:1,maxZoom:7,zoomSnap:1,zoomDelta:1,attributionControl:false,zoomControl:false});
+ L.control.zoom({position:"bottomright",zoomInTitle:"Aproximar",zoomOutTitle:"Afastar"}).addTo(map);
+ mp.map=map;$("#mapMsg").hidden=true;
+ const ll=(x,y)=>map.unproject([x,y],6);mp.ll=ll;
+ map.setMaxBounds(L.latLngBounds(ll(0,10496),ll(10496,0)).pad(.2));
+ const T=L.TileLayer.extend({getTileUrl(c){return mp.tiles[mp.layer].has(c.z*10000+c.y*100+c.x)?`mapa/er/${mp.layer}/${c.z}/${c.y}/${c.x}.webp`:BLANK}});
+ mp.lay=new T("",{tileSize:256,minNativeZoom:0,maxNativeZoom:6,noWrap:true,keepBuffer:2,errorTileUrl:BLANK,bounds:L.latLngBounds(ll(0,10496),ll(10496,0))}).addTo(map);
+ mp.group=L.layerGroup().addTo(map);
+ map.on("popupclose",()=>{mp.open=null});
+ setLayer(mp.layer,true);
+}
+function setLayer(l,first){
+ mp.layer=l==="u"?"u":"s";mSave();
+ $("#mlayer").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===mp.layer));
+ $("#mapBox").classList.toggle("u",mp.layer==="u");
+ if(!mp.map)return;
+ mp.map.closePopup();mp.lay.redraw();
+ const [a,b]=LAND[mp.layer];mp.map.fitBounds(L.latLngBounds(mp.ll(a[0],b[1]),mp.ll(b[0],a[1])));
+ drawMarks();
+}
+function renderMcats(){
+ const all=Object.keys(G.mapa);
+ $("#mcats").innerHTML=mCats().map(([k,l])=>{const ids=all.filter(id=>mCat(id)===k),c=ids.filter(id=>done()[id]).length;return `<button type="button" data-c="${k}" aria-pressed="${mOn(k)}"><span class="dot" style="background:${MCOR[k]}"></span>${l} ${c}/${ids.length}</button>`}).join("");
+ $("#mhide").checked=!!mp.hide;
+ const n={s:0,u:0};for(const id of all){if(!mOn(mCat(id))||(mp.hide&&done()[id]))continue;G.mapa[id].forEach((e,k)=>{if(!(mp.hide&&stepOk(id,k)))n[e[0]]++})}
+ $("#mlayer").querySelectorAll("button").forEach(b=>b.setAttribute("aria-label",(b.dataset.l==="s"?"Superfície":"Subterrâneo")+", "+n[b.dataset.l]+" marcadores"));
+}
+function popHtml(id,k){
+ const o=info(id),e=G.mapa[id][k],nm=shown(o),cat=mCat(id),steps=mSteps(id);
+ const lbl=mCats().find(c=>c[0]===cat)[1];
+ const qn=/^q-ranni/.test(id)?"Quest da Ranni":cat==="quests"?nm.replace(/:.*$/,""):lbl;
+ const head=e[4]?esc(qn)+" · "+esc(e[4].replace(/:.*$/,"")):esc(lbl);
+ const sub=e[4]&&e[4].includes(":")?`<span class="w"><b>${esc(e[4].replace(/^[^:]*:\s*/,""))}</b></span>`:"";
+ const im=pics(id);
+ const stepBox=steps.length>1&&/^\d/.test(e[3]||"")?`<label><input type="checkbox" data-step="${esc(id)}#${k}"${stepOk(id,k)?" checked":""}> Passo feito</label>`:"";
+ return `<div class="pop"><small class="k">${head}</small><span class="n">${esc(nm)}</span>${o.en&&o.en!==nm?`<span class="en">${esc(o.en)}</span>`:""}${sub}<span class="w">${esc(o.w)}</span>${stepBox}<label><input type="checkbox" data-id="${esc(id)}"${done()[id]?" checked":""}> ${steps.length>1?"Quest/item concluído":"Concluído"}</label>${im.length?`<div class="acts"><button type="button" class="see" data-v="${esc(id)}">Ver imagens (${im.length})</button></div>`:""}</div>`;
+}
+function drawMarks(){
+ if(!mp.map||!G.mapa)return;
+ renderMcats();
+ const want=mp.open;mp.group.clearLayers();let reopen=null;
+ for(const id in G.mapa){
+  const cat=mCat(id);if(!mOn(cat))continue;
+  G.mapa[id].forEach((e,k)=>{
+   if(e[0]!==mp.layer)return;
+   const ok=stepOk(id,k);if(mp.hide&&ok)return;
+   const inner=e[3]?`<b>${esc(e[3])}</b>`:`<svg viewBox="0 0 24 24">${MSVG[cat]}</svg>`;
+   const icon=L.divIcon({className:"",html:`<div class="pin${ok?" ok":""}" style="background:${MCOR[cat]}">${inner}</div>`,iconSize:[30,30],iconAnchor:[15,36],popupAnchor:[0,-34]});
+   const m=L.marker(mp.ll(e[1],e[2]),{icon,title:shown(info(id)),riseOnHover:true,zIndexOffset:ok?-500:0});
+   m.bindPopup(()=>popHtml(id,k),{maxWidth:280,autoPanPaddingTopLeft:[10,10],autoPanPaddingBottomRight:[60,10]});
+   m.on("popupopen",()=>{mp.open=id+"#"+k});
+   mp.group.addLayer(m);
+   if(want===id+"#"+k)reopen=m;
+  });
+ }
+ if(reopen)reopen.openPopup();
+}
+$("#mlayer").addEventListener("click",e=>{const b=e.target.closest("button");if(b&&b.dataset.l!==mp.layer)setLayer(b.dataset.l)});
+$("#mcats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;mp.on[b.dataset.c]=!mOn(b.dataset.c);mSave();mp.open=null;if(mp.map)mp.map.closePopup();drawMarks();renderMcats()});
+$("#mhide").addEventListener("change",e=>{mp.hide=e.target.checked;mSave();mp.open=null;if(mp.map)mp.map.closePopup();drawMarks()});
+document.addEventListener("change",e=>{
+ const s=e.target.dataset&&e.target.dataset.step;if(!s)return;
+ const id=s.replace(/#\d+$/,"");
+ if(e.target.checked)done()[s]=1;else{delete done()[s];delete done()[id]}
+ const st=G.mapa[id].map((x,k)=>[x,k]).filter(([x])=>/^\d/.test(x[3]||""));
+ if(st.every(([,k])=>done()[id+"#"+k]))done()[id]=1;
+ save();render();
+});
+document.addEventListener("change",e=>{
+ const id=e.target.dataset&&e.target.dataset.id;if(!id||e.target.checked||!G.mapa||!G.mapa[id])return;
+ let n=0;for(const k in done())if(k.startsWith(id+"#")){delete done()[k];n++}
+ if(n){save();drawMarks()}
+});
 
 /* visualizador */
 const vw=$("#vw"),stage=$("#vStage");let vl=[],vk=0,vname="",vfrom=null;
@@ -758,6 +917,7 @@ $("#fImp").addEventListener("change",async e=>{
    const ids=[...GAMES[g].trophies,...GAMES[g].items].map(x=>x[0]),a=d.store[g]||{},b=(d.store._n||{})[g]||{};
    store[g]=store[g]||{};store._n=store._n||{};store._n[g]=store._n[g]||{};
    ids.forEach(id=>{if(a[id]){store[g][id]=1;n++}if(typeof b[id]==="string")store._n[g][id]=b[id].slice(0,200)});
+   for(const k in a)if(/#\d+$/.test(k)&&ids.includes(k.replace(/#\d+$/,""))&&a[k])store[g][k]=1;
   }
   save();render();say("Backup restaurado: "+n+" marcações.");
  }catch(x){say("Esse arquivo não é um backup deste guia.")}
