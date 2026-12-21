@@ -118,6 +118,31 @@ footer{color:var(--dim);font-size:14px;padding-bottom:40px}
 .appbox .btns{justify-content:flex-start}
 #msg{color:var(--gold);margin-top:10px}#msg:empty{display:none}
 [hidden]{display:none!important}
+body[data-v=inicio] header,body[data-v=inicio] nav{display:none}
+body[data-v=inicio] main{padding-top:max(18px,env(safe-area-inset-top))}
+.home-link{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding-top:4px}
+.card{background:radial-gradient(120% 80% at 85% 0%,#33405a 0%,var(--bg2) 55%);border:1px solid var(--line);border-radius:20px;padding:22px 20px;margin-top:4px}
+.ctop{font-family:Cinzel,serif;color:var(--gold);font-size:15px;font-weight:700}
+.big{display:flex;align-items:center;gap:14px;margin:16px 0 6px}
+.big svg{width:58px;height:58px;flex:none}
+.big b{font-family:Cinzel,serif;font-size:56px;line-height:1;color:#e3eeff}
+.big span{display:block;color:var(--dim);font-size:16px;line-height:1.25}
+.card h3{font:700 14px/1.3 "Source Sans 3",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:20px 0 8px}
+.plat,.prog{list-style:none;margin:0;padding:0}
+.plat li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-weight:700;font-size:17px}
+.plat li:first-child,.prog li:first-child{border-top:0}
+.plat svg{width:22px;height:22px;flex:none}
+.prog li{padding:10px 0;border-top:1px solid var(--line)}
+.prog .pt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700;font-size:17px}
+.prog .pt b{font-family:Cinzel,serif;color:var(--gold);font-size:22px}
+.prog small{color:var(--dim);font-size:14px}
+.prog .bar{height:8px}
+.cempty{color:var(--dim);margin:14px 0 0}
+.gh{margin-top:26px}
+.glist{display:grid;gap:10px;margin-bottom:24px}
+.glist button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-height:60px;cursor:pointer}
+.glist b{font-size:17px}.glist small{display:block;color:var(--dim);font-size:14px}
+.glist .go{color:var(--gold);font-weight:700;flex:none}
 .th{width:72px;height:72px;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--bg3);overflow:hidden;cursor:pointer;display:block}
 .th img,.gal img{width:100%;height:100%;object-fit:cover;display:block}
 .strip{display:flex;align-items:flex-start;gap:10px;overflow-x:auto;padding:2px 2px 10px;margin:0 0 8px;scroll-snap-type:x proximity}
@@ -144,7 +169,7 @@ img:not([src]){visibility:hidden}
 <header class="band">
  <div class="wrap">
   <div class="top">
-   <div class="brand">Guia de platinas</div>
+   <a class="brand home-link" href="#" id="toHome">‹ Minhas platinas</a>
   </div>
   <div class="games" id="game" role="group" aria-label="Escolher jogo"></div>
   <div class="hero">
@@ -194,6 +219,11 @@ img:not([src]){visibility:hidden}
  <a href="#checklist" data-v="checklist">Checklist</a>
 </div></nav>
 <main class="band"><div class="wrap">
+ <section class="view" id="v-inicio">
+  <div class="card" id="card"></div>
+  <h2 class="gh">Guias</h2>
+  <div class="glist" id="glist"></div>
+ </section>
  <section class="view" id="v-roteiro"></section>
  <section class="view" id="v-trofeus"></section>
  <section class="view" id="v-checklist">
@@ -223,7 +253,7 @@ img:not([src]){visibility:hidden}
   <p id="offTxt"></p>
   <div class="btns"><button type="button" id="bOff">Baixar todas as imagens</button></div>
  </section>
-Nomes em português com o original em inglês embaixo. Se algum nome estiver diferente do seu jogo, toque em “Corrigir nome” e escreva como aparece na tela: a correção fica salva. Guia de fã, sem ligação com a FromSoftware ou a Bandai Namco, donas das imagens de Elden Ring e Dark Souls.</div></footer>
+Nomes em português com o original em inglês embaixo. Guia de fã, sem ligação com a FromSoftware ou a Bandai Namco, donas das imagens de Elden Ring e Dark Souls.</div></footer>
 
 <dialog id="vw" aria-labelledby="vT">
  <div class="vtop"><h3 id="vT"></h3><button type="button" id="vX">Fechar</button></div>
@@ -231,19 +261,6 @@ Nomes em português com o original em inglês embaixo. Se algum nome estiver dif
  <div id="vCap" aria-live="polite"></div>
  <div class="vnav"><button type="button" id="vP" aria-label="Imagem anterior">←</button><span id="vN"></span><button type="button" id="vF" aria-label="Próxima imagem">→</button><a class="more" id="vG" target="_blank" rel="noopener">Google</a></div>
 </dialog>
-
-<div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT">
- <div class="box">
-  <h3 id="dlgT">Corrigir nome</h3>
-  <p id="dlgP"></p>
-  <input id="nm" type="text" aria-label="Nome como aparece no jogo" autocomplete="off">
-  <div class="btns">
-   <button type="button" id="dReset">Voltar ao original</button>
-   <button type="button" id="dCancel">Cancelar</button>
-   <button type="button" id="dSave" class="pri">Salvar</button>
-  </div>
- </div>
-</div>
 
 <script>
 {
@@ -560,10 +577,11 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const TIER={P:"Platina",G:"Ouro",S:"Prata",B:"Bronze"};
 const KEY="platinas-v1",GKEY="platinas-jogo";
-let gid="elden-ring";try{const g=localStorage.getItem(GKEY);if(GAMES[g])gid=g}catch(e){}
+let gid="dark-souls-r";try{const g=localStorage.getItem(GKEY);if(GAMES[g])gid=g}catch(e){}
 let G=GAMES[gid],cat="chefes",editId=null;
 let store={};
 try{store=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){store={}}
+const ORDER=[...["dark-souls-r","elden-ring"].filter(k=>GAMES[k]),...Object.keys(GAMES).filter(k=>!["dark-souls-r","elden-ring"].includes(k))];
 const done=()=>store[gid]||(store[gid]={});
 const names=()=>{store._n=store._n||{};return store._n[gid]||(store._n[gid]={})};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){$("#sync").textContent="Não consegui salvar neste aparelho. Libere espaço ou saia do modo anônimo"}};
@@ -595,7 +613,7 @@ function row(id){
  const o=info(id),on=!!done()[id],nm=shown(o);
  const tags=(o.tier?`<span class="tag ${o.tier}">${TIER[o.tier]}</span>`:"")+(o.miss?`<span class="tag miss">Perdível</span>`:"");
  const im=pics(id),link=im.length?`<button type="button" class="see" data-v="${esc(id)}">Ver imagens (${im.length})</button>`:o.q?`<a href="${img(o.q)}" target="_blank" rel="noopener">Ver imagens</a>`:"";
- return `<div class="row${on?" done":""}"><label><input type="checkbox" data-id="${esc(id)}"${on?" checked":""}><span><span class="n">${esc(nm)}</span>${o.en&&o.en!==nm?`<span class="en">${esc(o.en)}</span>`:""}<span class="w">${esc(o.d&&o.tier!=="P"&&!o.boss?o.d+" "+o.w:o.w)}</span></span></label><span class="tags">${tags}${im.length?`<button type="button" class="th" data-v="${esc(id)}" aria-label="Ver imagens de ${esc(nm)}">${mini(im[0][0])}</button>`:""}</span><div class="acts">${link}<button type="button" data-edit="${esc(id)}">Corrigir nome</button></div></div>`;
+ return `<div class="row${on?" done":""}"><label><input type="checkbox" data-id="${esc(id)}"${on?" checked":""}><span><span class="n">${esc(nm)}</span>${o.en&&o.en!==nm?`<span class="en">${esc(o.en)}</span>`:""}<span class="w">${esc(o.d&&o.tier!=="P"&&!o.boss?o.d+" "+o.w:o.w)}</span></span></label><span class="tags">${tags}${im.length?`<button type="button" class="th" data-v="${esc(id)}" aria-label="Ver imagens de ${esc(nm)}">${mini(im[0][0])}</button>`:""}</span>${link?`<div class="acts">${link}</div>`:""}</div>`;
 }
 const stepDone=s=>s.x.length&&s.x.every(id=>done()[id]);
 
@@ -605,7 +623,7 @@ function renderRoteiro(){
  G.steps.map((s,i)=>{
   const c=s.x.filter(id=>done()[id]).length,d=stepDone(s);
   let open="";if(!firstOpen&&!d&&(s.x.length||!any)){open=" open";firstOpen=true}
-  return `<details class="step" data-done="${d?1:0}" data-i="${i}"${open}><summary><span class="num">${i}</span><span><h3>${esc(s.t)}</h3><small>${esc(s.a)}</small></span><span class="cnt">${s.x.length?c+"/"+s.x.length:""}</span></summary><div class="body">${s.p?`<p>${esc(s.p)}</p>`:""}${s.warn?`<div class="note warn"><strong>Perdível:</strong> ${esc(s.warn)}</div>`:""}${s.lv?`<p class="lv">Nível sugerido: <b>${esc(s.lv)}</b> (aproximado)</p>`:""}${s.c?`<h4>Passo a passo</h4><ol class="path">${s.c.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>`:""}${s.tips?`<h4>Dicas</h4><ul class="tips">${s.tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}${strip("etapa-"+i)}<a class="maplink" href="${i||!G.map?img(s.m,"map"):G.map}" target="_blank" rel="noopener">${i?"Ver mapa da região":G.map?"Abrir mapa interativo":"Ver mapa do jogo"}</a>${s.x.length?`<h4>Para marcar</h4>`:""}${s.x.map(row).join("")}</div></details>`;
+  return `<details class="step" data-done="${d?1:0}" data-i="${i}"${open}><summary><span class="num">${i}</span><span><h3>${esc(s.t)}</h3><small>${esc(s.a)}</small></span><span class="cnt">${s.x.length?c+"/"+s.x.length:""}</span></summary><div class="body">${s.p?`<p>${esc(s.p)}</p>`:""}${s.warn?`<div class="note warn"><strong>Perdível:</strong> ${esc(s.warn)}</div>`:""}${s.lv?`<p class="lv">Nível sugerido: <b>${esc(s.lv)}</b> (aproximado)</p>`:""}${s.c?`<h4>Passo a passo</h4><ol class="path">${s.c.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>`:""}${s.tips?`<h4>Dicas</h4><ul class="tips">${s.tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}${s.x.length?`<h4>Para marcar</h4>`:""}${s.x.map(row).join("")}</div></details>`;
  }).join("");
 }
 function renderTrofeus(){
@@ -629,18 +647,38 @@ function renderStats(){
 }
 function render(){
  const had=document.querySelector("details.step"),open=[...document.querySelectorAll("details.step[open]")].map(d=>d.dataset.i);
- renderRoteiro();renderTrofeus();renderChecklist();renderStats();
+ renderRoteiro();renderTrofeus();renderChecklist();renderStats();if(document.body.dataset.v==="inicio")renderHome();
  if(had)document.querySelectorAll("details.step").forEach(d=>d.open=open.includes(d.dataset.i));
 }
+const CUP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3zm0 4H6v1a2 2 0 0 0 1 1.7zm10 0v2.7A2 2 0 0 0 18 8V7z" fill="#cfe3ff"/></svg>';
+function gameStat(k){
+ const g=GAMES[k],d=store[k]||{},ts=g.trophies,c=ts.filter(t=>d[t[0]]).length,p=ts.find(t=>t[3]==="P");
+ const plat=(p&&d[p[0]])||ts.filter(t=>t[3]!=="P").every(t=>d[t[0]]);
+ return{k,g,c,n:ts.length,plat,pc:plat?100:Math.floor(100*c/ts.length)};
+}
+function renderHome(){
+ const all=ORDER.map(gameStat),pl=all.filter(x=>x.plat),go=all.filter(x=>!x.plat&&x.c>0).sort((a,b)=>b.pc-a.pc);
+ $("#card").innerHTML=`<div class="ctop">Minhas platinas</div><div class="big">${CUP}<div><b>${pl.length}</b><span>${pl.length===1?"jogo platinado":"jogos platinados"}</span></div></div>`+
+  (pl.length?`<h3>Platinados</h3><ul class="plat">${pl.map(x=>`<li>${CUP}${esc(x.g.name)}</li>`).join("")}</ul>`:"")+
+  (go.length?`<h3>A caminho da platina</h3><ul class="prog">${go.map(x=>`<li><div class="pt"><span>${esc(x.g.name)}</span><b>${x.pc}%</b></div><div class="bar"><i style="width:${x.pc}%"></i></div><small>${x.c} de ${x.n} troféus</small></li>`).join("")}</ul>`:"")+
+  (!pl.length&&!go.length?`<p class="cempty">Nenhum troféu marcado ainda. Abra um guia abaixo e marque os troféus que você já tem.</p>`:"");
+ $("#glist").innerHTML=all.map(x=>`<button type="button" data-open="${x.k}"><span><b>${esc(x.g.name)}</b><small>${x.plat?"Platinado":x.c+" de "+x.n+" troféus"}</small></span><span class="go">Abrir guia ›</span></button>`).join("");
+}
+let fromHome=false;
+$("#glist").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(!b)return;setGame(b.dataset.open);fromHome=true;location.hash="roteiro"});
+$("#toHome").addEventListener("click",e=>{e.preventDefault();if(fromHome)history.back();else location.hash=""});
 function route(){
- const h=location.hash.slice(1),v=["roteiro","trofeus","checklist"].includes(h)?h:"roteiro";
+ const h=location.hash.slice(1),v=["roteiro","trofeus","checklist"].includes(h)?h:"inicio";
+ const was=document.body.dataset.v;document.body.dataset.v=v;
+ if(v==="inicio"){fromHome=false;renderHome();document.title="Minhas platinas · Guia de platinas"}else document.title=G.name+" · Guia de platinas";
+ if((was==="inicio")!==(v==="inicio"))scrollTo(0,0);
  document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));
  document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
 }
 function setGame(id,keep){
  if(!GAMES[id])return;gid=id;G=GAMES[id];if(!keep){cat="chefes";$("#q").value=""}
  try{localStorage.setItem(GKEY,id)}catch(e){}
- document.body.dataset.g=id;document.title=G.name+" · Guia de platinas";
+ document.body.dataset.g=id;if(document.body.dataset.v!=="inicio")document.title=G.name+" · Guia de platinas";
  $("#gname").textContent=G.name;$("#gsub").textContent=G.sub;
  $("#game").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g===id));
  render();loadMinis();
@@ -690,24 +728,7 @@ stage.addEventListener("touchend",e=>{
 },{passive:true});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-v].th,[data-v].see,[data-v].gal");if(b)openV(b.dataset.v,+(b.dataset.k||0),b)});
 
-function openEdit(id){
- const o=info(id);editId=id;
- $("#dlgP").textContent="Original: "+o.pt+(o.en?" ("+o.en+")":"")+". Escreva como aparece no seu jogo.";
- $("#nm").value=shown(o);$("#dlg").classList.add("on");$("#nm").focus();$("#nm").select();
-}
-function closeEdit(){$("#dlg").classList.remove("on");const b=document.querySelector(`[data-edit="${editId}"]`);editId=null;if(b)b.focus()}
-function setName(v){
- const id=editId,o=info(id);v=(v||"").trim();
- if(v&&v!==o.pt){names()[id]=v}else{delete names()[id]}
- save();closeEdit();render();
-}
-$("#dSave").addEventListener("click",()=>setName($("#nm").value));
-$("#dReset").addEventListener("click",()=>setName(""));
-$("#dCancel").addEventListener("click",closeEdit);
-$("#nm").addEventListener("keydown",e=>{if(e.key==="Enter")setName($("#nm").value);if(e.key==="Escape")closeEdit()});
-$("#dlg").addEventListener("click",e=>{if(e.target.id==="dlg")closeEdit()});
-
-$("#game").innerHTML=Object.entries(GAMES).map(([k,g])=>`<button type="button" data-g="${k}" aria-pressed="false">${esc(g.short)}</button>`).join("");
+$("#game").innerHTML=ORDER.map(k=>[k,GAMES[k]]).map(([k,g])=>`<button type="button" data-g="${k}" aria-pressed="false">${esc(g.short)}</button>`).join("");
 $("#game").addEventListener("click",e=>{const b=e.target.closest("button");if(b&&b.dataset.g!==gid)setGame(b.dataset.g)});
 document.addEventListener("change",e=>{
  const id=e.target.dataset&&e.target.dataset.id;if(!id)return;
@@ -715,7 +736,6 @@ document.addEventListener("change",e=>{
  if(on)done()[id]=1;else delete done()[id];
  save();render();
 });
-document.addEventListener("click",e=>{const b=e.target.closest("[data-edit]");if(b)openEdit(b.dataset.edit)});
 $("#cats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;renderChecklist()});
 $("#q").addEventListener("input",renderChecklist);
 $("#hide").addEventListener("change",renderChecklist);
