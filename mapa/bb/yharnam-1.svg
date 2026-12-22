@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3200 1820" width="3200" height="1820">
+<defs><pattern id="p" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 28L28 0" stroke="#ffffff" stroke-opacity=".03" stroke-width="2"/></pattern>
+<linearGradient id="d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2418"/><stop offset=".55" stop-color="#17140e"/><stop offset="1" stop-color="#0c0a07"/></linearGradient></defs>
+<rect width="3200" height="1820" fill="url(#d)"/><rect width="3200" height="1820" fill="url(#p)"/>
+<g font-family="Georgia,serif" fill="#a8946a" font-size="30" letter-spacing="4"></g>
+<g stroke="#c9b27a" stroke-opacity=".7" stroke-width="7" stroke-dasharray="16 12" fill="none" stroke-linecap="round">
+<path d="M320 670L960 670"/>
+<path d="M960 670L1600 670"/>
+<path d="M1600 670L1600 155"/>
+<path d="M1600 670L960 155"/>
+<path d="M1600 670L2240 155"/>
+<path d="M2240 155L2880 169"/>
+<path d="M2880 169L2880 670"/>
+<path d="M960 155L320 210"/>
+<path d="M1600 670L2240 670"/>
+<path d="M2240 670L2880 1130"/>
+<path d="M1600 670L2240 1130"/>
+<path d="M320 670L640 1130"/>
+<path d="M1600 670L1600 1130"/>
+<path d="M1600 1130L1600 1590"/>
+<path d="M1600 1590L2240 1535"/>
+</g>
+<g><rect x="40" y="500" width="560" height="340" rx="24" fill="#4a4a5e" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M43 594H597" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="320.0" y="546" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Sonho do Caçador</text>
+<text x="320.0" y="578" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Hunter's Dream</text>
+</g>
+<g><rect x="680" y="500" width="560" height="340" rx="24" fill="#5a4630" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M683 594H1237" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="960.0" y="546" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Yharnam Central</text>
+<text x="960.0" y="578" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Central Yharnam</text>
+</g>
+<g><rect x="1320" y="500" width="560" height="340" rx="24" fill="#4e4a40" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M1323 594H1877" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="1600.0" y="546" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Distrito da Catedral</text>
+<text x="1600.0" y="578" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Cathedral Ward</text>
+</g>
+<g><rect x="1320" y="40" width="560" height="230" rx="24" fill="#6a3a28" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M1323 134H1877" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="1600.0" y="86" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Velha Yharnam</text>
+<text x="1600.0" y="118" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Old Yharnam</text>
+</g>
+<g><rect x="680" y="40" width="560" height="230" rx="24" fill="#4a5236" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M683 134H1237" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="960.0" y="86" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Trilha dos Ossuários de Hemwick</text>
+<text x="960.0" y="118" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Hemwick Charnel Lane</text>
+</g>
+<g><rect x="1960" y="40" width="560" height="230" rx="24" fill="#2f4632" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M1963 134H2517" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="2240.0" y="86" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Floresta Proibida</text>
+<text x="2240.0" y="118" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Forbidden Woods</text>
+</g>
+<g><rect x="2600" y="40" width="560" height="258" rx="24" fill="#3a4a5a" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M2603 162H3157" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="2880.0" y="86" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Byrgenwerth</text>
+<text x="2880.0" y="118" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Byrgenwerth</text>
+<text x="2880.0" y="148" text-anchor="middle" font-family="Georgia,serif" font-size="21" fill="#f0cf7e">(Depois: Lua de Sangue)</text>
+</g>
+<g><rect x="2600" y="500" width="560" height="340" rx="24" fill="#5a2e2e" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M2603 594H3157" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="2880.0" y="546" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Yahar'gul, Vila Invisível</text>
+<text x="2880.0" y="578" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Yahar'gul, Unseen Village</text>
+</g>
+<g><rect x="40" y="40" width="560" height="340" rx="24" fill="#3c4a5c" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M43 134H597" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="320.0" y="86" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Castelo de Cainhurst</text>
+<text x="320.0" y="118" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Forsaken Cainhurst Castle</text>
+</g>
+<g><rect x="1960" y="500" width="560" height="340" rx="24" fill="#3e3a52" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M1963 594H2517" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="2240.0" y="546" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Prédio de Conferências</text>
+<text x="2240.0" y="578" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Lecture Building e Nightmare Frontier</text>
+</g>
+<g><rect x="1960" y="960" width="560" height="340" rx="24" fill="#4e4660" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M1963 1054H2517" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="2240.0" y="1006" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Catedral Superior</text>
+<text x="2240.0" y="1038" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Upper Cathedral Ward</text>
+</g>
+<g><rect x="2600" y="960" width="560" height="340" rx="24" fill="#5a3a4e" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M2603 1054H3157" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="2880.0" y="1006" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Pesadelo de Mensis</text>
+<text x="2880.0" y="1038" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Nightmare of Mensis</text>
+</g>
+<g><rect x="40" y="960" width="1200" height="340" rx="24" fill="#3a3428" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M43 1054H1237" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="640.0" y="1006" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Masmorras do Cálice</text>
+<text x="640.0" y="1038" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Chalice Dungeons (Altar dos Cálices no Sonho)</text>
+</g>
+<g><rect x="1320" y="960" width="560" height="340" rx="24" fill="#5c2a2a" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M1323 1054H1877" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="1600.0" y="1006" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Pesadelo do Caçador (DLC)</text>
+<text x="1600.0" y="1038" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Hunter's Nightmare</text>
+</g>
+<g><rect x="1320" y="1420" width="560" height="340" rx="24" fill="#2e4a52" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M1323 1514H1877" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="1600.0" y="1466" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Salão de Pesquisa (DLC)</text>
+<text x="1600.0" y="1498" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Research Hall</text>
+</g>
+<g><rect x="1960" y="1420" width="560" height="230" rx="24" fill="#2a3e4e" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M1963 1514H2517" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="2240.0" y="1466" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Vila dos Pescadores (DLC)</text>
+<text x="2240.0" y="1498" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Fishing Hamlet</text>
+</g>
+</svg>
