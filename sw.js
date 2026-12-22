@@ -1,7 +1,7 @@
 /* Abre sem internet. Online, busca sempre a versão mais nova do guia. */
 const CACHE="platinas-app-v2",IMG="platinas-img-v1",FONTS="platinas-fontes-v1",MAPA="platinas-mapa-v1";
 const FILES=["./","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/apple-180.png"];
-const MINIS=["img/er-mini-1a1cb650.bin", "img/ds-mini-f2d942c0.bin"];
+const MINIS=["img/er-mini-1a1cb650.bin", "img/ds-mini-f2d942c0.bin", "img/ds2-mini-77c845cb.bin"];
 const CSS="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap";
 const FONT=/^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
 
