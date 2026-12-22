@@ -1,7 +1,9 @@
 /* Abre sem internet. Online, busca sempre a versão mais nova do guia. */
 const CACHE="platinas-app-v2",IMG="platinas-img-v1",FONTS="platinas-fontes-v1",MAPA="platinas-mapa-v1";
 const FILES=["./","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/apple-180.png"];
-const MINIS=["img/er-mini-1a1cb650.bin", "img/ds-mini-f2d942c0.bin", "img/ds2-mini-77c845cb.bin", "img/sk-mini-4fe0d2d9.bin", "img/bb-mini-695ecaef.bin"];
+/* miniaturas dos 5 jogos: os nomes têm que ser os mesmos do índice IM.f do index.html */
+const MINIS=["img/er-mini-1a1cb650.bin", "img/ds-mini-0f168040.bin", "img/ds2-mini-77c845cb.bin", "img/sk-mini-4fe0d2d9.bin", "img/bb-mini-695ecaef.bin"];
+const ARTES=["img/art-sekiro.png","img/art-ds2.png","img/art-bloodborne-2.png"];
 const CSS="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap";
 const FONT=/^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
 
@@ -12,16 +14,22 @@ async function fonts(){
  const urls=[...css.matchAll(/\/\* latin \*\/[^}]*url\(([^)]+)\)/g)].map(m=>m[1]);
  await Promise.all([...new Set(urls)].map(u=>c.add(u)));
 }
+/* uma por uma: se uma falhar, as outras ficam guardadas */
+async function imagens(){
+ const c=await caches.open(IMG);
+ await Promise.allSettled([...ARTES,...MINIS].map(async u=>{if(!await c.match(u))await c.add(u)}));
+}
 addEventListener("install",e=>{
  skipWaiting();
- e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:"reload"})))).then(()=>Promise.all([fonts().catch(()=>{}),caches.open(IMG).then(c=>c.addAll(MINIS)).catch(()=>{})])));
+ e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:"reload"})))).then(()=>Promise.all([fonts().catch(()=>{}),imagens().catch(()=>{})])));
 });
 addEventListener("activate",e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("platinas-")&&k!==CACHE&&k!==FONTS&&k!==IMG&&k!==MAPA).map(k=>caches.delete(k)))).then(()=>clients.claim())));
 
-async function page(req){
+async function page(e){
+ const req=e.request;
  const c=await caches.open(CACHE);
  const net=fetch(req,{cache:"no-cache"}).then(async r=>{if(r.ok&&!r.redirected)await c.put("./",r.clone());return r});
- net.catch(()=>{});
+ e.waitUntil(net.catch(()=>{})); /* termina de guardar a versão nova mesmo se a tela já abriu com a antiga */
  const slow=new Promise(r=>setTimeout(r,3000));
  try{const r=await Promise.race([net,slow]);if(r&&r.ok)return r}catch(x){}
  return await c.match("./")||net;
@@ -32,8 +40,8 @@ async function asset(req,name){
 }
 addEventListener("fetch",e=>{
  const r=e.request;if(r.method!=="GET")return;
- if(r.url.startsWith(registration.scope+"versao.json"))return; /* sempre da rede */
- if(r.mode==="navigate")e.respondWith(page(r));
+ if(r.url.startsWith(registration.scope+"versao.json")||r.url.startsWith(registration.scope+"?atualizar="))return; /* sempre da rede */
+ if(r.mode==="navigate")e.respondWith(page(e));
  else if(FONT.test(r.url))e.respondWith(asset(r,FONTS));
  else if(r.url.startsWith(registration.scope+"img/"))e.respondWith(asset(r,IMG));
  /* mapa: blocos já vistos ficam guardados para usar sem internet */
