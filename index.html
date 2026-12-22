@@ -269,15 +269,7 @@ body[data-v=mapa] main{padding-top:0;padding-bottom:0}
     <g fill="#f4b7c2"><path d="M60 60c4-4 9 0 6 5-4 3-9 0-6-5z"/><path d="M150 150c4-4 9 0 6 5-4 3-9 0-6-5z"/><path d="M84 120c3-3 7 0 5 4-3 2-7 0-5-4z"/><path d="M168 112c3-3 7 0 5 4-3 2-7 0-5-4z"/><path d="M120 176c3-3 7 0 5 4-3 2-7 0-5-4z"/></g>
     <path d="M30 210h140" stroke="#2c261c" stroke-width="6" stroke-linecap="round"/>
    </svg>
-   <svg class="tree art art-bb" viewBox="0 0 200 220" aria-hidden="true">
-    <defs><radialGradient id="bbmoon" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f3ecd2"/><stop offset=".72" stop-color="#d8cfae"/><stop offset="1" stop-color="#d8cfae" stop-opacity="0"/></radialGradient></defs>
-    <circle cx="118" cy="78" r="64" fill="url(#bbmoon)" opacity=".85"/>
-    <g fill="#14141b"><path d="M20 214V150l12-10v-26l6-22 6 22v26l10 8v-30l7-30 7 30v40l10-8v-20l5-16 5 16v30l12 10v74z"/><path d="M120 214v-56l10-8v-18l5-14 5 14v18l12 10v-34l6-24 6 24v40l12 10v38z"/></g>
-    <path d="M150 196 96 96" stroke="#2a2626" stroke-width="7" stroke-linecap="round"/>
-    <path d="M100 104 80 66c-4-6 2-12 8-8l20 30z" fill="#9a9a9e" stroke="#4a4a50" stroke-width="2"/>
-    <path d="M84 72l-6 2m10 6-6 2m10 6-6 2" stroke="#4a4a50" stroke-width="2"/>
-    <path d="M10 214h180" stroke="#2c261c" stroke-width="6" stroke-linecap="round"/>
-   </svg>
+   <img class="tree art art-bb" src="img/art-bloodborne.png" alt="" width="200" height="220" style="object-fit:contain">
   </div>
   <div class="stats">
    <div class="stat"><b id="sT">0/42</b><span>troféus</span><div class="bar"><i id="bT" style="width:0"></i></div></div>
@@ -292,7 +284,6 @@ body[data-v=mapa] main{padding-top:0;padding-bottom:0}
  <a href="#trofeus" data-v="trofeus">Troféus</a>
  <a href="#checklist" data-v="checklist">Checklist</a>
  <a href="#mapa" data-v="mapa" id="navMapa">Mapa</a>
- <a href="#cem" data-v="cem" id="navCem">100%</a>
 </div></nav>
 <main class="band"><div class="wrap">
  <section class="view" id="v-inicio">
@@ -792,7 +783,7 @@ $("#toHome").addEventListener("click",e=>{e.preventDefault();if(fromHome)history
 /* trocar de aba não empilha histórico: "Minhas platinas" e o voltar do celular vão direto para o início */
 document.querySelector("nav").addEventListener("click",e=>{const a=e.target.closest("a[data-v]");if(!a||location.hash.slice(1)===""||document.body.dataset.v==="inicio")return;e.preventDefault();history.replaceState(null,"","#"+a.dataset.v);route()});
 function route(){
- const h=location.hash.slice(1),v=["roteiro","trofeus","checklist"].includes(h)||(h==="cem"&&G.bosses)||(h==="mapa"&&G.mapa)?h:"inicio";
+ const h=location.hash.slice(1),v=["roteiro","trofeus","checklist"].includes(h)||(h==="mapa"&&G.mapa)?h:"inicio";
  const was=document.body.dataset.v;document.body.dataset.v=v;
  if(v==="inicio"){fromHome=false;renderHome();document.title="Minhas platinas · Guia de platinas"}else document.title=G.name+" · Guia de platinas";
  if((was==="inicio")!==(v==="inicio"))scrollTo(0,0);
@@ -1089,7 +1080,7 @@ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catc
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 
 /* avisa quando há versão nova publicada (versao.json muda a cada publicação) */
-const VER="2026-12-22l";
+const VER="2026-12-22m";
 async function checaVersao(){
  try{const r=await fetch("versao.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const d=await r.json();$("#novo").hidden=!d.v||d.v===VER}catch(e){}
 }
