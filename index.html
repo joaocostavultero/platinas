@@ -25,21 +25,28 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.1;margin
 a{color:var(--gold)}
 .band{padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
 .wrap{max-width:1000px;margin:0 auto}
-header{background:radial-gradient(120% 90% at 78% 30%,#5a4418 0%,#2a2113 45%,var(--bg) 80%);padding-top:22px;padding-bottom:26px}
+header{background:radial-gradient(120% 90% at 78% 30%,#5a4418 0%,#2a2113 45%,transparent 80%);padding-top:22px;padding-bottom:26px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .brand{font-family:Cinzel,serif;color:var(--gold);font-size:15px;font-weight:700}
 .games{display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding-bottom:2px}
 .games button{flex:none;font:inherit;font-size:15px;font-weight:700;background:rgba(22,20,15,.6);color:var(--dim);border:1px solid var(--gold2);border-radius:22px;padding:8px 16px;min-height:44px;cursor:pointer}
 .games button[aria-pressed=true]{background:var(--gold);color:var(--bg);border-color:var(--gold)}
-body[data-g="sekiro"] header{background:radial-gradient(120% 90% at 78% 30%,#4a1f1c 0%,#22191a 45%,var(--bg) 80%)}
-body[data-g="dark-souls-2"] header{background:radial-gradient(120% 90% at 78% 30%,#3d3a26 0%,#1d2124 45%,var(--bg) 80%)}
-body[data-g="dark-souls-r"] header{background:radial-gradient(120% 90% at 78% 30%,#5e2a12 0%,#2a1710 45%,var(--bg) 80%)}
+body[data-g="sekiro"] header{background:radial-gradient(120% 90% at 78% 30%,#4a1f1c 0%,#22191a 45%,transparent 80%)}
+body[data-g="dark-souls-2"] header{background:radial-gradient(120% 90% at 78% 30%,#3d3a26 0%,#1d2124 45%,transparent 80%)}
+body[data-g="dark-souls-r"] header{background:radial-gradient(120% 90% at 78% 30%,#5e2a12 0%,#2a1710 45%,transparent 80%)}
 .art{display:none}body[data-g="elden-ring"] .art-tree,body[data-g="dark-souls-r"] .art-fire{display:block}
 body[data-g="dark-souls-2"] .art-ds2{display:block}body[data-g="dark-souls-3"] .art-ds3{display:block}
-body[data-g="dark-souls-3"] header{background:radial-gradient(120% 90% at 78% 30%,#46301e 0%,#1f1c1c 45%,var(--bg) 80%)}
+body[data-g="dark-souls-3"] header{background:radial-gradient(120% 90% at 78% 30%,#46301e 0%,#1f1c1c 45%,transparent 80%)}
 body[data-g="sekiro"] .art-sk{display:block}
-body[data-g="bloodborne"] .art-bb{display:block}body[data-g="lies-of-p"] .art-lop{display:block}body[data-g="lies-of-p"] header{background:radial-gradient(120% 90% at 78% 30%,#3a3424 0%,#1c1c22 45%,var(--bg) 80%)}
-body[data-g="bloodborne"] header{background:radial-gradient(120% 90% at 78% 30%,#2e3346 0%,#1a1a22 45%,var(--bg) 80%)}
+body[data-g="bloodborne"] .art-bb{display:block}body[data-g="lies-of-p"] .art-lop{display:block}body[data-g="lies-of-p"] header{background:radial-gradient(120% 90% at 78% 30%,#3a3424 0%,#1c1c22 45%,transparent 80%)}
+body[data-g="bloodborne"] header{background:radial-gradient(120% 90% at 78% 30%,#2e3346 0%,#1a1a22 45%,transparent 80%)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
+body[data-g="dark-souls-r"]::before,body[data-g="dark-souls-2"]::before,body[data-g="dark-souls-3"]::before{background:radial-gradient(90% 55% at 50% 108%,rgba(150,60,20,.30),transparent 70%),radial-gradient(60% 40% at 10% 0%,rgba(90,60,30,.18),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22220%22 height=%22260%22%3E%3Cg fill=%22#ff8a3d%22%3E%3Ccircle cx=%2230%22 cy=%2240%22 r=%221.3%22 opacity=%22.22%22/%3E%3Ccircle cx=%22150%22 cy=%2222%22 r=%221%22 opacity=%22.16%22/%3E%3Ccircle cx=%2296%22 cy=%22120%22 r=%221.6%22 opacity=%22.18%22/%3E%3Ccircle cx=%22190%22 cy=%22150%22 r=%221.1%22 opacity=%22.2%22/%3E%3Ccircle cx=%2252%22 cy=%22200%22 r=%221%22 opacity=%22.14%22/%3E%3Ccircle cx=%22130%22 cy=%22232%22 r=%221.4%22 opacity=%22.18%22/%3E%3C/g%3E%3Cg fill=%22#9a8f80%22%3E%3Ccircle cx=%2270%22 cy=%2280%22 r=%22.9%22 opacity=%22.14%22/%3E%3Ccircle cx=%22180%22 cy=%2290%22 r=%22.8%22 opacity=%22.12%22/%3E%3Ccircle cx=%2220%22 cy=%22150%22 r=%22.8%22 opacity=%22.12%22/%3E%3Ccircle cx=%22110%22 cy=%22180%22 r=%22.9%22 opacity=%22.12%22/%3E%3C/g%3E%3C/svg%3E")}
+body[data-g="elden-ring"]::before{background:radial-gradient(70% 50% at 85% 5%,rgba(200,160,60,.16),transparent 70%),radial-gradient(80% 50% at 50% 110%,rgba(120,90,30,.18),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22320%22%3E%3Cg fill=%22none%22 stroke=%22#dcb865%22 opacity=%22.055%22%3E%3Ccircle cx=%22160%22 cy=%22160%22 r=%22120%22 stroke-width=%221%22/%3E%3Ccircle cx=%22160%22 cy=%22160%22 r=%2296%22 stroke-width=%22.7%22/%3E%3Cpath d=%22M160 40v240M40 160h240M75 75l170 170M245 75L75 245%22 stroke-width=%22.6%22/%3E%3C/g%3E%3Cg fill=%22#f3d27a%22%3E%3Ccircle cx=%2240%22 cy=%2230%22 r=%221%22 opacity=%22.2%22/%3E%3Ccircle cx=%22280%22 cy=%2270%22 r=%221.2%22 opacity=%22.16%22/%3E%3Ccircle cx=%22210%22 cy=%22290%22 r=%221%22 opacity=%22.18%22/%3E%3Ccircle cx=%2220%22 cy=%22250%22 r=%22.9%22 opacity=%22.14%22/%3E%3C/g%3E%3C/svg%3E")}
+body[data-g="bloodborne"]::before{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22160%22 viewBox=%220 0 400 160%22 preserveAspectRatio=%22none%22%3E%3Cpath fill=%22#141a2a%22 opacity=%22.55%22 d=%22M0 160V110l12-10v-20l6-22 6 22v20l10 8V70l8-30 8 30v40h14V96l5-16 5 16v20h16V60l10-38 10 38v60h12V100l6-18 6 18v24h20V84l8-26 8 26v40h18V108l5-12 5 12v14h22V74l9-34 9 34v52h16V102l6-16 6 16v22h20V90l7-22 7 22v34h18V112l4-10 4 10v8h16v40z%22/%3E%3C/svg%3E") bottom/100% 140px no-repeat,radial-gradient(60% 40% at 85% 0%,rgba(170,185,230,.14),transparent 70%),radial-gradient(80% 40% at 50% 110%,rgba(110,20,30,.22),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22260%22 height=%22260%22%3E%3Cg fill=%22#c8d4ff%22%3E%3Ccircle cx=%2240%22 cy=%2250%22 r=%22.9%22 opacity=%22.18%22/%3E%3Ccircle cx=%22200%22 cy=%2230%22 r=%22.7%22 opacity=%22.14%22/%3E%3Ccircle cx=%22130%22 cy=%22140%22 r=%22.8%22 opacity=%22.12%22/%3E%3Ccircle cx=%22230%22 cy=%22200%22 r=%22.9%22 opacity=%22.16%22/%3E%3Ccircle cx=%2260%22 cy=%22220%22 r=%22.7%22 opacity=%22.12%22/%3E%3C/g%3E%3C/svg%3E")}
+body[data-g="sekiro"]::before{background:radial-gradient(70% 45% at 90% 0%,rgba(150,40,40,.18),transparent 70%),radial-gradient(90% 45% at 20% 110%,rgba(90,30,40,.20),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22260%22 height=%22300%22%3E%3Cg fill=%22#e8a0a8%22 opacity=%22.09%22%3E%3Cpath d=%22M40 40c4-6 12-6 12 0s-8 8-12 0z%22 transform=%22rotate(30 46 40)%22/%3E%3Cpath d=%22M190 70c4-6 12-6 12 0s-8 8-12 0z%22 transform=%22rotate(-20 196 70)%22/%3E%3Cpath d=%22M110 170c3-5 10-5 10 0s-7 7-10 0z%22 transform=%22rotate(60 115 170)%22/%3E%3Cpath d=%22M220 240c4-6 12-6 12 0s-8 8-12 0z%22 transform=%22rotate(10 226 240)%22/%3E%3Cpath d=%22M30 260c3-5 10-5 10 0s-7 7-10 0z%22 transform=%22rotate(-40 35 260)%22/%3E%3C/g%3E%3C/svg%3E")}
+body[data-g="lies-of-p"]::before{background:radial-gradient(55% 40% at 88% 2%,rgba(220,170,80,.14),transparent 70%),radial-gradient(70% 40% at 0% 100%,rgba(60,110,170,.14),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Cg fill=%22none%22 stroke=%22#c9a46a%22 opacity=%22.05%22%3E%3Ccircle cx=%2270%22 cy=%2280%22 r=%2234%22 stroke-width=%225%22 stroke-dasharray=%226 6%22/%3E%3Ccircle cx=%2270%22 cy=%2280%22 r=%2222%22 stroke-width=%221%22/%3E%3Ccircle cx=%22230%22 cy=%22220%22 r=%2224%22 stroke-width=%224%22 stroke-dasharray=%225 5%22/%3E%3Ccircle cx=%22230%22 cy=%22220%22 r=%2214%22 stroke-width=%221%22/%3E%3C/g%3E%3Cg fill=%22#7cc4ff%22 opacity=%22.12%22%3E%3Cpath d=%22M220 60c-3-6-9-7-10-3s5 6 10 3zm0 0c3-6 9-7 10-3s-5 6-10 3z%22/%3E%3Cpath d=%22M60 230c-2-5-7-6-8-2s4 5 8 2zm0 0c2-5 7-6 8-2s-4 5-8 2z%22/%3E%3C/g%3E%3C/svg%3E")}
+body[data-v=inicio]::before{background:radial-gradient(80% 50% at 50% 0%,rgba(140,100,40,.16),transparent 70%),radial-gradient(80% 50% at 50% 110%,rgba(90,40,20,.14),transparent 70%)}
 .hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:center;margin-top:18px}
 .hero h1{font-size:clamp(28px,7vw,52px)}
 .hero p{color:var(--dim);margin:10px 0 0;max-width:46ch}
@@ -272,7 +279,7 @@ body[data-v=mapa] main{flex:1;display:flex}body[data-v=mapa] main>.wrap{width:10
    <img class="tree art art-ds2" src="img/art-ds2.png" alt="" width="200" height="220" style="object-fit:contain">
    <img class="tree art art-ds3" src="img/art-ds3.png" alt="" width="200" height="220" style="object-fit:contain">
    <img class="tree art art-bb" src="img/art-bloodborne-2.png" alt="" width="200" height="220" style="object-fit:contain">
-   <img class="tree art art-lop" src="img/art-lop-2.png" alt="" width="200" height="220" style="object-fit:contain">
+   <img class="tree art art-lop" src="img/art-lop-3.png" alt="" width="200" height="220" style="object-fit:contain">
   </div>
   <div class="stats">
    <div class="stat"><b id="sT">0/42</b><span>troféus</span><small id="sD"></small><div class="bar"><i id="bT" style="width:0"></i></div></div>
@@ -1145,7 +1152,7 @@ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catc
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 
 /* avisa quando há versão nova publicada (versao.json muda a cada publicação) */
-const VER="2026-12-22y";
+const VER="2026-12-22z";
 let nova="";
 async function checaVersao(){
  try{const r=await fetch("versao.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const d=await r.json();nova=d.v||"";$("#novo").hidden=!nova||nova===VER}catch(e){}
@@ -1157,7 +1164,7 @@ $("#bNovo").addEventListener("click",async()=>{
   /* endereço único: passa direto pela cópia antiga guardada no aparelho */
   const u="./?atualizar="+Date.now(),r=await fetch(u,{cache:"no-store"});if(!r.ok)throw 0;
   const h=await r.text();
-  if(!h.includes('const VER="2026-12-22y"')){erro="A versão nova ainda está sendo publicada. Tente de novo em alguns minutos.";throw 0}
+  if(!h.includes('const VER="2026-12-22z"')){erro="A versão nova ainda está sendo publicada. Tente de novo em alguns minutos.";throw 0}
   if("caches" in window){const c=await caches.open("platinas-app-v2");await c.put("./",new Response(h,{headers:{"Content-Type":"text/html; charset=utf-8"}}));await c.delete(u)}
   location.reload();
  }catch(e){t.textContent=erro;b.disabled=false;b.textContent="Tentar de novo"}
