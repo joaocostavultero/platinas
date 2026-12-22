@@ -785,9 +785,9 @@ function render(){
  if(had)document.querySelectorAll("details.step").forEach(d=>d.open=open.includes(d.dataset.i));
  rgid=gid;
 }
-const CUP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3zm0 4H6v1a2 2 0 0 0 1 1.7zm10 0v2.7A2 2 0 0 0 18 8V7z" fill="#cfe3ff"/></svg>';
+const CUP='<svg class="mini" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3zm0 4H6v1a2 2 0 0 0 1 1.7zm10 0v2.7A2 2 0 0 0 18 8V7z" fill="#cfe3ff"/></svg>';
 /* cópia pequena da arte do topo; cada uma com ids próprios para as cores funcionarem */
-const ART={"elden-ring":"tree","dark-souls-r":"fire","dark-souls-2":"ds2","sekiro":"sk","bloodborne":"bb"};let an=0;
+const ART={"elden-ring":"tree","dark-souls-r":"fire","dark-souls-2":"ds2","dark-souls-3":"ds3","sekiro":"sk","bloodborne":"bb"};let an=0;
 function arte(k){
  const e=document.querySelector(".hero .art-"+ART[k]);if(!e)return CUP;
  if(e.tagName==="IMG")return `<img class="mini" src="${e.getAttribute("src")}" alt="">`;
@@ -1142,7 +1142,7 @@ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catc
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 
 /* avisa quando há versão nova publicada (versao.json muda a cada publicação) */
-const VER="2026-12-22u";
+const VER="2026-12-22v";
 let nova="";
 async function checaVersao(){
  try{const r=await fetch("versao.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const d=await r.json();nova=d.v||"";$("#novo").hidden=!nova||nova===VER}catch(e){}
