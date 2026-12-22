@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3200 2170" width="3200" height="2170">
+<defs><pattern id="p" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 28L28 0" stroke="#ffffff" stroke-opacity=".03" stroke-width="2"/></pattern>
+<linearGradient id="d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2418"/><stop offset=".55" stop-color="#17140e"/><stop offset="1" stop-color="#0c0a07"/></linearGradient></defs>
+<rect width="3200" height="2170" fill="url(#d)"/><rect width="3200" height="2170" fill="url(#p)"/>
+<g font-family="Georgia,serif" fill="#a8946a" font-size="30" letter-spacing="4"></g>
+<g stroke="#c9b27a" stroke-opacity=".7" stroke-width="7" stroke-dasharray="16 12" fill="none" stroke-linecap="round">
+<path d="M320 155L960 265"/>
+<path d="M960 265L1600 155"/>
+<path d="M1600 155L2240 155"/>
+<path d="M2240 155L2880 155"/>
+<path d="M2880 155L2880 615"/>
+<path d="M2880 615L2240 615"/>
+<path d="M2240 615L1600 615"/>
+<path d="M1600 615L960 615"/>
+<path d="M960 615L320 615"/>
+<path d="M320 615L320 1075"/>
+<path d="M320 1075L960 1075"/>
+<path d="M960 1075L1600 1075"/>
+<path d="M1600 1075L2240 1075"/>
+<path d="M2240 1075L2880 1075"/>
+<path d="M2880 1075L2880 1535"/>
+<path d="M2880 1535L2240 1535"/>
+<path d="M2240 1535L1600 1590"/>
+<path d="M960 1535L320 1535"/>
+<path d="M320 1535L320 1995"/>
+<path d="M320 1995L960 1995"/>
+<path d="M960 1995L1600 1995"/>
+<path d="M1600 1995L2240 1995"/>
+</g>
+<g><rect x="40" y="40" width="560" height="230" rx="24" fill="#4e4a40" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M43 134H597" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="320.0" y="86" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Estação Central de Krat</text>
+<text x="320.0" y="118" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Krat Central Station</text>
+</g>
+<g><rect x="680" y="40" width="560" height="450" rx="24" fill="#5a4a2e" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M683 134H1237" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="960.0" y="86" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Hotel Krat</text>
+<text x="960.0" y="118" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Hotel Krat</text>
+</g>
+<g><rect x="1320" y="40" width="560" height="230" rx="24" fill="#4a4e5a" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M1323 134H1877" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="1600.0" y="86" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Bulevar Elysion</text>
+<text x="1600.0" y="118" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Elysion Boulevard</text>
+</g>
+<g><rect x="1960" y="40" width="560" height="230" rx="24" fill="#56503e" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M1963 134H2517" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="2240.0" y="86" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Prefeitura de Krat</text>
+<text x="2240.0" y="118" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Krat City Hall</text>
+</g>
+<g><rect x="2600" y="40" width="560" height="230" rx="24" fill="#5a4630" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M2603 134H3157" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="2880.0" y="86" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Fábrica Venigni</text>
+<text x="2880.0" y="118" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Venigni Works</text>
+</g>
+<g><rect x="2600" y="500" width="560" height="230" rx="24" fill="#4a4458" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M2603 594H3157" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="2880.0" y="546" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Catedral de São Frangelico</text>
+<text x="2880.0" y="578" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">St. Frangelico Cathedral</text>
+</g>
+<g><rect x="1960" y="500" width="560" height="230" rx="24" fill="#40404a" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M1963 594H2517" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="2240.0" y="546" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Distrito Malum</text>
+<text x="2240.0" y="578" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Malum District</text>
+</g>
+<g><rect x="1320" y="500" width="560" height="230" rx="24" fill="#5a3e4e" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M1323 594H1877" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="1600.0" y="546" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Rua Rosa Isabelle</text>
+<text x="1600.0" y="578" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Rosa Isabelle Street</text>
+</g>
+<g><rect x="680" y="500" width="560" height="230" rx="24" fill="#5a4a5e" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M683 594H1237" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="960.0" y="546" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Teatro de Ópera Estella</text>
+<text x="960.0" y="578" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Estella Opera House</text>
+</g>
+<g><rect x="40" y="500" width="560" height="230" rx="24" fill="#5a5040" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M43 594H597" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="320.0" y="546" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Galeria Lorenzini</text>
+<text x="320.0" y="578" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Lorenzini Arcade</text>
+</g>
+<g><rect x="40" y="960" width="560" height="230" rx="24" fill="#4a4e3e" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M43 1054H597" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="320.0" y="1006" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Grande Exposição</text>
+<text x="320.0" y="1038" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Grand Exhibition</text>
+</g>
+<g><rect x="680" y="960" width="560" height="230" rx="24" fill="#3e5236" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M683 1054H1237" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="960.0" y="1006" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Pântano Árido</text>
+<text x="960.0" y="1038" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Barren Swamp</text>
+</g>
+<g><rect x="1320" y="960" width="560" height="230" rx="24" fill="#4a5a3a" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M1323 1054H1877" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="1600.0" y="1006" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Caminho do Peregrino</text>
+<text x="1600.0" y="1038" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Path of the Pilgrim</text>
+</g>
+<g><rect x="1960" y="960" width="560" height="230" rx="24" fill="#3a4440" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M1963 1054H2517" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="2240.0" y="1006" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Caverna do Eremita</text>
+<text x="2240.0" y="1038" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Hermit's Cave</text>
+</g>
+<g><rect x="2600" y="960" width="560" height="230" rx="24" fill="#5a3a30" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M2603 1054H3157" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="2880.0" y="1006" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Krat Desmoronada</text>
+<text x="2880.0" y="1038" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Collapsed Krat</text>
+</g>
+<g><rect x="2600" y="1420" width="560" height="230" rx="24" fill="#4a4040" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M2603 1514H3157" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="2880.0" y="1466" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Apartamento Abandonado</text>
+<text x="2880.0" y="1498" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Abandoned Apartment</text>
+</g>
+<g><rect x="1960" y="1420" width="560" height="230" rx="24" fill="#4e3e3a" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M1963 1514H2517" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="2240.0" y="1466" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Relíquia de Trismegisto</text>
+<text x="2240.0" y="1498" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Relic of Trismegistus</text>
+</g>
+<g><rect x="1320" y="1420" width="560" height="340" rx="24" fill="#5a5470" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M1323 1514H1877" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="1600.0" y="1466" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Abadia Arche</text>
+<text x="1600.0" y="1498" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Arche Abbey</text>
+</g>
+<g><rect x="680" y="1420" width="560" height="230" rx="24" fill="#3e5a40" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M683 1514H1237" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="960.0" y="1466" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">DLC: Floresta e Zoológico</text>
+<text x="960.0" y="1498" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Strange Forest e Zoo</text>
+</g>
+<g><rect x="40" y="1420" width="560" height="230" rx="24" fill="#5a4a2e" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M43 1514H597" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="320.0" y="1466" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">DLC: Hotel Krat Crepúsculo</text>
+<text x="320.0" y="1498" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Eventide Hotel Krat</text>
+</g>
+<g><rect x="40" y="1880" width="560" height="230" rx="24" fill="#3a4e66" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M43 1974H597" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="320.0" y="1926" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">DLC: Instalação Zelator</text>
+<text x="320.0" y="1958" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Zelator Underground Facility</text>
+</g>
+<g><rect x="680" y="1880" width="560" height="230" rx="24" fill="#4e5a5e" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M683 1974H1237" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="960.0" y="1926" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">DLC: Ruínas e Porto Pistris</text>
+<text x="960.0" y="1958" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Ancient Ruins e Pistris Harbor</text>
+</g>
+<g><rect x="1320" y="1880" width="560" height="230" rx="24" fill="#3a4a5a" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M1323 1974H1877" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="1600.0" y="1926" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">DLC: Costa e Naufrágios</text>
+<text x="1600.0" y="1958" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Coast e Archon Fleet Shipwrecks</text>
+</g>
+<g><rect x="1960" y="1880" width="560" height="230" rx="24" fill="#6a3a46" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M1963 1974H2517" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="2240.0" y="1926" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">DLC: Farol e Jardim de Rosas</text>
+<text x="2240.0" y="1958" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Krat Lighthouse e Rose Garden</text>
+</g>
+</svg>
