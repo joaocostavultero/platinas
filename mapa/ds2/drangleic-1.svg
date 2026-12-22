@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2900 2480" width="2900" height="2480">
+<defs><pattern id="p" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 28L28 0" stroke="#ffffff" stroke-opacity=".03" stroke-width="2"/></pattern>
+<linearGradient id="d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2418"/><stop offset=".55" stop-color="#17140e"/><stop offset="1" stop-color="#0c0a07"/></linearGradient></defs>
+<rect width="2900" height="2480" fill="url(#d)"/><rect width="2900" height="2480" fill="url(#p)"/>
+<g font-family="Georgia,serif" fill="#a8946a" font-size="30" letter-spacing="4"></g>
+<g stroke="#c9b27a" stroke-opacity=".7" stroke-width="7" stroke-dasharray="16 12" fill="none" stroke-linecap="round">
+<path d="M810 1355L1390 1130"/>
+<path d="M1390 1130L300 970"/>
+<path d="M1390 1130L760 549"/>
+<path d="M760 549L250 590"/>
+<path d="M250 590L750 169"/>
+<path d="M300 970L750 169"/>
+<path d="M750 169L240 155"/>
+<path d="M300 970L810 869"/>
+<path d="M1390 1130L1330 684"/>
+<path d="M1330 684L1330 210"/>
+<path d="M1330 210L1870 670"/>
+<path d="M1870 670L1870 224"/>
+<path d="M1870 224L2510 224"/>
+<path d="M1390 1130L260 1309"/>
+<path d="M260 1309L250 1675"/>
+<path d="M250 1675L770 1675"/>
+<path d="M770 1675L260 2105"/>
+<path d="M260 2105L770 2119"/>
+<path d="M1390 1130L2030 1130"/>
+<path d="M2030 1130L2325 670"/>
+<path d="M2325 670L2695 725"/>
+<path d="M2030 1130L2600 1144"/>
+<path d="M2600 1144L2600 1535"/>
+<path d="M2030 1130L2030 1535"/>
+<path d="M2030 1535L1390 1590"/>
+<path d="M1390 1590L1890 2030"/>
+<path d="M1890 2030L1890 2345"/>
+<path d="M1390 1590L1310 1975"/>
+<path d="M2030 1535L2510 1964"/>
+</g>
+<g><rect x="40" y="40" width="400" height="230" rx="24" fill="#3f4a52" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M43 134H437" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="240.0" y="86" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Elevação dos Pecadores</text>
+<text x="240.0" y="118" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Sinner's Rise</text>
+</g>
+<g><rect x="480" y="40" width="540" height="258" rx="24" fill="#4a4740" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M483 162H1017" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="750.0" y="86" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Bastilha Perdida</text>
+<text x="750.0" y="118" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">The Lost Bastille</text>
+<text x="750.0" y="148" text-anchor="middle" font-family="Georgia,serif" font-size="21" fill="#f0cf7e">(com o Campanário Luna)</text>
+</g>
+<g><rect x="1080" y="500" width="500" height="368" rx="24" fill="#3e4232" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M1083 622H1577" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="1330.0" y="546" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Bosque do Caçador</text>
+<text x="1330.0" y="578" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Huntsman's Copse</text>
+<text x="1330.0" y="608" text-anchor="middle" font-family="Georgia,serif" font-size="21" fill="#f0cf7e">(e Purgatório dos Mortos-Vivos)</text>
+</g>
+<g><rect x="1640" y="40" width="460" height="368" rx="24" fill="#6a3420" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M1643 162H2097" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="1870.0" y="86" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Masmorra de Ferro</text>
+<text x="1870.0" y="118" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Iron Keep</text>
+<text x="1870.0" y="148" text-anchor="middle" font-family="Georgia,serif" font-size="21" fill="#f0cf7e">(com o Campanário Sol)</text>
+</g>
+<g><rect x="2160" y="40" width="700" height="368" rx="24" fill="#5a2c22" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M2163 162H2857" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="2510.0" y="86" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Torre de Bruma (DLC)</text>
+<text x="2510.0" y="118" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Brume Tower</text>
+<text x="2510.0" y="148" text-anchor="middle" font-family="Georgia,serif" font-size="21" fill="#f0cf7e">(Coroa do Velho Rei de Ferro)</text>
+</g>
+<g><rect x="40" y="420" width="420" height="340" rx="24" fill="#2f4152" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M43 514H457" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="250.0" y="466" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Cais da Terra de Ninguém</text>
+<text x="250.0" y="498" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">No-Man's Wharf</text>
+</g>
+<g><rect x="500" y="420" width="520" height="258" rx="24" fill="#4c5a6a" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M503 542H1017" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="760.0" y="466" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Torre de Chamas de Heide</text>
+<text x="760.0" y="498" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Heide's Tower of Flame</text>
+<text x="760.0" y="528" text-anchor="middle" font-family="Georgia,serif" font-size="21" fill="#f0cf7e">(com a Catedral do Azul)</text>
+</g>
+<g><rect x="1080" y="40" width="500" height="340" rx="24" fill="#4f4a2a" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M1083 134H1577" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="1330.0" y="86" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Vale da Colheita</text>
+<text x="1330.0" y="118" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Harvest Valley</text>
+</g>
+<g><rect x="1640" y="500" width="460" height="340" rx="24" fill="#5a4a2c" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M1643 594H2097" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="1870.0" y="546" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Pico Terreno</text>
+<text x="1870.0" y="578" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Earthen Peak</text>
+</g>
+<g><rect x="2160" y="500" width="330" height="340" rx="24" fill="#4a4238" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M2163 594H2487" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="2325.0" y="546" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Portas de Pharros</text>
+<text x="2325.0" y="578" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Doors of Pharros</text>
+</g>
+<g><rect x="2530" y="500" width="330" height="450" rx="24" fill="#3e3e4c" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M2533 594H2857" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="2695.0" y="546" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Pedra Luzente Tseldora</text>
+<text x="2695.0" y="578" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Brightstone Cove Tseldora</text>
+</g>
+<g><rect x="40" y="800" width="520" height="340" rx="24" fill="#34482c" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M43 894H557" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="300.0" y="846" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Floresta dos Gigantes Caídos</text>
+<text x="300.0" y="878" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Forest of Fallen Giants</text>
+</g>
+<g><rect x="600" y="740" width="420" height="258" rx="24" fill="#3a3a48" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M603 862H1017" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="810.0" y="786" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Memórias</text>
+<text x="810.0" y="818" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Memories (árvores mortas)</text>
+<text x="810.0" y="848" text-anchor="middle" font-family="Georgia,serif" font-size="21" fill="#f0cf7e">(precisa do Coração da Neblina)</text>
+</g>
+<g><rect x="1080" y="960" width="620" height="340" rx="24" fill="#6e5a2a" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M1083 1054H1697" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="1390.0" y="1006" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Majula</text>
+<text x="1390.0" y="1038" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Majula</text>
+</g>
+<g><rect x="1760" y="960" width="540" height="340" rx="24" fill="#2f4a3a" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M1763 1054H2297" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="2030.0" y="1006" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Floresta Sombreada</text>
+<text x="2030.0" y="1038" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Shaded Woods</text>
+</g>
+<g><rect x="2340" y="960" width="520" height="368" rx="24" fill="#4a3a3a" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M2343 1082H2857" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="2600.0" y="1006" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Fortaleza de Aldia</text>
+<text x="2600.0" y="1038" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Aldia's Keep</text>
+<text x="2600.0" y="1068" text-anchor="middle" font-family="Georgia,serif" font-size="21" fill="#f0cf7e">(precisa do Anel do Rei)</text>
+</g>
+<g><rect x="600" y="1240" width="420" height="230" rx="24" fill="#3a3a33" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M603 1334H1017" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="810.0" y="1286" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Entre os Mundos (início)</text>
+<text x="810.0" y="1318" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Things Betwixt</text>
+</g>
+<g><rect x="40" y="1180" width="440" height="258" rx="24" fill="#33302a" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M43 1302H477" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="260.0" y="1226" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">A Cova (poço de Majula)</text>
+<text x="260.0" y="1258" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">The Pit</text>
+<text x="260.0" y="1288" text-anchor="middle" font-family="Georgia,serif" font-size="21" fill="#f0cf7e">(escada do Gilligan)</text>
+</g>
+<g><rect x="1760" y="1420" width="540" height="230" rx="24" fill="#56606a" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M1763 1514H2297" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="2030.0" y="1466" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Santuário do Inverno</text>
+<text x="2030.0" y="1498" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Shrine of Winter</text>
+</g>
+<g><rect x="2340" y="1420" width="520" height="230" rx="24" fill="#5a5a62" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M2343 1514H2857" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="2600.0" y="1466" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Ninho e Santuário do Dragão</text>
+<text x="2600.0" y="1498" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Dragon Aerie e Dragon Shrine</text>
+</g>
+<g><rect x="1080" y="1420" width="620" height="340" rx="24" fill="#4a4450" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M1083 1514H1697" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="1390.0" y="1466" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Castelo de Drangleic</text>
+<text x="1390.0" y="1498" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Drangleic Castle</text>
+</g>
+<g><rect x="40" y="1560" width="420" height="230" rx="24" fill="#3a3630" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M43 1654H457" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="250.0" y="1606" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Túmulo dos Santos</text>
+<text x="250.0" y="1638" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Grave of Saints</text>
+</g>
+<g><rect x="520" y="1560" width="500" height="230" rx="24" fill="#33352a" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M523 1654H1017" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="770.0" y="1606" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">A Sarjeta</text>
+<text x="770.0" y="1638" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">The Gutter</text>
+</g>
+<g><rect x="2160" y="1780" width="700" height="368" rx="24" fill="#4e6476" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M2163 1902H2857" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="2510.0" y="1826" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Eleum Loyce (DLC)</text>
+<text x="2510.0" y="1858" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Frozen Eleum Loyce</text>
+<text x="2510.0" y="1888" text-anchor="middle" font-family="Georgia,serif" font-size="21" fill="#f0cf7e">(Coroa do Rei de Marfim)</text>
+</g>
+<g><rect x="1640" y="1860" width="500" height="340" rx="24" fill="#2f4a52" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M1643 1954H2137" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="1890.0" y="1906" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Santuário de Amana</text>
+<text x="1890.0" y="1938" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Shrine of Amana</text>
+</g>
+<g><rect x="1640" y="2230" width="500" height="230" rx="24" fill="#2a2a33" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M1643 2324H2137" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="1890.0" y="2276" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Cripta dos Mortos-Vivos</text>
+<text x="1890.0" y="2308" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Undead Crypt</text>
+</g>
+<g><rect x="40" y="1880" width="440" height="450" rx="24" fill="#2c2a24" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M43 1974H477" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="260.0" y="1926" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Ravina Negra</text>
+<text x="260.0" y="1958" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Black Gulch</text>
+</g>
+<g><rect x="520" y="1880" width="500" height="478" rx="24" fill="#3a5a4a" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M523 2002H1017" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="770.0" y="1926" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Shulva (DLC)</text>
+<text x="770.0" y="1958" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Shulva, Sanctum City</text>
+<text x="770.0" y="1988" text-anchor="middle" font-family="Georgia,serif" font-size="21" fill="#f0cf7e">(Coroa do Rei Submerso)</text>
+</g>
+<g><rect x="1080" y="1860" width="460" height="230" rx="24" fill="#5e4e2a" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M1083 1954H1537" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="1310.0" y="1906" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Trono do Desejo</text>
+<text x="1310.0" y="1938" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Throne of Want</text>
+</g>
+</svg>
