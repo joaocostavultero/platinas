@@ -762,6 +762,8 @@ function renderHome(){
 let fromHome=false;
 $("#glist").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(!b)return;setGame(b.dataset.open);fromHome=true;location.hash="roteiro"});
 $("#toHome").addEventListener("click",e=>{e.preventDefault();if(fromHome)history.back();else location.hash=""});
+/* trocar de aba não empilha histórico: "Minhas platinas" e o voltar do celular vão direto para o início */
+document.querySelector("nav").addEventListener("click",e=>{const a=e.target.closest("a[data-v]");if(!a||location.hash.slice(1)===""||document.body.dataset.v==="inicio")return;e.preventDefault();history.replaceState(null,"","#"+a.dataset.v);route()});
 function route(){
  const h=location.hash.slice(1),v=["roteiro","trofeus","checklist"].includes(h)||(h==="cem"&&G.bosses)||(h==="mapa"&&G.mapa)?h:"inicio";
  const was=document.body.dataset.v;document.body.dataset.v=v;
@@ -1026,7 +1028,7 @@ $("#bExp").addEventListener("click",async()=>{
  const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=name;a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),10000);say("Backup salvo: "+name);
 });
-$("#bImp").addEventListener("click",()=>$("#fImp").click());
+$("#bImp").addEventListener("click",()=>{if(confirm("Restaurar um backup?\n\nAs marcações do arquivo que você escolher vão ser adicionadas ao progresso deste aparelho. Toque em OK só se quiser mesmo fazer isso."))$("#fImp").click()});
 $("#fImp").addEventListener("change",async e=>{
  const f=e.target.files[0];e.target.value="";if(!f)return;
  try{
@@ -1057,7 +1059,7 @@ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catc
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 
 /* avisa quando há versão nova publicada (versao.json muda a cada publicação) */
-const VER="2026-12-22d";
+const VER="2026-12-22e";
 async function checaVersao(){
  try{const r=await fetch("versao.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const d=await r.json();$("#novo").hidden=!d.v||d.v===VER}catch(e){}
 }
