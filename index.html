@@ -272,7 +272,7 @@ body[data-v=mapa] main{flex:1;display:flex}body[data-v=mapa] main>.wrap{width:10
    <img class="tree art art-ds2" src="img/art-ds2.png" alt="" width="200" height="220" style="object-fit:contain">
    <img class="tree art art-ds3" src="img/art-ds3.png" alt="" width="200" height="220" style="object-fit:contain">
    <img class="tree art art-bb" src="img/art-bloodborne-2.png" alt="" width="200" height="220" style="object-fit:contain">
-   <img class="tree art art-lop" src="img/art-lop.png" alt="" width="200" height="220" style="object-fit:contain">
+   <img class="tree art art-lop" src="img/art-lop-2.png" alt="" width="200" height="220" style="object-fit:contain">
   </div>
   <div class="stats">
    <div class="stat"><b id="sT">0/42</b><span>troféus</span><small id="sD"></small><div class="bar"><i id="bT" style="width:0"></i></div></div>
@@ -1145,7 +1145,7 @@ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catc
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 
 /* avisa quando há versão nova publicada (versao.json muda a cada publicação) */
-const VER="2026-12-22x";
+const VER="2026-12-22y";
 let nova="";
 async function checaVersao(){
  try{const r=await fetch("versao.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const d=await r.json();nova=d.v||"";$("#novo").hidden=!nova||nova===VER}catch(e){}
@@ -1157,7 +1157,7 @@ $("#bNovo").addEventListener("click",async()=>{
   /* endereço único: passa direto pela cópia antiga guardada no aparelho */
   const u="./?atualizar="+Date.now(),r=await fetch(u,{cache:"no-store"});if(!r.ok)throw 0;
   const h=await r.text();
-  if(!h.includes('const VER="2026-12-22x"')){erro="A versão nova ainda está sendo publicada. Tente de novo em alguns minutos.";throw 0}
+  if(!h.includes('const VER="2026-12-22y"')){erro="A versão nova ainda está sendo publicada. Tente de novo em alguns minutos.";throw 0}
   if("caches" in window){const c=await caches.open("platinas-app-v2");await c.put("./",new Response(h,{headers:{"Content-Type":"text/html; charset=utf-8"}}));await c.delete(u)}
   location.reload();
  }catch(e){t.textContent=erro;b.disabled=false;b.textContent="Tentar de novo"}
