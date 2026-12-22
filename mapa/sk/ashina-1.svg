@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2560 2080" width="2560" height="2080">
+<defs><pattern id="p" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 28L28 0" stroke="#ffffff" stroke-opacity=".03" stroke-width="2"/></pattern>
+<linearGradient id="d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2418"/><stop offset=".55" stop-color="#17140e"/><stop offset="1" stop-color="#0c0a07"/></linearGradient></defs>
+<rect width="2560" height="2080" fill="url(#d)"/><rect width="2560" height="2080" fill="url(#p)"/>
+<g font-family="Georgia,serif" fill="#a8946a" font-size="30" letter-spacing="4"></g>
+<g stroke="#c9b27a" stroke-opacity=".7" stroke-width="7" stroke-dasharray="16 12" fill="none" stroke-linecap="round">
+<path d="M300 1175L430 665"/>
+<path d="M430 665L1250 665"/>
+<path d="M1250 665L1250 210"/>
+<path d="M1250 665L840 1175"/>
+<path d="M840 1175L300 1175"/>
+<path d="M840 1175L1400 1285"/>
+<path d="M1250 665L2100 665"/>
+<path d="M1400 1285L2100 665"/>
+<path d="M2100 665L2130 1230"/>
+<path d="M2130 1230L1400 1730"/>
+<path d="M1400 1730L2130 1730"/>
+<path d="M300 1175L390 1799"/>
+</g>
+<g><rect x="900" y="40" width="700" height="340" rx="24" fill="#3e4a52" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M903 134H1597" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="1250.0" y="86" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Reservatório de Ashina</text>
+<text x="1250.0" y="118" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Ashina Reservoir</text>
+</g>
+<g><rect x="40" y="440" width="780" height="450" rx="24" fill="#5a4a2c" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M43 534H817" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="430.0" y="486" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Arredores de Ashina</text>
+<text x="430.0" y="518" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Ashina Outskirts</text>
+</g>
+<g><rect x="900" y="440" width="700" height="450" rx="24" fill="#5e4232" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M903 534H1597" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="1250.0" y="486" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Castelo de Ashina</text>
+<text x="1250.0" y="518" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Ashina Castle</text>
+</g>
+<g><rect x="1680" y="440" width="840" height="450" rx="24" fill="#2f4a3a" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M1683 534H2517" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="2100.0" y="486" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Vale Submerso</text>
+<text x="2100.0" y="518" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Sunken Valley</text>
+</g>
+<g><rect x="40" y="1060" width="520" height="230" rx="24" fill="#6e5a2a" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M43 1154H557" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="300.0" y="1106" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Templo Dilapidado</text>
+<text x="300.0" y="1138" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Dilapidated Temple</text>
+</g>
+<g><rect x="620" y="1060" width="440" height="230" rx="24" fill="#33302a" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M623 1154H1057" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="840.0" y="1106" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Masmorra Abandonada</text>
+<text x="840.0" y="1138" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Abandoned Dungeon</text>
+</g>
+<g><rect x="1120" y="1060" width="560" height="450" rx="24" fill="#5a3a3a" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M1123 1154H1677" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="1400.0" y="1106" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Templo Senpou</text>
+<text x="1400.0" y="1138" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Senpou Temple, Mt. Kongo</text>
+</g>
+<g><rect x="1740" y="1060" width="780" height="340" rx="24" fill="#2c2f2a" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M1743 1154H2517" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="2130.0" y="1106" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Profundezas de Ashina</text>
+<text x="2130.0" y="1138" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Ashina Depths</text>
+</g>
+<g><rect x="40" y="1560" width="700" height="478" rx="24" fill="#6a3420" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M43 1682H737" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="390.0" y="1606" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Propriedade Hirata</text>
+<text x="390.0" y="1638" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Hirata Estate</text>
+<text x="390.0" y="1668" text-anchor="middle" font-family="Georgia,serif" font-size="21" fill="#f0cf7e">(1ª e 2ª visita, pela memória)</text>
+</g>
+<g><rect x="1120" y="1560" width="560" height="340" rx="24" fill="#3a3a48" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M1123 1654H1677" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="1400.0" y="1606" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Vila Mibu</text>
+<text x="1400.0" y="1638" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Mibu Village</text>
+</g>
+<g><rect x="1740" y="1560" width="780" height="340" rx="24" fill="#7a5a6a" stroke="#dcb865" stroke-opacity=".8" stroke-width="3"/>
+<path d="M1743 1654H2517" stroke="#dcb865" stroke-opacity=".35" stroke-width="2"/>
+<text x="2130.0" y="1606" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="31" fill="#f6ead0">Palácio da Nascente</text>
+<text x="2130.0" y="1638" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#e0d2aa">Fountainhead Palace</text>
+</g>
+</svg>
