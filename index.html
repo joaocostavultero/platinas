@@ -49,7 +49,7 @@ body[data-g="bloodborne"] header{background:radial-gradient(120% 90% at 78% 30%,
 .stat span{font-size:14px;color:var(--dim)}
 .bar{height:6px;background:var(--bg3);border-radius:4px;margin-top:8px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--gold);border-radius:4px}
-.sync{font-size:13px;color:var(--dim);text-align:right;margin-top:6px}
+main{padding-top:20px;padding-bottom:60px}
 nav{position:sticky;top:0;z-index:5;background:var(--bg2);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;gap:4px}
 nav a{flex:1;text-align:center;padding:13px 6px;color:var(--dim);text-decoration:none;font-weight:700;border-bottom:3px solid transparent;min-height:48px}
@@ -62,7 +62,6 @@ nav a{padding-left:2px;padding-right:2px}
 nav a{position:relative}
 nav a+a::before{content:"";position:absolute;left:-2.5px;top:12px;bottom:12px;width:2px;border-radius:2px;background:var(--gold);opacity:.55;pointer-events:none}
 nav a[aria-current=page]{color:var(--gold);border-color:var(--gold)}
-main{padding-top:20px;padding-bottom:60px}
 .view{display:none}.view.on{display:block}
 .note{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:16px;color:var(--dim)}
 .note strong{color:var(--ink)}
@@ -94,7 +93,7 @@ summary small{display:block;color:var(--dim);font-size:14px;margin-top:2px}
 .row input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--gold);cursor:pointer}
 .row input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .n{font-weight:600}
-.en{display:block;color:var(--gold2);font-size:13px;font-style:italic}
+.en{display:block;color:#b5954f;font-size:14px;font-style:italic}
 .w{display:block;color:var(--dim);font-size:14px;margin-top:2px}
 .row.done .n{text-decoration:line-through;text-decoration-color:var(--gold2);color:var(--dim)}
 .tags{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
@@ -126,7 +125,8 @@ footer{color:var(--dim);font-size:14px;padding-bottom:40px}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;justify-content:flex-end}
 .btns button{font:inherit;font-weight:700;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;border:1px solid var(--line);background:var(--bg3);color:var(--ink)}
 .btns .pri{background:var(--gold);color:var(--bg);border-color:var(--gold)}
-@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr) 120px}.hero p{font-size:15px}.stat{padding:10px}}
+@media(max-width:640px){header{padding-top:8px;padding-bottom:14px}.games{margin-top:2px}.hero{grid-template-columns:minmax(0,1fr) 92px;gap:12px;margin-top:12px}.hero h1{font-size:24px}.hero p{font-size:14px;line-height:1.4;margin-top:6px}.tree{max-height:102px}.stats{gap:8px;margin-top:12px}.stat{padding:6px 10px 9px}.stat b{font-size:20px;line-height:1.3}.stat span{line-height:1.3}.bar{margin-top:6px}main{padding-top:14px}}
+.games{scrollbar-width:none}.games::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}.chips{scrollbar-width:none}
 @media(prefers-reduced-motion:no-preference){.bar i{transition:width .4s}}
 .appbox{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:18px}
 .appbox h2{margin:0 0 6px}.appbox p{color:var(--dim);margin:0 0 4px}
@@ -134,9 +134,15 @@ footer{color:var(--dim);font-size:14px;padding-bottom:40px}
 #msg{color:var(--gold);margin-top:10px}#msg:empty{display:none}
 .aviso{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:12px;justify-content:space-between;background:var(--bg2);border:1px solid var(--gold);border-radius:14px;padding:10px 12px 10px 16px;box-shadow:0 6px 20px #000a}
 .aviso button{font:inherit;font-weight:700;background:var(--gold);color:var(--bg);border:0;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer}
+.selo{display:inline-flex;align-items:center;gap:8px;color:#cfe3ff;border:1px solid #5a7aa8;background:#1b2434;border-radius:20px;padding:5px 14px 5px 10px;font-weight:700;font-size:15px}
+.selo svg{width:20px;height:20px;flex:none}
+.mini{width:44px;height:48px;flex:none;object-fit:contain}
+.glist button.pl{border-color:#5a7aa8;background:linear-gradient(100deg,#1f2a3d,var(--bg2) 70%)}
+.glist .pl small{color:#cfe3ff;font-weight:700}
+.glist .nm{flex:1}
 #falha{border-color:var(--ember);z-index:31}
 #falha:not([hidden])~#novo{display:none}
-.stat small{display:block;font-size:12px;color:var(--dim)}
+.stat small{font-size:12px;color:var(--dim);margin-left:6px}
 [hidden]{display:none!important}
 body[data-v=inicio] header,body[data-v=inicio] nav{display:none}
 body[data-v=inicio] main{padding-top:max(18px,env(safe-area-inset-top))}
@@ -149,9 +155,8 @@ body[data-v=inicio] main{padding-top:max(18px,env(safe-area-inset-top))}
 .big span{display:block;color:var(--dim);font-size:16px;line-height:1.25}
 .card h3{font:700 14px/1.3 "Source Sans 3",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:20px 0 8px}
 .plat,.prog{list-style:none;margin:0;padding:0}
-.plat li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-weight:700;font-size:17px}
+.plat li{display:flex;align-items:center;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-weight:700;font-size:17px}
 .plat li:first-child,.prog li:first-child{border-top:0}
-.plat svg{width:22px;height:22px;flex:none}
 .prog li{padding:10px 0;border-top:1px solid var(--line)}
 .prog .pt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700;font-size:17px}
 .prog .pt b{font-family:Cinzel,serif;color:var(--gold);font-size:22px}
@@ -194,7 +199,10 @@ body[data-v=mapa] main{padding-top:0;padding-bottom:0}
 #v-mapa .chips button[aria-pressed=true]{background:var(--bg3);color:var(--ink);border-color:var(--gold2);font-weight:700}
 .dot{width:12px;height:12px;border-radius:50%;flex:none;border:1px solid #0008}
 #v-mapa .chk{min-height:36px;font-size:14px}
-#mapa{position:relative;height:calc(100dvh - 150px);min-height:360px;margin:0 calc(-1*max(16px,4vw,env(safe-area-inset-left,0px)));background:#0e0c09}
+body[data-v=mapa]{display:flex;flex-direction:column;height:100dvh}
+body[data-v=mapa] main{flex:1;display:flex}body[data-v=mapa] main>.wrap{width:100%;display:flex}
+#v-mapa.on{flex:1;display:flex;flex-direction:column}
+#mapa{position:relative;flex:1;min-height:240px;margin:0 calc(-1*max(16px,4vw,env(safe-area-inset-left,0px)));background:#0e0c09}
 #mapa .leaflet-container,#mapBox{position:absolute;inset:0;background:#2b3a3f;font:inherit}
 #mapBox.u{background:#000}
 .mlayer{display:flex;background:var(--bg2);border:1px solid var(--gold2);border-radius:12px;overflow:hidden}
@@ -220,6 +228,7 @@ body[data-v=mapa] main{padding-top:0;padding-bottom:0}
 .pop .it .n{padding-right:0}
 #mapBox.svgmap{background:#0c0a07}
 .abadge{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--bg);font:700 17px/1 "Source Sans 3",sans-serif;border:3px solid #16140f;box-shadow:0 2px 6px #000b}
+.abadge.sm{width:38px;height:38px;font-size:15px}
 .abadge.ok{background:#6d6450;color:#e8e0cc}
 .leaflet-control-zoom a{background:var(--bg2)!important;color:var(--ink)!important;border-color:var(--line)!important;width:36px!important;height:36px!important;line-height:36px!important}
 </style>
@@ -269,10 +278,9 @@ body[data-v=mapa] main{padding-top:0;padding-bottom:0}
   </div>
   <div class="stats">
    <div class="stat"><b id="sT">0/42</b><span>troféus</span><small id="sD"></small><div class="bar"><i id="bT" style="width:0"></i></div></div>
-   <div class="stat"><b id="sI">0/0</b><span>itens e quests</span><div class="bar"><i id="bI" style="width:0"></i></div></div>
-   <div class="stat"><b id="sS">0/0</b><span>etapas do roteiro</span><div class="bar"><i id="bS" style="width:0"></i></div></div>
+   <div class="stat"><b id="sI">0/0</b><span>itens</span><div class="bar"><i id="bI" style="width:0"></i></div></div>
+   <div class="stat"><b id="sS">0/0</b><span>etapas</span><div class="bar"><i id="bS" style="width:0"></i></div></div>
   </div>
-  <div class="sync" id="sync">Progresso salvo neste aparelho</div>
  </div>
 </header>
 <nav class="band" aria-label="Seções"><div class="wrap">
@@ -683,7 +691,7 @@ function ler(){
 function gravar(){
  let ok=true;
  try{const t=JSON.stringify(store);localStorage.setItem(KEY,t);raw=t;pend=[]}catch(e){ok=false}
- $("#falha").hidden=ok;$("#sync").textContent=ok?"Progresso salvo neste aparelho":"Há marcações que não foram salvas";
+ $("#falha").hidden=ok;
  return ok;
 }
 function mudar(f){pend.push(f);if(!ler())f();return gravar()}
@@ -734,7 +742,7 @@ function etapaAtual(){
 }
 function renderRoteiro(){
  const at=etapaAtual();
- $("#v-roteiro").innerHTML=`<div class="note"><strong>Como usar:</strong> abra a etapa em que você está e marque cada coisa ao conseguir. A marcação aparece igual nas abas Troféus e Checklist. Em cada item, toque na miniatura para ver as fotos e a localização no mapa.</div>`+
+ $("#v-roteiro").innerHTML=(Object.keys(done()).length?"":`<div class="note"><strong>Como usar:</strong> abra a etapa em que você está e marque cada coisa ao conseguir. A marcação aparece igual nas abas Troféus e Checklist. Em cada item, toque na miniatura para ver as fotos e a localização no mapa.</div>`)+
  G.steps.map((s,i)=>{
   const c=s.x.filter(id=>done()[id]).length,d=stepDone(s);
   const open=i===at?" open":"";
@@ -787,8 +795,8 @@ function renderCem(){
  }).join("");
 }
 function renderStats(){
- const tb=semDlc(G),tc=tb.filter(t=>done()[t[0]]).length,ic=G.items.filter(i=>done()[i[0]]).length,ss=G.steps.filter(s=>s.x.length),sc=ss.filter(stepDone).length;
- $("#sT").textContent=tc+"/"+tb.length;$("#bT").style.width=(100*tc/tb.length)+"%";$("#sD").textContent=G.dlc?"DLC "+G.dlc.filter(id=>done()[id]).length+"/"+G.dlc.length:"";
+ const gs=gameStat(gid),tb=semDlc(G),tc=gs.plat?tb.length:gs.c,ic=G.items.filter(i=>done()[i[0]]).length,ss=G.steps.filter(s=>s.x.length),sc=ss.filter(stepDone).length;
+ $("#sT").textContent=tc+"/"+tb.length;$("#bT").style.width=(100*tc/tb.length)+"%";$("#gsub").innerHTML=gs.plat?`<span class="selo">${CUP}Platinado</span>`:esc(G.sub);$("#sD").textContent=G.dlc?"DLC "+G.dlc.filter(id=>done()[id]).length+"/"+G.dlc.length:"";
  $("#sI").textContent=ic+"/"+G.items.length;$("#bI").style.width=(100*ic/G.items.length)+"%";
  $("#sS").textContent=sc+"/"+ss.length;$("#bS").style.width=(100*sc/ss.length)+"%";
 }
@@ -801,6 +809,14 @@ function render(){
  rgid=gid;
 }
 const CUP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3zm0 4H6v1a2 2 0 0 0 1 1.7zm10 0v2.7A2 2 0 0 0 18 8V7z" fill="#cfe3ff"/></svg>';
+/* cópia pequena da arte do topo; cada uma com ids próprios para as cores funcionarem */
+const ART={"elden-ring":"tree","dark-souls-r":"fire","dark-souls-2":"ds2","sekiro":"sk","bloodborne":"bb"};let an=0;
+function arte(k){
+ const e=document.querySelector(".hero .art-"+ART[k]);if(!e)return CUP;
+ if(e.tagName==="IMG")return `<img class="mini" src="${e.getAttribute("src")}" alt="">`;
+ const n="-m"+(++an);
+ return `<svg class="mini" viewBox="0 0 200 220" aria-hidden="true">${e.innerHTML.replace(/id="([^"]+)"/g,`id="$1${n}"`).replace(/url\(#([^)]+)\)/g,`url(#$1${n})`)}</svg>`;
+}
 function gameStat(k){
  const g=GAMES[k],d=store[k]||{},ts=semDlc(g),c=ts.filter(t=>d[t[0]]).length,p=ts.find(t=>t[3]==="P");
  const plat=(p&&d[p[0]])||ts.filter(t=>t[3]!=="P").every(t=>d[t[0]]);
@@ -810,11 +826,13 @@ function gameStat(k){
 function renderHome(){
  const all=ORDER.map(gameStat),pl=all.filter(x=>x.plat),go=all.filter(x=>!x.plat&&x.c>0).sort((a,b)=>b.pc-a.pc);
  $("#card").innerHTML=`<div class="ctop">Minhas platinas</div><div class="big">${CUP}<div><b>${pl.length}</b><span>${pl.length===1?"jogo platinado":"jogos platinados"}</span></div></div>`+
-  (pl.length?`<h3>Platinados</h3><ul class="plat">${pl.map(x=>`<li>${CUP}${esc(x.g.name)}</li>`).join("")}</ul>`:"")+
-  (go.length?`<h3>A caminho da platina</h3><ul class="prog">${go.map(x=>`<li><div class="pt"><span>${esc(x.g.name)}</span><b>${x.pc}%</b></div><div class="bar"><i style="width:${x.pc}%"></i></div><small>${x.c} de ${x.n} troféus${x.dlc}</small></li>`).join("")}</ul>`:"")+
+  (pl.length?`<h3>Platinados</h3><ul class="plat">${pl.map(x=>`<li>${arte(x.k)}${esc(x.g.short)}</li>`).join("")}</ul>`:"")+
+  (go.length?`<h3>A caminho da platina</h3><ul class="prog">${go.map(x=>`<li><div class="pt"><span>${esc(x.g.short)}</span><b>${x.pc}%</b></div><div class="bar"><i style="width:${x.pc}%"></i></div><small>${x.c} de ${x.n} troféus${x.dlc}</small></li>`).join("")}</ul>`:"")+
   (!pl.length&&!go.length?`<p class="cempty">Nenhum troféu marcado ainda. Abra um guia abaixo e marque os troféus que você já tem.</p>`:"");
- $("#glist").innerHTML=all.map(x=>`<button type="button" data-open="${x.k}"><span><b>${esc(x.g.name)}</b><small>${x.plat?"Platinado":x.c+" de "+x.n+" troféus"}${x.dlc}</small></span><span class="go">Abrir guia ›</span></button>`).join("");
+ $("#glist").innerHTML=all.map(x=>`<button type="button" data-open="${x.k}"${x.plat?` class="pl"`:""}>${arte(x.k)}<span class="nm"><b>${esc(x.g.name)}</b><small>${x.plat?"Platinado":x.c+" de "+x.n+" troféus"}${x.dlc}</small></span><span class="go">Abrir guia ›</span></button>`).join("");
 }
+/* deixa o jogo aberto visível na faixa (só dá para medir com o topo na tela) */
+function mostraJogo(){const g=$("#game"),b=g.querySelector("[aria-pressed=true]");if(!b||!g.clientWidth)return;const x=b.getBoundingClientRect(),y=g.getBoundingClientRect();g.scrollLeft+=x.left-y.left-(y.width-x.width)/2}
 let fromHome=false;
 $("#glist").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(!b)return;rgid="";setGame(b.dataset.open);fromHome=true;location.hash="roteiro"});
 $("#toHome").addEventListener("click",e=>{e.preventDefault();if(fromHome)history.back();else location.hash=""});
@@ -827,16 +845,16 @@ function route(){
  if((was==="inicio")!==(v==="inicio"))scrollTo(0,0);
  document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));
  document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
- if(v==="mapa")openMapa();
+ if(v==="mapa")openMapa();else mostraJogo();
 }
 function setGame(id,keep){
  if(!GAMES[id])return;gid=id;G=GAMES[id];if(!keep){cat="chefes";$("#q").value=""}
  try{localStorage.setItem(GKEY,id)}catch(e){}
  document.body.dataset.g=id;if(document.body.dataset.v!=="inicio")document.title=G.name+" · Guia de platinas";
- $("#gname").textContent=G.name;$("#gsub").textContent=G.sub;
+ $("#gname").textContent=G.name;
  $("#game").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g===id));
  $("#navMapa").hidden=!G.mapa;if(document.body.dataset.v==="mapa"&&!G.mapa)location.replace("#roteiro");
- render();loadMinis();
+ render();loadMinis();mostraJogo();
 }
 
 /* mapa (só jogos com G.mapa) */
@@ -905,7 +923,19 @@ function initMapa(){
  const T=L.TileLayer.extend({getTileUrl(c){return mp.tiles[mp.layer].has(c.z*10000+c.y*100+c.x)?`mapa/er/${mp.layer}/${c.z}/${c.y}/${c.x}.webp`:BLANK}});
  mp.lay=new T("",{tileSize:256,minNativeZoom:0,maxNativeZoom:6,noWrap:true,keepBuffer:2,errorTileUrl:BLANK,bounds:L.latLngBounds(ll(0,10496),ll(10496,0))}).addTo(map);
  mp.group=L.layerGroup().addTo(map);
+ map.on("zoomend",()=>{const z=map.getZoom();if(z<SOLTO||mp.z<SOLTO)drawMarks();mp.z=z});mp.z=map.getZoom();
  setLayer(mp.layer,true);
+}
+/* afastado, marcadores que se encostam viram um número; tocar aproxima. Daqui para cima aparecem todos soltos */
+const SOLTO=6;
+function juntar(l){
+ const z=mp.map.getZoom(),gs=[];
+ for(const p of l){
+  p.pt=mp.map.project(mp.ll(p.e[1],p.e[2]),z);
+  const g=z<SOLTO&&gs.find(g=>Math.hypot(g.pt.x-p.pt.x,g.pt.y-p.pt.y)<38);
+  if(g)g.l.push(p);else gs.push({pt:p.pt,l:[p]});
+ }
+ return gs;
 }
 function setLayer(l,first){
  mp.layer=l==="u"?"u":"s";mSave();
@@ -982,36 +1012,47 @@ function drawMarks(){
  if(!mp.map||!G.mapa||mp.gid!==gid)return;
  renderMcats();
  if(G.mapaCfg)return drawGroups();
- const want=mp.open;mp.group.clearLayers();let reopen=null;
+ const want=mp.open,l=[];mp.group.clearLayers();let reopen=null;
  for(const id in G.mapa){
-  const cat=mCat(id);if(!mOn(cat))continue;
-  G.mapa[id].forEach((e,k)=>{
-   if(e[0]!==mp.layer)return;
-   const ok=stepOk(id,k);if(mp.hide&&ok)return;
-   const inner=e[3]?`<b>${esc(e[3])}</b>`:`<svg viewBox="0 0 24 24">${MSVG[cat]}</svg>`;
-   const icon=L.divIcon({className:"",html:`<div class="pin${ok?" ok":""}" style="background:${MCOR[cat]}">${inner}</div>`,iconSize:[30,30],iconAnchor:[15,36],popupAnchor:[0,-34]});
-   const m=L.marker(mp.ll(e[1],e[2]),{icon,title:shown(info(id)),riseOnHover:true,zIndexOffset:ok?-500:0});
-   m.bindPopup(()=>popHtml(id,k),POP());
-   m.on("popupopen",()=>{mp.open=id+"#"+k});
-   mp.group.addLayer(m);
-   if(want===id+"#"+k)reopen=m;
-  });
+  if(!mOn(mCat(id)))continue;
+  G.mapa[id].forEach((e,k)=>{if(e[0]!==mp.layer)return;const ok=stepOk(id,k);if(!(mp.hide&&ok))l.push({id,k,e,ok})});
+ }
+ for(const g of juntar(l)){
+  if(g.l.length>1){
+   const ok=g.l.every(p=>p.ok),b=L.latLngBounds(g.l.map(p=>mp.ll(p.e[1],p.e[2])));
+   const m=L.marker(b.getCenter(),{icon:L.divIcon({className:"",html:`<div class="abadge sm${ok?" ok":""}">${g.l.length}</div>`,iconSize:[38,38],iconAnchor:[19,19]}),title:g.l.length+" marcadores",zIndexOffset:ok?-500:0});
+   m.on("click",()=>{const z=mp.map.getZoom();mp.map.setView(b.getCenter(),Math.min(SOLTO,Math.max(z+1,mp.map.getBoundsZoom(b.pad(.3)))))});
+   mp.group.addLayer(m);continue;
+  }
+  const {id,k,e,ok}=g.l[0],cat=mCat(id);
+  const inner=e[3]?`<b>${esc(e[3])}</b>`:`<svg viewBox="0 0 24 24">${MSVG[cat]}</svg>`;
+  const icon=L.divIcon({className:"",html:`<div class="pin${ok?" ok":""}" style="background:${MCOR[cat]}">${inner}</div>`,iconSize:[30,30],iconAnchor:[15,36],popupAnchor:[0,-34]});
+  const m=L.marker(mp.ll(e[1],e[2]),{icon,title:shown(info(id)),riseOnHover:true,zIndexOffset:ok?-500:0});
+  m.bindPopup(()=>popHtml(id,k),POP());
+  m.on("popupopen",()=>{mp.open=id+"#"+k});
+  mp.group.addLayer(m);
+  if(want===id+"#"+k)reopen=m;
  }
  if(reopen)reopen.openPopup();
 }
 $("#mlayer").addEventListener("click",e=>{const b=e.target.closest("button");if(b&&b.dataset.l!==mp.layer)setLayer(b.dataset.l)});
 $("#mcats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;mp.on[b.dataset.c]=!mOn(b.dataset.c);mSave();mp.open=null;if(mp.map)mp.map.closePopup();drawMarks();renderMcats()});
 $("#mhide").addEventListener("change",e=>{mp.hide=e.target.checked;mSave();mp.open=null;if(mp.map)mp.map.closePopup();drawMarks()});
+/* a platina vem sozinha com o último troféu: marca junto, e desmarca se um deles voltar atrás */
+function comPlatina(g,f){
+ const ts=semDlc(GAMES[g]),p=ts.find(t=>t[3]==="P"),todos=()=>ts.every(t=>t===p||done(g)[t[0]]);
+ const a=todos();f(done(g));const b=todos();
+ if(p&&a!==b){if(b)done(g)[p[0]]=1;else delete done(g)[p[0]]}
+}
 document.addEventListener("change",e=>{
  const s=e.target.dataset&&e.target.dataset.step;if(!s)return;
  const g=gid,id=s.replace(/#\d+$/,""),on=e.target.checked;
  const st=G.mapa[id].map((x,k)=>[x,id+"#"+k]).filter(([x])=>/^\d/.test(x[3]||"")).map(x=>x[1]);
- mudar(()=>{
-  const d=done(g);
+ mudar(()=>comPlatina(g,d=>{
   if(on)d[s]=1;
   else{if(d[id])st.forEach(k=>d[k]=1);delete d[s];delete d[id]} /* desmarcar um passo mantém os outros */
   if(st.every(k=>d[k]))d[id]=1;
- });
+ }));
  render();
 });
 
@@ -1064,7 +1105,7 @@ $("#game").addEventListener("click",e=>{const b=e.target.closest("button");if(b&
 document.addEventListener("change",e=>{
  const id=e.target.dataset&&e.target.dataset.id;if(!id)return;
  const on=e.target.checked,g=gid;
- mudar(()=>{const d=done(g);if(on){d[id]=1;return}delete d[id];for(const k in d)if(k.startsWith(id+"#"))delete d[k]});
+ mudar(()=>comPlatina(g,d=>{if(on){d[id]=1;return}delete d[id];for(const k in d)if(k.startsWith(id+"#"))delete d[k]}));
  render();
 });
 $("#cats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;$("#q").value="";renderChecklist()});
@@ -1124,7 +1165,7 @@ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catc
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 
 /* avisa quando há versão nova publicada (versao.json muda a cada publicação) */
-const VER="2026-12-22q";
+const VER="2026-12-22r";
 let nova="";
 async function checaVersao(){
  try{const r=await fetch("versao.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const d=await r.json();nova=d.v||"";$("#novo").hidden=!nova||nova===VER}catch(e){}
