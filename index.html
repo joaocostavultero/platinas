@@ -54,7 +54,7 @@ nav a{padding-left:2px;padding-right:2px}
 #v-cem .bar{height:8px;background:var(--bg3);border-radius:6px;overflow:hidden}
 #v-cem .bar i{display:block;height:100%;background:var(--gold)}
 nav a{position:relative}
-nav a+a::before{content:"";position:absolute;left:-2.5px;top:14px;bottom:14px;width:1px;background:linear-gradient(transparent,var(--gold2) 30%,var(--gold2) 70%,transparent);opacity:.8;pointer-events:none}
+nav a+a::before{content:"";position:absolute;left:-2.5px;top:12px;bottom:12px;width:2px;border-radius:2px;background:var(--gold);opacity:.55;pointer-events:none}
 nav a[aria-current=page]{color:var(--gold);border-color:var(--gold)}
 main{padding-top:20px;padding-bottom:60px}
 .view{display:none}.view.on{display:block}
@@ -1057,7 +1057,7 @@ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catc
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 
 /* avisa quando há versão nova publicada (versao.json muda a cada publicação) */
-const VER="2026-12-22c";
+const VER="2026-12-22d";
 async function checaVersao(){
  try{const r=await fetch("versao.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const d=await r.json();$("#novo").hidden=!d.v||d.v===VER}catch(e){}
 }
