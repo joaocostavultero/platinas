@@ -275,7 +275,7 @@ nav{background:var(--bg2)}
 .stat,.ficha div,.note:not(.warn),details.step,.list,.appbox,.tools input[type=search]{background:linear-gradient(180deg,var(--bg3) -40%,var(--bg2) 60%);border-color:var(--line);box-shadow:inset 0 1px 0 #ffffff14,0 6px 16px #0003}
 details.step[open]{border-color:var(--gold2)}
 .num{background:var(--bg3)}
-.bar{background:#0005}
+.bar{background:#ffffff2b}
 .bar i{background:linear-gradient(90deg,var(--gold2),var(--gold))}
 .games button{background:var(--bg2);color:var(--ink)}
 .games button[aria-pressed=true]{color:var(--bg);box-shadow:0 4px 16px #0006}
@@ -297,8 +297,8 @@ details.step[open]{border-color:var(--gold2)}
 .big .mini{order:2;width:138px;height:132px;margin:-22px -6px 0 0;filter:drop-shadow(0 8px 16px #050c22aa)}
 .card h3{color:#c5d5f5}.cempty,.prog small{color:#cbd9f3}
 .plat li,.prog li{border-color:#ffffff24}
-.card .bar{background:#0a153366}
-.card .bar i{background:linear-gradient(90deg,#8fb2ee,#fff)}
+.card .bar{background:#ffffff38}
+.card .bar i{background:linear-gradient(90deg,#9cc0ff,#fff);box-shadow:0 0 8px #cfe2ff}
 .prog .pt b{color:#fff}
 .medal{background:radial-gradient(circle at 50% 30%,var(--g1),var(--bg) 78%);border-color:#d3e2fb;box-shadow:0 0 0 3px #1b2c57,0 0 0 4px #9db8e6,0 6px 14px #0008}
 .gh{font-size:24px}
@@ -317,6 +317,9 @@ details.step[open]{border-color:var(--gold2)}
 /* mapa */
 #mapBox.svgmap,#mapa{background:var(--bg)}
 @media(prefers-reduced-motion:no-preference){.glist button{transition:transform .15s}.glist button:active{transform:scale(.97)}}
+/* tres guias por linha no celular */
+@media(max-width:700px){.glist{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.glist button{border-radius:14px}.glist button .mini{height:92px;padding:10px 0 2px}.glist .nm{padding:6px 8px 9px}.glist b{font-size:13px;line-height:1.2}.glist small{font-size:13px;line-height:1.25}.glist .tc{right:5px;top:5px;width:28px;height:28px}.glist button .tc .mini{width:18px;height:18px;padding:0}}
+@media(max-width:350px){.glist b{font-size:11.5px}.glist .nm{padding:6px 6px 8px}}
 </style>
 </head>
 <body data-g="elden-ring">
@@ -922,7 +925,7 @@ function renderHome(){
   (pl.length?`<h3>Platinados</h3><ul class="plat">${pl.map(x=>`<li><button type="button" data-open="${x.k}"><span class="medal" data-g="${x.k}">${arte(x.k)}<i>${CUP}</i></span>${esc(x.g.short)}</button></li>`).join("")}</ul>`:"")+
   (go.length?`<h3>A caminho da platina</h3><ul class="prog">${go.map(x=>`<li><button type="button" data-open="${x.k}"><span class="pt"><span>${esc(x.g.short)}</span><b>${x.pc}%</b></span><span class="bar" style="display:block"><i style="width:${x.pc}%"></i></span><small>${x.c} de ${x.n} troféus${x.dlc}</small></button></li>`).join("")}</ul>`:"")+
   (!pl.length&&!go.length?`<p class="cempty">Nenhum troféu marcado ainda. Abra um guia abaixo e marque os troféus que você já tem.</p>`:"");
- $("#glist").innerHTML=all.map(x=>`<button type="button" data-open="${x.k}" data-g="${x.k}"${x.plat?` class="pl"`:""}>${arte(x.k)}${x.plat?`<span class="tc">${CUP}</span>`:""}<span class="nm"><b>${esc(x.g.name)}</b><small>${x.plat?"Platinado":x.c+" de "+x.n+" troféus"}${x.dlc}</small><span class="bar"><i style="width:${x.pc}%"></i></span></span></button>`).join("");
+ $("#glist").innerHTML=all.map(x=>`<button type="button" data-open="${x.k}" data-g="${x.k}"${x.plat?` class="pl"`:""}>${arte(x.k)}${x.plat?`<span class="tc">${CUP}</span>`:""}<span class="nm"><b>${esc(x.g.short)}</b><small>${x.plat?"Platinado":x.c+"/"+x.n+" troféus"}${x.dlc}</small><span class="bar"><i style="width:${x.pc}%"></i></span></span></button>`).join("");
 }
 /* deixa o jogo aberto visível na faixa (só dá para medir com o topo na tela) */
 function mostraJogo(){const g=$("#game"),b=g.querySelector("[aria-pressed=true]");if(!b||!g.clientWidth)return;const x=b.getBoundingClientRect(),y=g.getBoundingClientRect();g.scrollLeft+=x.left-y.left-(y.width-x.width)/2}
@@ -1295,7 +1298,7 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
 /* avisa quando há versão nova publicada (versao.json muda a cada publicação) */
 /* Ponte: não apague a linha seguinte. O botão Atualizar da versão 2026-12-23i só aceita uma página que tenha este texto.
    const VER="2026-12-23i" */
-const VER="2026-12-23o"; /* ao publicar, troque só o valor desta linha e o de versao.json */
+const VER="2026-12-23p"; /* ao publicar, troque só o valor desta linha e o de versao.json */
 let nova="";
 async function checaVersao(){
  try{const r=await fetch("versao.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const d=await r.json();nova=d.v||"";$("#novo").hidden=!nova||nova===VER}catch(e){}
