@@ -294,7 +294,7 @@ details.step[open]{border-color:var(--gold2)}
 .big{justify-content:space-between;margin:2px 0 4px}
 .big b{font-size:72px;color:#fff;text-shadow:0 3px 14px #0a1636}
 .big span{color:#d5e2fb}
-.big .mini{order:2;width:138px;height:132px;margin:-22px -6px 0 0;filter:drop-shadow(0 8px 16px #050c22aa)}
+.big .taca{order:2;flex:none;width:120px;height:120px;margin:12px 0 0;border-radius:28px;border:2px solid #c3d7fb;box-shadow:0 10px 24px #050c22b0}
 .card h3{color:#c5d5f5}.cempty,.prog small{color:#cbd9f3}
 .plat li,.prog li{border-color:#ffffff24}
 .card .bar{background:#ffffff38}
@@ -921,7 +921,7 @@ function gameStat(k){
 }
 function renderHome(){
  const all=ORDER.map(gameStat),pl=all.filter(x=>x.plat),go=all.filter(x=>!x.plat&&x.c>0).sort((a,b)=>b.pc-a.pc);
- $("#card").innerHTML=`<div class="ctop">Minhas platinas</div><div class="big">${CUP}<div><b>${pl.length}</b><span>${pl.length===1?"jogo platinado":"jogos platinados"}</span></div></div>`+
+ $("#card").innerHTML=`<div class="ctop">Minhas platinas</div><div class="big"><img class="taca" src="icons/taca-1.png" alt="" width="128" height="128"><div><b>${pl.length}</b><span>${pl.length===1?"jogo platinado":"jogos platinados"}</span></div></div>`+
   (pl.length?`<h3>Platinados</h3><ul class="plat">${pl.map(x=>`<li><button type="button" data-open="${x.k}"><span class="medal" data-g="${x.k}">${arte(x.k)}<i>${CUP}</i></span>${esc(x.g.short)}</button></li>`).join("")}</ul>`:"")+
   (go.length?`<h3>A caminho da platina</h3><ul class="prog">${go.map(x=>`<li><button type="button" data-open="${x.k}"><span class="pt"><span>${esc(x.g.short)}</span><b>${x.pc}%</b></span><span class="bar" style="display:block"><i style="width:${x.pc}%"></i></span><small>${x.c} de ${x.n} troféus${x.dlc}</small></button></li>`).join("")}</ul>`:"")+
   (!pl.length&&!go.length?`<p class="cempty">Nenhum troféu marcado ainda. Abra um guia abaixo e marque os troféus que você já tem.</p>`:"");
@@ -1298,7 +1298,7 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
 /* avisa quando há versão nova publicada (versao.json muda a cada publicação) */
 /* Ponte: não apague a linha seguinte. O botão Atualizar da versão 2026-12-23i só aceita uma página que tenha este texto.
    const VER="2026-12-23i" */
-const VER="2026-12-23q"; /* ao publicar, troque só o valor desta linha e o de versao.json */
+const VER="2026-12-23r"; /* ao publicar, troque só o valor desta linha e o de versao.json */
 let nova="";
 async function checaVersao(){
  try{const r=await fetch("versao.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const d=await r.json();nova=d.v||"";$("#novo").hidden=!nova||nova===VER}catch(e){}
