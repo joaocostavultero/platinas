@@ -296,8 +296,8 @@ details.step[open]{border-color:var(--gold2)}
 .big{position:static!important;min-height:124px}.big>div{position:relative}.big .taca{position:absolute;right:-42px;top:-18px;width:250px;height:250px;pointer-events:none}
 .card h3{color:#c5d5f5}.cempty,.prog small{color:#cbd9f3}
 .plat li,.prog li{border-color:#ffffff24}
-.card .bar{background:#ffffff38}
-.card .bar i{background:linear-gradient(90deg,#9cc0ff,#fff);box-shadow:0 0 8px #cfe2ff}
+.card .bar{height:10px;border-radius:6px;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4XmP4//+/GwAJQgNEOUVThwAAAABJRU5ErkJggg==) 0 0/100% 100%}.card .bar i{border-radius:6px;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAAABCAIAAACZsDHhAAAALElEQVR4XmOcc+A/AwMDIwMDIyOIZACTEDYjiI+djaZykOganK5CDkPMEAYAAMcC/+lrILQAAAAASUVORK5CYII=) 0 0/100% 100%!important}
+.card .bar i{box-shadow:0 0 8px #cfe2ff}
 .prog .pt b{color:#fff}
 .medal{background:radial-gradient(circle at 50% 30%,var(--g1),var(--bg) 78%);border-color:#d3e2fb;box-shadow:0 0 0 3px #1b2c57,0 0 0 4px #9db8e6,0 6px 14px #0008}
 .gh{font-size:24px}
@@ -1297,7 +1297,7 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
 /* avisa quando há versão nova publicada (versao.json muda a cada publicação) */
 /* Ponte: não apague a linha seguinte. O botão Atualizar da versão 2026-12-23i só aceita uma página que tenha este texto.
    const VER="2026-12-23i" */
-const VER="2026-12-23s"; /* ao publicar, troque só o valor desta linha e o de versao.json */
+const VER="2026-12-23t"; /* ao publicar, troque só o valor desta linha e o de versao.json */
 let nova="";
 async function checaVersao(){
  try{const r=await fetch("versao.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const d=await r.json();nova=d.v||"";$("#novo").hidden=!nova||nova===VER}catch(e){}
