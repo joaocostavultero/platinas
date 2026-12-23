@@ -288,13 +288,12 @@ details.step[open]{border-color:var(--gold2)}
 @media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr) 124px}.hero h1{font-size:26px}.tree{max-height:136px}}
 /* tela inicial */
 .card{position:relative;overflow:hidden;background:radial-gradient(95% 75% at 88% 8%,#5c86d6 0%,#2a478a 40%,#182750 82%);border-color:#4c68a6;box-shadow:inset 0 1px 0 #ffffff2e,0 12px 30px #0006}
-.card::before{content:"";position:absolute;right:-90px;top:-110px;width:380px;height:380px;border-radius:50%;background:repeating-conic-gradient(#ffffff14 0 9deg,transparent 9deg 22.5deg);-webkit-mask-image:radial-gradient(closest-side,#000 20%,transparent);mask-image:radial-gradient(closest-side,#000 20%,transparent);pointer-events:none}
 .card>*{position:relative}
 .ctop{color:#fff;font-size:20px}
 .big{justify-content:space-between;margin:2px 0 4px}
 .big b{font-size:72px;color:#fff;text-shadow:0 3px 14px #0a1636}
 .big span{color:#d5e2fb}
-.big .taca{order:2;flex:none;width:120px;height:120px;margin:12px 0 0;border-radius:28px;border:2px solid #c3d7fb;box-shadow:0 10px 24px #050c22b0}
+.big{position:static!important;min-height:124px}.big>div{position:relative}.big .taca{position:absolute;right:-42px;top:-18px;width:250px;height:250px;pointer-events:none}
 .card h3{color:#c5d5f5}.cempty,.prog small{color:#cbd9f3}
 .plat li,.prog li{border-color:#ffffff24}
 .card .bar{background:#ffffff38}
@@ -921,7 +920,7 @@ function gameStat(k){
 }
 function renderHome(){
  const all=ORDER.map(gameStat),pl=all.filter(x=>x.plat),go=all.filter(x=>!x.plat&&x.c>0).sort((a,b)=>b.pc-a.pc);
- $("#card").innerHTML=`<div class="ctop">Minhas platinas</div><div class="big"><img class="taca" src="icons/taca-1.png" alt="" width="128" height="128"><div><b>${pl.length}</b><span>${pl.length===1?"jogo platinado":"jogos platinados"}</span></div></div>`+
+ $("#card").innerHTML=`<div class="ctop">Minhas platinas</div><div class="big"><img class="taca" src="icons/taca-2.png" alt="" width="250" height="250"><div><b>${pl.length}</b><span>${pl.length===1?"jogo platinado":"jogos platinados"}</span></div></div>`+
   (pl.length?`<h3>Platinados</h3><ul class="plat">${pl.map(x=>`<li><button type="button" data-open="${x.k}"><span class="medal" data-g="${x.k}">${arte(x.k)}<i>${CUP}</i></span>${esc(x.g.short)}</button></li>`).join("")}</ul>`:"")+
   (go.length?`<h3>A caminho da platina</h3><ul class="prog">${go.map(x=>`<li><button type="button" data-open="${x.k}"><span class="pt"><span>${esc(x.g.short)}</span><b>${x.pc}%</b></span><span class="bar" style="display:block"><i style="width:${x.pc}%"></i></span><small>${x.c} de ${x.n} troféus${x.dlc}</small></button></li>`).join("")}</ul>`:"")+
   (!pl.length&&!go.length?`<p class="cempty">Nenhum troféu marcado ainda. Abra um guia abaixo e marque os troféus que você já tem.</p>`:"");
@@ -1298,7 +1297,7 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
 /* avisa quando há versão nova publicada (versao.json muda a cada publicação) */
 /* Ponte: não apague a linha seguinte. O botão Atualizar da versão 2026-12-23i só aceita uma página que tenha este texto.
    const VER="2026-12-23i" */
-const VER="2026-12-23r"; /* ao publicar, troque só o valor desta linha e o de versao.json */
+const VER="2026-12-23s"; /* ao publicar, troque só o valor desta linha e o de versao.json */
 let nova="";
 async function checaVersao(){
  try{const r=await fetch("versao.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const d=await r.json();nova=d.v||"";$("#novo").hidden=!nova||nova===VER}catch(e){}
