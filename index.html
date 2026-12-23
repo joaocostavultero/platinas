@@ -6,14 +6,14 @@
 <title>Guia de platinas</title>
 <meta name="description" content="Guia pessoal de platinas, com roteiro e checklist.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#16140f">
+<meta name="theme-color" content="#0c1530">
 <meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Platinas">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-180.png">
+<link rel="icon" href="icons/trofeu-192.png">
+<link rel="apple-touch-icon" href="icons/trofeu-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
@@ -25,22 +25,16 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.1;margin
 a{color:var(--gold)}
 .band{padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
 .wrap{max-width:1000px;margin:0 auto}
-header{background:radial-gradient(120% 90% at 78% 30%,#5a4418 0%,#2a2113 45%,transparent 80%);padding-top:22px;padding-bottom:26px}
+header{padding-top:22px;padding-bottom:26px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .brand{font-family:Cinzel,serif;color:var(--gold);font-size:15px;font-weight:700}
 .games{display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding-bottom:2px}
 .games button{flex:none;font:inherit;font-size:15px;font-weight:700;background:rgba(22,20,15,.6);color:var(--dim);border:1px solid var(--gold2);border-radius:22px;padding:8px 16px;min-height:44px;cursor:pointer}
 .games button[aria-pressed=true]{background:var(--gold);color:var(--bg);border-color:var(--gold)}
-body[data-g="sekiro"] header{background:radial-gradient(120% 90% at 78% 30%,#4a1f1c 0%,#22191a 45%,transparent 80%)}
-body[data-g="dark-souls-2"] header{background:radial-gradient(120% 90% at 78% 30%,#3d3a26 0%,#1d2124 45%,transparent 80%)}
-body[data-g="dark-souls-r"] header{background:radial-gradient(120% 90% at 78% 30%,#5e2a12 0%,#2a1710 45%,transparent 80%)}
 .art{display:none}body[data-g="elden-ring"] .art-tree,body[data-g="dark-souls-r"] .art-fire{display:block}
 body[data-g="dark-souls-2"] .art-ds2{display:block}body[data-g="dark-souls-3"] .art-ds3{display:block}
-body[data-g="dark-souls-3"] header{background:radial-gradient(120% 90% at 78% 30%,#46301e 0%,#1f1c1c 45%,transparent 80%)}
 body[data-g="sekiro"] .art-sk{display:block}
-body[data-g="bloodborne"] .art-bb{display:block}body[data-g="lies-of-p"] .art-lop{display:block}body[data-g="god-of-war"] .art-gow{display:block}body[data-g="god-of-war"] header{background:radial-gradient(120% 90% at 78% 30%,#1f3340 0%,#181d24 45%,transparent 80%)}body[data-g="god-of-war-ragnarok"] .art-gor{display:block}body[data-g="god-of-war-ragnarok"] header{background:radial-gradient(120% 90% at 78% 30%,#3b2622 0%,#1d1a1f 45%,transparent 80%)}body[data-g="lies-of-p"] header{background:radial-gradient(120% 90% at 78% 30%,#3a3424 0%,#1c1c22 45%,transparent 80%)}
-body[data-g="bloodborne"] header{background:radial-gradient(120% 90% at 78% 30%,#2e3346 0%,#1a1a22 45%,transparent 80%)}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
+body[data-g="bloodborne"] .art-bb{display:block}body[data-g="lies-of-p"] .art-lop{display:block}body[data-g="god-of-war"] .art-gow{display:block}body[data-g="god-of-war-ragnarok"] .art-gor{display:block}body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
 body[data-g="dark-souls-r"]::before,body[data-g="dark-souls-2"]::before,body[data-g="dark-souls-3"]::before{background:radial-gradient(90% 55% at 50% 108%,rgba(150,60,20,.30),transparent 70%),radial-gradient(60% 40% at 10% 0%,rgba(90,60,30,.18),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22220%22 height=%22260%22%3E%3Cg fill=%22#ff8a3d%22%3E%3Ccircle cx=%2230%22 cy=%2240%22 r=%221.3%22 opacity=%22.22%22/%3E%3Ccircle cx=%22150%22 cy=%2222%22 r=%221%22 opacity=%22.16%22/%3E%3Ccircle cx=%2296%22 cy=%22120%22 r=%221.6%22 opacity=%22.18%22/%3E%3Ccircle cx=%22190%22 cy=%22150%22 r=%221.1%22 opacity=%22.2%22/%3E%3Ccircle cx=%2252%22 cy=%22200%22 r=%221%22 opacity=%22.14%22/%3E%3Ccircle cx=%22130%22 cy=%22232%22 r=%221.4%22 opacity=%22.18%22/%3E%3C/g%3E%3Cg fill=%22#9a8f80%22%3E%3Ccircle cx=%2270%22 cy=%2280%22 r=%22.9%22 opacity=%22.14%22/%3E%3Ccircle cx=%22180%22 cy=%2290%22 r=%22.8%22 opacity=%22.12%22/%3E%3Ccircle cx=%2220%22 cy=%22150%22 r=%22.8%22 opacity=%22.12%22/%3E%3Ccircle cx=%22110%22 cy=%22180%22 r=%22.9%22 opacity=%22.12%22/%3E%3C/g%3E%3C/svg%3E")}
 body[data-g="elden-ring"]::before{background:radial-gradient(70% 50% at 85% 5%,rgba(200,160,60,.16),transparent 70%),radial-gradient(80% 50% at 50% 110%,rgba(120,90,30,.18),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22320%22%3E%3Cg fill=%22none%22 stroke=%22#dcb865%22 opacity=%22.055%22%3E%3Ccircle cx=%22160%22 cy=%22160%22 r=%22120%22 stroke-width=%221%22/%3E%3Ccircle cx=%22160%22 cy=%22160%22 r=%2296%22 stroke-width=%22.7%22/%3E%3Cpath d=%22M160 40v240M40 160h240M75 75l170 170M245 75L75 245%22 stroke-width=%22.6%22/%3E%3C/g%3E%3Cg fill=%22#f3d27a%22%3E%3Ccircle cx=%2240%22 cy=%2230%22 r=%221%22 opacity=%22.2%22/%3E%3Ccircle cx=%22280%22 cy=%2270%22 r=%221.2%22 opacity=%22.16%22/%3E%3Ccircle cx=%22210%22 cy=%22290%22 r=%221%22 opacity=%22.18%22/%3E%3Ccircle cx=%2220%22 cy=%22250%22 r=%22.9%22 opacity=%22.14%22/%3E%3C/g%3E%3C/svg%3E")}
 body[data-g="bloodborne"]::before{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22160%22 viewBox=%220 0 400 160%22 preserveAspectRatio=%22none%22%3E%3Cpath fill=%22#141a2a%22 opacity=%22.55%22 d=%22M0 160V110l12-10v-20l6-22 6 22v20l10 8V70l8-30 8 30v40h14V96l5-16 5 16v20h16V60l10-38 10 38v60h12V100l6-18 6 18v24h20V84l8-26 8 26v40h18V108l5-12 5 12v14h22V74l9-34 9 34v52h16V102l6-16 6 16v22h20V90l7-22 7 22v34h18V112l4-10 4 10v8h16v40z%22/%3E%3C/svg%3E") bottom/100% 140px no-repeat,radial-gradient(60% 40% at 85% 0%,rgba(170,185,230,.14),transparent 70%),radial-gradient(80% 40% at 50% 110%,rgba(110,20,30,.22),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22260%22 height=%22260%22%3E%3Cg fill=%22#c8d4ff%22%3E%3Ccircle cx=%2240%22 cy=%2250%22 r=%22.9%22 opacity=%22.18%22/%3E%3Ccircle cx=%22200%22 cy=%2230%22 r=%22.7%22 opacity=%22.14%22/%3E%3Ccircle cx=%22130%22 cy=%22140%22 r=%22.8%22 opacity=%22.12%22/%3E%3Ccircle cx=%22230%22 cy=%22200%22 r=%22.9%22 opacity=%22.16%22/%3E%3Ccircle cx=%2260%22 cy=%22220%22 r=%22.7%22 opacity=%22.12%22/%3E%3C/g%3E%3C/svg%3E")}
@@ -48,7 +42,7 @@ body[data-g="sekiro"]::before{background:radial-gradient(70% 45% at 90% 0%,rgba(
 body[data-g="lies-of-p"]::before{background:radial-gradient(55% 40% at 88% 2%,rgba(220,170,80,.14),transparent 70%),radial-gradient(70% 40% at 0% 100%,rgba(60,110,170,.14),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Cg fill=%22none%22 stroke=%22#c9a46a%22 opacity=%22.05%22%3E%3Ccircle cx=%2270%22 cy=%2280%22 r=%2234%22 stroke-width=%225%22 stroke-dasharray=%226 6%22/%3E%3Ccircle cx=%2270%22 cy=%2280%22 r=%2222%22 stroke-width=%221%22/%3E%3Ccircle cx=%22230%22 cy=%22220%22 r=%2224%22 stroke-width=%224%22 stroke-dasharray=%225 5%22/%3E%3Ccircle cx=%22230%22 cy=%22220%22 r=%2214%22 stroke-width=%221%22/%3E%3C/g%3E%3Cg fill=%22#7cc4ff%22 opacity=%22.12%22%3E%3Cpath d=%22M220 60c-3-6-9-7-10-3s5 6 10 3zm0 0c3-6 9-7 10-3s-5 6-10 3z%22/%3E%3Cpath d=%22M60 230c-2-5-7-6-8-2s4 5 8 2zm0 0c2-5 7-6 8-2s-4 5-8 2z%22/%3E%3C/g%3E%3C/svg%3E")}
 body[data-g="god-of-war"]::before{background:radial-gradient(55% 40% at 88% 2%,rgba(120,200,240,.13),transparent 70%),radial-gradient(70% 40% at 0% 100%,rgba(170,40,30,.10),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Cg fill=%22none%22 stroke=%22#9ad6ee%22 opacity=%22.05%22 stroke-width=%222%22 stroke-linecap=%22round%22%3E%3Ccircle cx=%2270%22 cy=%2280%22 r=%2236%22 stroke-dasharray=%223 7%22/%3E%3Cpath d=%22M70 56v48M70 64l10-8M70 74l10-8%22/%3E%3Cpath d=%22M220 200v44M220 210l12 12-12 12%22/%3E%3Cpath d=%22M150 30l10 18M160 30l-10 18%22/%3E%3C/g%3E%3Cg fill=%22#ffffff%22 opacity=%22.07%22%3E%3Ccircle cx=%2230%22 cy=%22200%22 r=%221.6%22/%3E%3Ccircle cx=%22260%22 cy=%2260%22 r=%221.3%22/%3E%3Ccircle cx=%22180%22 cy=%22130%22 r=%221.1%22/%3E%3Ccircle cx=%22110%22 cy=%22270%22 r=%221.5%22/%3E%3Ccircle cx=%22280%22 cy=%22280%22 r=%221.2%22/%3E%3C/g%3E%3C/svg%3E")}
 body[data-g="god-of-war-ragnarok"]::before{background:radial-gradient(50% 38% at 12% 2%,rgba(240,110,60,.12),transparent 70%),radial-gradient(60% 40% at 100% 100%,rgba(110,180,240,.09),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Cg fill=%22none%22 stroke=%22#f0b080%22 opacity=%22.045%22 stroke-width=%222%22 stroke-linecap=%22round%22%3E%3Ccircle cx=%2270%22 cy=%2280%22 r=%2236%22 stroke-dasharray=%223 7%22/%3E%3Cpath d=%22M70 56v48M60 64l20 20M80 64l-20 20%22/%3E%3Cpath d=%22M220 196v48M220 206l12-10M220 218l12-10%22/%3E%3Cpath d=%22M150 120l-8 14 6 2-8 14%22/%3E%3Cpath d=%22M250 60h18M259 60v22%22/%3E%3C/g%3E%3C/svg%3E")}
-body[data-v=inicio]::before{background:radial-gradient(80% 50% at 50% 0%,rgba(140,100,40,.16),transparent 70%),radial-gradient(80% 50% at 50% 110%,rgba(90,40,20,.14),transparent 70%)}
+body[data-v=inicio]::before{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22260%22 height=%22300%22%3E%3Cg fill=%22#dbe8ff%22%3E%3Ccircle cx=%2230%22 cy=%2240%22 r=%221.2%22 opacity=%22.35%22/%3E%3Ccircle cx=%22170%22 cy=%2224%22 r=%22.9%22 opacity=%22.3%22/%3E%3Ccircle cx=%22226%22 cy=%22110%22 r=%221.4%22 opacity=%22.28%22/%3E%3Ccircle cx=%2292%22 cy=%22150%22 r=%22.9%22 opacity=%22.25%22/%3E%3Ccircle cx=%2246%22 cy=%22236%22 r=%221.3%22 opacity=%22.25%22/%3E%3Ccircle cx=%22190%22 cy=%22250%22 r=%221%22 opacity=%22.3%22/%3E%3Cpath d=%22M130 70q0 6 6 6-6 0-6 6 0-6-6-6 6 0 6-6z%22 opacity=%22.35%22/%3E%3C/g%3E%3C/svg%3E")}
 .hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:center;margin-top:18px}
 .hero h1{font-size:clamp(28px,7vw,52px)}
 .hero p{color:var(--dim);margin:10px 0 0;max-width:46ch}
@@ -107,7 +101,7 @@ summary small{display:block;color:var(--dim);font-size:14px;margin-top:2px}
 .row input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--gold);cursor:pointer}
 .row input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .n{font-weight:600}
-.en{display:block;color:#b5954f;font-size:14px;font-style:italic}
+.en{display:block;color:var(--gold);opacity:.82;font-size:14px;font-style:italic}
 .w{display:block;color:var(--dim);font-size:14px;margin-top:2px}
 .row.done .n{text-decoration:line-through;text-decoration-color:var(--gold2);color:var(--dim)}
 .tags{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
@@ -264,6 +258,65 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
 .glist b{display:block;line-height:1.25}
 .glist .go{font-size:24px;line-height:1}
 @media(max-width:350px){.dot{display:none}}
+/* cores: cada jogo tem as suas; a tela inicial é azul prateada */
+[data-g="dark-souls-r"]{--bg:#28170e;--bg2:#382114;--bg3:#45291a;--line:#633d28;--gold:#ffb066;--gold2:#a8642f;--dim:#cfb49c;--g1:#a3441a;--g2:#6b2a12}
+[data-g="dark-souls-2"]{--bg:#142624;--bg2:#1d3632;--bg3:#25433f;--line:#365c57;--gold:#efc27a;--gold2:#94733c;--dim:#aec4be;--g1:#1f6a62;--g2:#8a4f1f}
+[data-g="dark-souls-3"]{--bg:#26181b;--bg2:#352226;--bg3:#422b30;--line:#604046;--gold:#ff9a68;--gold2:#a45a3e;--dim:#cbb0b0;--g1:#7e2c2c;--g2:#8a4a1c}
+[data-g="bloodborne"]{--bg:#171c36;--bg2:#212849;--bg3:#2a3259;--line:#404b7b;--gold:#ccd5ff;--gold2:#7884bd;--dim:#afb7d9;--g1:#3d4a94;--g2:#6e1f3c}
+[data-g="sekiro"]{--bg:#2c151b;--bg2:#3d1f26;--bg3:#4b2731;--line:#6d3b47;--gold:#ffb3a6;--gold2:#b05a5a;--dim:#d3b0b1;--g1:#a02c3a;--g2:#7a4a1c}
+[data-g="elden-ring"]{--bg:#2a1e0a;--bg2:#3c2b11;--bg3:#4b3717;--line:#6d5327;--gold:#f7d474;--gold2:#9d8033;--dim:#cdc096;--g1:#8f6d17;--g2:#3f5a24}
+[data-g="lies-of-p"]{--bg:#112034;--bg2:#192e48;--bg3:#213a58;--line:#325376;--gold:#f0c97e;--gold2:#96793e;--dim:#adbed3;--g1:#1f5f96;--g2:#7d5a20}
+[data-g="god-of-war"]{--bg:#0e2633;--bg2:#163646;--bg3:#1d4356;--line:#2e6078;--gold:#a5e5fa;--gold2:#4e93ab;--dim:#a7c3cf;--g1:#1e7aa0;--g2:#8a2a22}
+[data-g="god-of-war-ragnarok"]{--bg:#281832;--bg2:#382344;--bg3:#452c53;--line:#634476;--gold:#ffb58a;--gold2:#ad6a48;--dim:#cbb4d1;--g1:#a34a2c;--g2:#2c5b96}
+body[data-v=inicio]{--bg:#121c3d;--bg2:#1b2952;--bg3:#233463;--line:#34487d;--gold:#c9dcff;--gold2:#6f8fc9;--dim:#aebfe0;--g1:#2f5cb0;--g2:#5a3f9a}
+body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(95% 48% at 85% -4%,var(--g1),transparent 72%),radial-gradient(90% 46% at 0% 104%,var(--g2),transparent 72%);opacity:.7}
+header{background:none}
+nav{background:var(--bg2)}
+.stat,.ficha div,.note:not(.warn),details.step,.list,.appbox,.tools input[type=search]{background:linear-gradient(180deg,var(--bg3) -40%,var(--bg2) 60%);border-color:var(--line);box-shadow:inset 0 1px 0 #ffffff14,0 6px 16px #0003}
+details.step[open]{border-color:var(--gold2)}
+.num{background:var(--bg3)}
+.bar{background:#0005}
+.bar i{background:linear-gradient(90deg,var(--gold2),var(--gold))}
+.games button{background:var(--bg2);color:var(--ink)}
+.games button[aria-pressed=true]{color:var(--bg);box-shadow:0 4px 16px #0006}
+.warn,.perca{background:linear-gradient(180deg,#4a2018,#35160f);border-color:#8a4530}
+.perca li{border-color:#6d3324}.perca .num{background:#5a2a1f}.perca li button{color:#ffd0bd;background:#5e2c20;border-color:#96503b}.perca .mais{border-color:#96503b}
+.warn strong,.tag.miss,.perca .num{color:#ff9472}
+.warn{color:#dcc0b4}.perca li small,.perca summary small,.perca .cnt{color:#d3b3a7}
+.hero h1{text-shadow:0 2px 14px #0008}
+.hero .tree{filter:drop-shadow(0 6px 18px #0009)}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr) 124px}.hero h1{font-size:26px}.tree{max-height:136px}}
+/* tela inicial */
+.card{position:relative;overflow:hidden;background:radial-gradient(95% 75% at 88% 8%,#5c86d6 0%,#2a478a 40%,#182750 82%);border-color:#4c68a6;box-shadow:inset 0 1px 0 #ffffff2e,0 12px 30px #0006}
+.card::before{content:"";position:absolute;right:-90px;top:-110px;width:380px;height:380px;border-radius:50%;background:repeating-conic-gradient(#ffffff14 0 9deg,transparent 9deg 22.5deg);-webkit-mask-image:radial-gradient(closest-side,#000 20%,transparent);mask-image:radial-gradient(closest-side,#000 20%,transparent);pointer-events:none}
+.card>*{position:relative}
+.ctop{color:#fff;font-size:20px}
+.big{justify-content:space-between;margin:2px 0 4px}
+.big b{font-size:72px;color:#fff;text-shadow:0 3px 14px #0a1636}
+.big span{color:#d5e2fb}
+.big .mini{order:2;width:138px;height:132px;margin:-22px -6px 0 0;filter:drop-shadow(0 8px 16px #050c22aa)}
+.card h3{color:#c5d5f5}.cempty,.prog small{color:#cbd9f3}
+.plat li,.prog li{border-color:#ffffff24}
+.card .bar{background:#0a153366}
+.card .bar i{background:linear-gradient(90deg,#8fb2ee,#fff)}
+.prog .pt b{color:#fff}
+.medal{background:radial-gradient(circle at 50% 30%,var(--g1),var(--bg) 78%);border-color:#d3e2fb;box-shadow:0 0 0 3px #1b2c57,0 0 0 4px #9db8e6,0 6px 14px #0008}
+.gh{font-size:24px}
+.glist{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.glist button{position:relative;overflow:hidden;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:0;border-radius:18px;border-color:var(--line);background:radial-gradient(110% 62% at 50% 24%,var(--g1),transparent 78%),radial-gradient(90% 50% at 0% 100%,var(--g2),transparent 80%),var(--bg);box-shadow:inset 0 1px 0 #ffffff24,0 8px 20px #0005}
+.glist button .mini{width:100%;height:132px;padding:14px 0 4px;filter:drop-shadow(0 6px 14px #000a)}
+.glist .nm{display:flex;flex-direction:column;flex:1;padding:10px 12px 12px;background:linear-gradient(180deg,transparent,#0006 45%)}
+.glist b{font:700 16px/1.2 Cinzel,Georgia,serif;color:#fff;margin-bottom:auto;text-shadow:0 1px 6px #000a}
+.glist small{color:var(--dim);margin-top:6px}
+.glist .bar,.prog .bar{display:block}.glist .bar{margin-top:6px;height:5px}
+.glist button.pl{border:2px solid #c9dcff;background:radial-gradient(110% 62% at 50% 24%,var(--g1),transparent 78%),linear-gradient(0deg,#33518c,transparent 60%),var(--bg)}
+.glist .pl small{color:#dbe8ff}
+.glist .tc{position:absolute;right:8px;top:8px;width:40px;height:40px;border-radius:50%;background:#1b2c57;border:1px solid #c9dcff;display:grid;place-items:center}
+.glist button .tc .mini{width:26px;height:26px;padding:0;filter:none}
+.selo{border-color:#9db8e6;background:#233a6e;color:#fff}.selo .mini{width:22px;height:22px}
+/* mapa */
+#mapBox.svgmap,#mapa{background:var(--bg)}
+@media(prefers-reduced-motion:no-preference){.glist button{transition:transform .15s}.glist button:active{transform:scale(.97)}}
 </style>
 </head>
 <body data-g="elden-ring">
@@ -848,7 +901,7 @@ function render(){
  if(had)document.querySelectorAll("details.step").forEach(d=>d.open=open.includes(d.dataset.i));
  rgid=gid;
 }
-const CUP='<svg class="mini" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3zm0 4H6v1a2 2 0 0 0 1 1.7zm10 0v2.7A2 2 0 0 0 18 8V7z" fill="#cfe3ff"/></svg>';
+const CUP='<img class="mini" src="icons/trofeu-1.svg" alt="">';
 /* cópia pequena da arte do topo; cada uma com ids próprios para as cores funcionarem */
 const ART={"elden-ring":"tree","dark-souls-r":"fire","dark-souls-2":"ds2","dark-souls-3":"ds3","sekiro":"sk","bloodborne":"bb","lies-of-p":"lop","god-of-war":"gow","god-of-war-ragnarok":"gor"};let an=0;
 function arte(k){
@@ -866,10 +919,10 @@ function gameStat(k){
 function renderHome(){
  const all=ORDER.map(gameStat),pl=all.filter(x=>x.plat),go=all.filter(x=>!x.plat&&x.c>0).sort((a,b)=>b.pc-a.pc);
  $("#card").innerHTML=`<div class="ctop">Minhas platinas</div><div class="big">${CUP}<div><b>${pl.length}</b><span>${pl.length===1?"jogo platinado":"jogos platinados"}</span></div></div>`+
-  (pl.length?`<h3>Platinados</h3><ul class="plat">${pl.map(x=>`<li><button type="button" data-open="${x.k}"><span class="medal">${arte(x.k)}<i>${CUP}</i></span>${esc(x.g.short)}</button></li>`).join("")}</ul>`:"")+
+  (pl.length?`<h3>Platinados</h3><ul class="plat">${pl.map(x=>`<li><button type="button" data-open="${x.k}"><span class="medal" data-g="${x.k}">${arte(x.k)}<i>${CUP}</i></span>${esc(x.g.short)}</button></li>`).join("")}</ul>`:"")+
   (go.length?`<h3>A caminho da platina</h3><ul class="prog">${go.map(x=>`<li><button type="button" data-open="${x.k}"><span class="pt"><span>${esc(x.g.short)}</span><b>${x.pc}%</b></span><span class="bar" style="display:block"><i style="width:${x.pc}%"></i></span><small>${x.c} de ${x.n} troféus${x.dlc}</small></button></li>`).join("")}</ul>`:"")+
   (!pl.length&&!go.length?`<p class="cempty">Nenhum troféu marcado ainda. Abra um guia abaixo e marque os troféus que você já tem.</p>`:"");
- $("#glist").innerHTML=all.map(x=>`<button type="button" data-open="${x.k}"${x.plat?` class="pl"`:""}>${arte(x.k)}<span class="nm"><b>${esc(x.g.name)}</b><small>${x.plat?"Platinado":x.c+" de "+x.n+" troféus"}${x.dlc}</small></span><span class="go" aria-hidden="true">›</span></button>`).join("");
+ $("#glist").innerHTML=all.map(x=>`<button type="button" data-open="${x.k}" data-g="${x.k}"${x.plat?` class="pl"`:""}>${arte(x.k)}${x.plat?`<span class="tc">${CUP}</span>`:""}<span class="nm"><b>${esc(x.g.name)}</b><small>${x.plat?"Platinado":x.c+" de "+x.n+" troféus"}${x.dlc}</small><span class="bar"><i style="width:${x.pc}%"></i></span></span></button>`).join("");
 }
 /* deixa o jogo aberto visível na faixa (só dá para medir com o topo na tela) */
 function mostraJogo(){const g=$("#game"),b=g.querySelector("[aria-pressed=true]");if(!b||!g.clientWidth)return;const x=b.getBoundingClientRect(),y=g.getBoundingClientRect();g.scrollLeft+=x.left-y.left-(y.width-x.width)/2}
@@ -878,9 +931,11 @@ $("#v-inicio").addEventListener("click",e=>{const b=e.target.closest("[data-open
 $("#toHome").addEventListener("click",e=>{e.preventDefault();if(fromHome)history.back();else location.hash=""});
 /* trocar de aba não empilha histórico: "Minhas platinas" e o voltar do celular vão direto para o início */
 document.querySelector("nav").addEventListener("click",e=>{const a=e.target.closest("a[data-v]");if(!a||location.hash.slice(1)===""||document.body.dataset.v==="inicio")return;e.preventDefault();history.replaceState(null,"","#"+a.dataset.v);route()});
+/* a barra do alto do celular acompanha a cor da tela */
+function corBarra(){document.querySelector("meta[name=theme-color]").content=getComputedStyle(document.body).getPropertyValue("--bg").trim()}
 function route(){
  const h=location.hash.slice(1),v=["roteiro","trofeus","checklist"].includes(h)||(h==="mapa"&&G.mapa)?h:"inicio";
- const was=document.body.dataset.v;document.body.dataset.v=v;
+ const was=document.body.dataset.v;document.body.dataset.v=v;corBarra();
  if(v==="inicio"){fromHome=false;renderHome();document.title="Minhas platinas · Guia de platinas"}else document.title=G.name+" · Guia de platinas";
  if((was==="inicio")!==(v==="inicio"))scrollTo(0,0);
  document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));
@@ -890,7 +945,7 @@ function route(){
 function setGame(id,keep){
  if(!GAMES[id])return;gid=id;G=GAMES[id];if(!keep){cat="chefes";$("#q").value=""}
  try{localStorage.setItem(GKEY,id)}catch(e){}
- document.body.dataset.g=id;if(document.body.dataset.v!=="inicio")document.title=G.name+" · Guia de platinas";
+ document.body.dataset.g=id;corBarra();if(document.body.dataset.v!=="inicio")document.title=G.name+" · Guia de platinas";
  $("#gname").textContent=G.name;
  $("#game").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g===id));
  $("#navMapa").hidden=!G.mapa;if(document.body.dataset.v==="mapa"&&!G.mapa)location.replace("#roteiro");
@@ -1240,7 +1295,7 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
 /* avisa quando há versão nova publicada (versao.json muda a cada publicação) */
 /* Ponte: não apague a linha seguinte. O botão Atualizar da versão 2026-12-23i só aceita uma página que tenha este texto.
    const VER="2026-12-23i" */
-const VER="2026-12-23n"; /* ao publicar, troque só o valor desta linha e o de versao.json */
+const VER="2026-12-23o"; /* ao publicar, troque só o valor desta linha e o de versao.json */
 let nova="";
 async function checaVersao(){
  try{const r=await fetch("versao.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const d=await r.json();nova=d.v||"";$("#novo").hidden=!nova||nova===VER}catch(e){}
