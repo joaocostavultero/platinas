@@ -260,7 +260,7 @@ footer{padding-bottom:max(40px,env(safe-area-inset-bottom,0px))}
 @media(max-width:350px){.dot{display:none}}
 /* cores: cada jogo tem as suas; a tela inicial é azul prateada */
 [data-g="dark-souls-r"]{--bg:#28170e;--bg2:#382114;--bg3:#45291a;--line:#633d28;--gold:#ffb066;--gold2:#a8642f;--dim:#cfb49c;--g1:#a3441a;--g2:#6b2a12}
-[data-g="dark-souls-2"]{--bg:#142624;--bg2:#1d3632;--bg3:#25433f;--line:#365c57;--gold:#efc27a;--gold2:#94733c;--dim:#aec4be;--g1:#1f6a62;--g2:#8a4f1f}
+[data-g="dark-souls-2"]{--bg:#271814;--bg2:#36221d;--bg3:#442a25;--line:#623e37;--gold:#ffa567;--gold2:#a65f36;--dim:#cdb2a6;--g1:#903823;--g2:#7a3a17}
 [data-g="dark-souls-3"]{--bg:#26181b;--bg2:#352226;--bg3:#422b30;--line:#604046;--gold:#ff9a68;--gold2:#a45a3e;--dim:#cbb0b0;--g1:#7e2c2c;--g2:#8a4a1c}
 [data-g="bloodborne"]{--bg:#171c36;--bg2:#212849;--bg3:#2a3259;--line:#404b7b;--gold:#ccd5ff;--gold2:#7884bd;--dim:#afb7d9;--g1:#3d4a94;--g2:#6e1f3c}
 [data-g="sekiro"]{--bg:#2c151b;--bg2:#3d1f26;--bg3:#4b2731;--line:#6d3b47;--gold:#ffb3a6;--gold2:#b05a5a;--dim:#d3b0b1;--g1:#a02c3a;--g2:#7a4a1c}
@@ -1298,7 +1298,7 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
 /* avisa quando há versão nova publicada (versao.json muda a cada publicação) */
 /* Ponte: não apague a linha seguinte. O botão Atualizar da versão 2026-12-23i só aceita uma página que tenha este texto.
    const VER="2026-12-23i" */
-const VER="2026-12-23p"; /* ao publicar, troque só o valor desta linha e o de versao.json */
+const VER="2026-12-23q"; /* ao publicar, troque só o valor desta linha e o de versao.json */
 let nova="";
 async function checaVersao(){
  try{const r=await fetch("versao.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const d=await r.json();nova=d.v||"";$("#novo").hidden=!nova||nova===VER}catch(e){}
