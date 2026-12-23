@@ -2,7 +2,7 @@
 const CACHE="platinas-app-v2",IMG="platinas-img-v1",FONTS="platinas-fontes-v1",MAPA="platinas-mapa-v1";
 const FILES=["./","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/apple-180.png"];
 /* miniaturas dos 6 jogos: os nomes têm que ser os mesmos do índice IM.f do index.html */
-const MINIS=["img/er-mini-1a1cb650.bin", "img/ds-mini-0f168040.bin", "img/ds2-mini-77c845cb.bin", "img/sk-mini-4fe0d2d9.bin", "img/bb-mini-695ecaef.bin", "img/ds3-mini-1f439287.bin","img/lop-mini-88b8674d.bin"];
+const MINIS=["img/er-mini-1a1cb650.bin", "img/ds-mini-0f168040.bin", "img/ds2-mini-77c845cb.bin", "img/sk-mini-4fe0d2d9.bin", "img/bb-mini-695ecaef.bin", "img/ds3-mini-1f439287.bin","img/lop-mini-6b8d050b.bin"];
 const ARTES=["img/art-sekiro.png","img/art-ds2.png","img/art-bloodborne-2.png","img/art-ds3.png","img/art-lop-3.png"];
 const CSS="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap";
 const FONT=/^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
