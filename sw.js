@@ -3,7 +3,7 @@ const CACHE="platinas-app-v2",IMG="platinas-img-v1",FONTS="platinas-fontes-v1",M
 const FILES=["./","manifest.webmanifest","icons/trofeu-1.svg","icons/taca-2.png","icons/trofeu-192.png","icons/trofeu-180.png"];
 /* mapa: a parte leve já vem na instalação. Miniaturas e mapas grandes o index.html baixa depois (guardarTudo) */
 const LEVES=["vendor/leaflet/leaflet.css","vendor/leaflet/leaflet.js","mapa/ds/lordran-3.svg","mapa/ds2/drangleic-1.svg","mapa/ds3/lothric-1.svg","mapa/bb/yharnam-1.svg","mapa/sk/ashina-1.svg","mapa/lop/krat-1.svg","mapa/er/blocos.json"];
-const ARTES=["img/art-sekiro.png","img/art-ds2.png","img/art-bloodborne-2.png","img/art-ds3.png","img/art-lop-3.png","img/art-gow.png","img/art-gor.png","img/art-hk.png"];
+const ARTES=["img/art-sekiro.png","img/art-ds2.png","img/art-bloodborne-2.png","img/art-ds3.png","img/art-lop-3.png","img/art-gow.png","img/art-gor.png","img/art-hk.png","img/art-ss.png"];
 const CSS="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap";
 const FONT=/^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
 
